@@ -1,0 +1,7 @@
+northstar:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('NORTHSTAR_DB_PATH', '../data/warehouse.duckdb') }}"
+      threads: 4
