@@ -5,11 +5,9 @@ import json
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from packages.pipeline import read
-
 root = Path(__file__).resolve().parents[1]
-m = read(root, "results/manifest.json")
-coverage = read(root, "artifacts/coverage.json")
+m = json.loads((root / "results/manifest.json").read_text(encoding="utf-8"))
+coverage = json.loads((root / "artifacts/coverage.json").read_text(encoding="utf-8"))
 suite = ET.parse(root / "artifacts/pytest.xml").getroot()
 test_count = sum(int(row.attrib.get("tests", 0)) - int(row.attrib.get("failures", 0)) - int(row.attrib.get("errors", 0)) - int(row.attrib.get("skipped", 0)) for row in suite.iter("testsuite"))
 lines = ["# Northstar build report", "", f"Source: {m['metadata']['backend']}. Snapshot: {m['metadata']['as_of']}.",

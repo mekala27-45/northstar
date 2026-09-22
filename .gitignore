@@ -21,6 +21,7 @@ warehouse/dbt_packages/
 web/node_modules/
 web/.next/
 web/out/
+web/public/vendor/
 web/test-results/
 web/playwright-report/
 *.tsbuildinfo
