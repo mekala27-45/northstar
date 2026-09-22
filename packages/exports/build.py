@@ -110,12 +110,13 @@ def build(root: Path, manifest: dict[str, Any]) -> dict[str, Any]:
     plot_row = 2
     for source_row, row in enumerate(tables["Monthly"], 2):
         if str(row[0])[:7] in comparable_months:
-            monthly_sheet.cell(plot_row, 13, f"=A{source_row}")
+            monthly_sheet.cell(plot_row, 13, f'=TEXT(DATE(LEFT(A{source_row},4),RIGHT(A{source_row},2),1),"mmm yy")')
             monthly_sheet.cell(plot_row, 14, f"=C{source_row}").number_format = '"R$ "#,##0'
             plot_row += 1
     chart.add_data(Reference(monthly_sheet, min_col=14, min_row=1, max_row=plot_row - 1), titles_from_data=True)
     chart.set_categories(Reference(monthly_sheet, min_col=13, min_row=2, max_row=plot_row - 1))
     chart.display_blanks = "gap"
+    chart.x_axis.tickLblSkip = 2
     chart.series[0].smooth = False
     chart.height, chart.width = 9, 19
     chart.legend = None
