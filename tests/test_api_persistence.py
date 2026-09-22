@@ -28,6 +28,8 @@ def test_audit_visible_in_independent_connection_and_process(tmp_path: Path) -> 
         assert client.post("/questions", json={"question": "How is retention?"}).json()["status"] == "saved"
         assert len(client.get("/audit").json()["rows"]) == 1
         assert client.get("/health").json()["audit_backend"] == "sqlite"
+        preflight = client.options("/ask", headers={"Origin": "http://localhost:3007", "Access-Control-Request-Method": "POST"})
+        assert preflight.headers["access-control-allow-origin"] == "http://localhost:3007"
 
 
 def test_auth_and_validation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

@@ -50,7 +50,7 @@ def create_app(root: Path = ROOT, database_url: str | None = None) -> FastAPI:
         application.state.engine.dispose()
 
     application = FastAPI(title="Northstar", version="0.1.0", lifespan=lifespan)
-    origins = os.getenv("NORTHSTAR_ALLOWED_ORIGINS", "http://localhost:3000,http://localhost:4173").split(",")
+    origins = os.getenv("NORTHSTAR_ALLOWED_ORIGINS", "http://localhost:3007,http://127.0.0.1:3007,http://localhost:3000,http://localhost:4173").split(",")
     application.add_middleware(
         CORSMiddleware,
         allow_origins=origins,
