@@ -47,7 +47,19 @@ jobs:
         working-directory: web
       - run: npm run typecheck && npm run build && npm test
         working-directory: web
+      - run: npx playwright install --with-deps chromium
+        working-directory: web
+      - run: npm run test:browser
+        working-directory: web
       - run: node scripts/validate_palette.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-evidence
+          path: |
+            web/artifacts/browser-results.json
+            web/playwright-report
+            web/test-results
   containers:
     runs-on: ubuntu-latest
     steps:

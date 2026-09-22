@@ -59,6 +59,9 @@ def _dbt(root: Path, action: list[str], as_of: str) -> dict[str, Any]:
 def build(root: Path, backend: str = "auto") -> dict[str, Any]:
     """Ingest canonical CSVs or generate a separate seeded input, then run dbt."""
     root = root.resolve()
+    # The public CLI calls this backend synthetic; retain generator for direct callers.
+    if backend == "synthetic":
+        backend = "generator"
     (root / "results").mkdir(parents=True, exist_ok=True)
     (root / "data").mkdir(exist_ok=True)
     (root / "web/public/data").mkdir(parents=True, exist_ok=True)
