@@ -1,0 +1,933 @@
+version: 2
+models:
+- name: stg_orders
+  description: Tested stg orders relation.
+  columns:
+  - name: order_id
+    description: order id
+    data_tests:
+    - not_null
+    - unique
+  - name: customer_id
+    description: customer id
+    data_tests:
+    - not_null
+  - name: order_purchase_timestamp
+    description: order purchase timestamp
+    data_tests:
+    - not_null
+  - name: order_estimated_delivery_date
+    description: order estimated delivery date
+    data_tests:
+    - not_null
+  - name: source_row
+    description: source row
+    data_tests:
+    - not_null
+  - name: quality_rule
+    description: quality rule
+    data_tests:
+    - not_null
+  - name: order_status
+    description: order status
+    data_tests:
+    - accepted_values:
+        arguments:
+          values: &id002
+          - created
+          - approved
+          - invoiced
+          - processing
+          - shipped
+          - delivered
+          - canceled
+          - unavailable
+- name: stg_customers
+  description: Tested stg customers relation.
+  columns:
+  - name: customer_id
+    description: customer id
+    data_tests:
+    - not_null
+    - unique
+  - name: customer_unique_id
+    description: customer unique id
+    data_tests:
+    - not_null
+  - name: customer_zip_code_prefix
+    description: customer zip code prefix
+    data_tests:
+    - not_null
+  - name: customer_city
+    description: customer city
+    data_tests:
+    - not_null
+  - name: customer_state
+    description: customer state
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values: &id001
+          - AC
+          - AL
+          - AP
+          - AM
+          - BA
+          - CE
+          - DF
+          - ES
+          - GO
+          - MA
+          - MT
+          - MS
+          - MG
+          - PA
+          - PB
+          - PR
+          - PE
+          - PI
+          - RJ
+          - RN
+          - RS
+          - RO
+          - RR
+          - SC
+          - SP
+          - SE
+          - TO
+- name: stg_products
+  description: Tested stg products relation.
+  columns:
+  - name: product_id
+    description: product id
+    data_tests:
+    - not_null
+    - unique
+- name: stg_sellers
+  description: Tested stg sellers relation.
+  columns:
+  - name: seller_id
+    description: seller id
+    data_tests:
+    - not_null
+    - unique
+  - name: seller_zip_code_prefix
+    description: seller zip code prefix
+    data_tests:
+    - not_null
+  - name: seller_city
+    description: seller city
+    data_tests:
+    - not_null
+  - name: seller_state
+    description: seller state
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values: *id001
+- name: stg_order_reviews
+  description: Tested stg order reviews relation.
+  columns:
+  - name: review_key
+    description: review key
+    data_tests:
+    - not_null
+    - unique
+  - name: order_id
+    description: order id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_orders')
+          field: order_id
+  - name: review_id
+    description: review id
+    data_tests:
+    - not_null
+  - name: review_score
+    description: review score
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+  - name: review_creation_date
+    description: review creation date
+    data_tests:
+    - not_null
+  - name: review_answer_timestamp
+    description: review answer timestamp
+    data_tests:
+    - not_null
+- name: stg_category_translation
+  description: Tested stg category translation relation.
+  columns:
+  - name: product_category_name
+    description: product category name
+    data_tests:
+    - not_null
+    - unique
+- name: int_order_items
+  description: Tested int order items relation.
+  columns:
+  - name: order_id
+    description: order id
+    data_tests:
+    - not_null
+    - unique
+    - relationships:
+        arguments:
+          to: ref('stg_orders')
+          field: order_id
+  - name: item_value
+    description: item value
+    data_tests:
+    - not_null
+    - not_negative
+  - name: freight_value
+    description: freight value
+    data_tests:
+    - not_null
+    - not_negative
+  - name: item_count
+    description: item count
+    data_tests:
+    - not_null
+    - not_negative
+- name: int_order_payments
+  description: Tested int order payments relation.
+  columns:
+  - name: order_id
+    description: order id
+    data_tests:
+    - not_null
+    - unique
+    - relationships:
+        arguments:
+          to: ref('stg_orders')
+          field: order_id
+  - name: payment_value
+    description: payment value
+    data_tests:
+    - not_null
+    - not_negative
+- name: int_order_reviews
+  description: Tested int order reviews relation.
+  columns:
+  - name: order_id
+    description: order id
+    data_tests:
+    - not_null
+    - unique
+    - relationships:
+        arguments:
+          to: ref('stg_orders')
+          field: order_id
+  - name: review_score
+    description: review score
+    data_tests:
+    - not_null
+    - valid_range:
+        arguments:
+          minimum: 1
+          maximum: 5
+- name: dim_customer
+  description: Tested dim customer relation.
+  columns:
+  - name: customer_id
+    description: customer id
+    data_tests:
+    - not_null
+    - unique
+  - name: customer_unique_id
+    description: customer unique id
+    data_tests:
+    - not_null
+  - name: customer_zip_code_prefix
+    description: customer zip code prefix
+    data_tests:
+    - not_null
+  - name: customer_city
+    description: customer city
+    data_tests:
+    - not_null
+  - name: customer_state
+    description: customer state
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values: *id001
+- name: dim_seller
+  description: Tested dim seller relation.
+  columns:
+  - name: seller_id
+    description: seller id
+    data_tests:
+    - not_null
+    - unique
+  - name: seller_zip_code_prefix
+    description: seller zip code prefix
+    data_tests:
+    - not_null
+  - name: seller_city
+    description: seller city
+    data_tests:
+    - not_null
+  - name: seller_state
+    description: seller state
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values: *id001
+- name: dim_product
+  description: Tested dim product relation.
+  columns:
+  - name: product_id
+    description: product id
+    data_tests:
+    - not_null
+    - unique
+  - name: category
+    description: category
+    data_tests:
+    - not_null
+  - name: product_weight_g
+    description: product weight g
+    data_tests:
+    - not_negative
+  - name: product_length_cm
+    description: product length cm
+    data_tests:
+    - not_negative
+  - name: product_height_cm
+    description: product height cm
+    data_tests:
+    - not_negative
+  - name: product_width_cm
+    description: product width cm
+    data_tests:
+    - not_negative
+- name: dim_geo
+  description: Tested dim geo relation.
+  columns:
+  - name: zip_code_prefix
+    description: zip code prefix
+    data_tests:
+    - not_null
+    - unique
+  - name: latitude
+    description: latitude
+    data_tests:
+    - not_null
+    - valid_range:
+        arguments:
+          minimum: -33.8
+          maximum: 5.3
+  - name: longitude
+    description: longitude
+    data_tests:
+    - not_null
+    - valid_range:
+        arguments:
+          minimum: -73.99
+          maximum: -34.7
+  - name: state
+    description: state
+    data_tests:
+    - not_null
+  - name: coordinate_samples
+    description: coordinate samples
+    data_tests:
+    - not_null
+- name: dim_date
+  description: Complete snapshot calendar with independent delivery, review and repeat
+    observation windows and an early sparse-month rule.
+  columns:
+  - name: date
+    description: date
+    data_tests:
+    - not_null
+    - unique
+  - name: week
+    description: week
+    data_tests:
+    - not_null
+  - name: month
+    description: month
+    data_tests:
+    - not_null
+  - name: year
+    description: year
+    data_tests:
+    - not_null
+  - name: month_number
+    description: month number
+    data_tests:
+    - not_null
+  - name: day_of_week
+    description: day of week
+    data_tests:
+    - not_null
+    - valid_range:
+        arguments:
+          minimum: 0
+          maximum: 6
+  - name: as_of
+    description: as of
+    data_tests:
+    - not_null
+  - name: monthly_orders
+    description: monthly orders
+    data_tests:
+    - not_null
+  - name: month_comparable
+    description: month comparable
+    data_tests:
+    - not_null
+  - name: delivery_observed
+    description: delivery observed
+    data_tests:
+    - not_null
+  - name: review_observed
+    description: review observed
+    data_tests:
+    - not_null
+  - name: repeat_observed
+    description: repeat observed
+    data_tests:
+    - not_null
+- name: fact_orders
+  description: One row per accepted order. Items, payments and reviews are each aggregated
+    before joining. Unknown physical features remain null.
+  columns:
+  - name: order_id
+    description: order id
+    data_tests:
+    - not_null
+    - unique
+  - name: order_status
+    description: order status
+    data_tests:
+    - accepted_values:
+        arguments:
+          values: *id002
+  - name: delivery_observed
+    description: delivery observed
+    data_tests:
+    - not_null
+  - name: review_observed
+    description: review observed
+    data_tests:
+    - not_null
+  - name: repeat_observed
+    description: repeat observed
+    data_tests:
+    - not_null
+  - name: customer_id
+    description: customer id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_customer')
+          field: customer_id
+  - name: customer_unique_id
+    description: customer unique id
+    data_tests:
+    - not_null
+  - name: purchase_date
+    description: purchase date
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date
+  - name: purchase_timestamp
+    description: purchase timestamp
+    data_tests:
+    - not_null
+  - name: estimated_date
+    description: estimated date
+    data_tests:
+    - not_null
+  - name: customer_state
+    description: customer state
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values: *id001
+  - name: seller_state
+    description: seller state
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - AC
+          - AL
+          - AP
+          - AM
+          - BA
+          - CE
+          - DF
+          - ES
+          - GO
+          - MA
+          - MT
+          - MS
+          - MG
+          - PA
+          - PB
+          - PR
+          - PE
+          - PI
+          - RJ
+          - RN
+          - RS
+          - RO
+          - RR
+          - SC
+          - SP
+          - SE
+          - TO
+          - unknown
+  - name: category
+    description: category
+    data_tests:
+    - not_null
+  - name: payment_type
+    description: payment type
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values: &id003
+          - credit_card
+          - boleto
+          - voucher
+          - debit_card
+          - not_defined
+  - name: installments
+    description: installments
+    data_tests:
+    - not_null
+  - name: seller_id
+    description: seller id
+    data_tests:
+    - relationships:
+        arguments:
+          to: ref('dim_seller')
+          field: seller_id
+  - name: item_value
+    description: item value
+    data_tests:
+    - not_null
+    - not_negative
+  - name: freight_value
+    description: freight value
+    data_tests:
+    - not_null
+    - not_negative
+  - name: payment_value
+    description: payment value
+    data_tests:
+    - not_null
+    - not_negative
+  - name: item_count
+    description: item count
+    data_tests:
+    - not_null
+    - not_negative
+  - name: payment_count
+    description: payment count
+    data_tests:
+    - not_null
+    - not_negative
+  - name: review_count
+    description: review count
+    data_tests:
+    - not_null
+    - not_negative
+  - name: delivery_days
+    description: delivery days
+    data_tests:
+    - not_negative
+  - name: review_score
+    description: review score
+    data_tests:
+    - valid_range:
+        arguments:
+          minimum: 1
+          maximum: 5
+- name: fact_order_items
+  description: Tested fact order items relation.
+  columns:
+  - name: item_key
+    description: item key
+    data_tests:
+    - not_null
+    - unique
+  - name: order_id
+    description: order id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_orders')
+          field: order_id
+  - name: order_item_id
+    description: order item id
+    data_tests:
+    - not_null
+  - name: product_id
+    description: product id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_product')
+          field: product_id
+  - name: seller_id
+    description: seller id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_seller')
+          field: seller_id
+  - name: price
+    description: price
+    data_tests:
+    - not_null
+    - not_negative
+  - name: freight_value
+    description: freight value
+    data_tests:
+    - not_null
+    - not_negative
+  - name: shipping_limit_date
+    description: shipping limit date
+    data_tests:
+    - not_null
+- name: fact_payments
+  description: Tested fact payments relation.
+  columns:
+  - name: payment_key
+    description: payment key
+    data_tests:
+    - not_null
+    - unique
+  - name: order_id
+    description: order id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_orders')
+          field: order_id
+  - name: payment_sequential
+    description: payment sequential
+    data_tests:
+    - not_null
+  - name: payment_type
+    description: payment type
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values: *id003
+  - name: payment_installments
+    description: payment installments
+    data_tests:
+    - not_null
+    - not_negative
+  - name: payment_value
+    description: payment value
+    data_tests:
+    - not_null
+    - not_negative
+- name: fact_reviews
+  description: Review grain is the composite of review ID and order ID. A repeated
+    review identifier alone is not a duplicate.
+  columns:
+  - name: review_key
+    description: review key
+    data_tests:
+    - not_null
+    - unique
+  - name: order_id
+    description: order id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_orders')
+          field: order_id
+  - name: review_id
+    description: review id
+    data_tests:
+    - not_null
+  - name: review_score
+    description: review score
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+  - name: review_creation_date
+    description: review creation date
+    data_tests:
+    - not_null
+  - name: review_answer_timestamp
+    description: review answer timestamp
+    data_tests:
+    - not_null
+- name: metric_orders
+  description: Governed order surface consumed by every question and assistant query.
+    Delivered GMV requires a mature delivery window.
+  columns:
+  - name: order_id
+    description: order id
+    data_tests:
+    - not_null
+    - unique
+  - name: delivered_gmv
+    description: delivered gmv
+    data_tests:
+    - not_null
+    - not_negative
+  - name: eligible_order
+    description: eligible order
+    data_tests:
+    - not_null
+  - name: delivered_order
+    description: delivered order
+    data_tests:
+    - not_null
+- name: stg_order_items
+  description: Tested stg order items relation.
+  columns:
+  - name: order_id
+    description: order id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_orders')
+          field: order_id
+  - name: order_item_id
+    description: order item id
+    data_tests:
+    - not_null
+  - name: product_id
+    description: product id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_product')
+          field: product_id
+  - name: seller_id
+    description: seller id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_seller')
+          field: seller_id
+  - name: price
+    description: price
+    data_tests:
+    - not_null
+    - not_negative
+  - name: freight_value
+    description: freight value
+    data_tests:
+    - not_null
+    - not_negative
+  - name: shipping_limit_date
+    description: shipping limit date
+    data_tests:
+    - not_null
+- name: stg_order_payments
+  description: Tested stg order payments relation.
+  columns:
+  - name: order_id
+    description: order id
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_orders')
+          field: order_id
+  - name: payment_sequential
+    description: payment sequential
+    data_tests:
+    - not_null
+  - name: payment_type
+    description: payment type
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values: *id003
+  - name: payment_installments
+    description: payment installments
+    data_tests:
+    - not_null
+    - not_negative
+  - name: payment_value
+    description: payment value
+    data_tests:
+    - not_null
+    - not_negative
+exposures:
+- name: question_business
+  label: Business
+  type: dashboard
+  maturity: medium
+  description: Question book business page; generated from governed metrics.
+  url: /business
+  depends_on:
+  - ref('metric_orders')
+  - ref('dim_date')
+  owner:
+    name: Northstar analytics
+- name: question_growth
+  label: Growth
+  type: dashboard
+  maturity: medium
+  description: Question book growth page; generated from governed metrics.
+  url: /growth
+  depends_on:
+  - ref('metric_orders')
+  - ref('dim_date')
+  owner:
+    name: Northstar analytics
+- name: question_customers
+  label: Customers
+  type: dashboard
+  maturity: medium
+  description: Question book customers page; generated from governed metrics.
+  url: /customers
+  depends_on:
+  - ref('metric_orders')
+  - ref('dim_date')
+  owner:
+    name: Northstar analytics
+- name: question_experience
+  label: Experience
+  type: dashboard
+  maturity: medium
+  description: Question book experience page; generated from governed metrics.
+  url: /experience
+  depends_on:
+  - ref('metric_orders')
+  - ref('dim_date')
+  owner:
+    name: Northstar analytics
+- name: question_forecast
+  label: Forecast
+  type: dashboard
+  maturity: medium
+  description: Question book forecast page; generated from governed metrics.
+  url: /forecast
+  depends_on:
+  - ref('metric_orders')
+  - ref('dim_date')
+  owner:
+    name: Northstar analytics
+- name: question_logistics
+  label: Logistics
+  type: dashboard
+  maturity: medium
+  description: Question book logistics page; generated from governed metrics.
+  url: /logistics
+  depends_on:
+  - ref('metric_orders')
+  - ref('dim_date')
+  owner:
+    name: Northstar analytics
+- name: question_basket
+  label: Basket
+  type: dashboard
+  maturity: medium
+  description: Question book basket page; generated from governed metrics.
+  url: /basket
+  depends_on:
+  - ref('metric_orders')
+  - ref('dim_date')
+  owner:
+    name: Northstar analytics
+- name: question_anomalies
+  label: Anomalies
+  type: dashboard
+  maturity: medium
+  description: Question book anomalies page; generated from governed metrics.
+  url: /anomalies
+  depends_on:
+  - ref('metric_orders')
+  - ref('dim_date')
+  owner:
+    name: Northstar analytics
+- name: question_sellers
+  label: Sellers
+  type: dashboard
+  maturity: medium
+  description: Question book sellers page; generated from governed metrics.
+  url: /sellers
+  depends_on:
+  - ref('metric_orders')
+  - ref('dim_date')
+  owner:
+    name: Northstar analytics
+- name: question_quality
+  label: Quality
+  type: dashboard
+  maturity: medium
+  description: Question book quality page; generated from governed metrics.
+  url: /quality
+  depends_on:
+  - ref('metric_orders')
+  - ref('dim_date')
+  owner:
+    name: Northstar analytics
+- name: question_ask
+  label: Ask
+  type: dashboard
+  maturity: medium
+  description: Question book ask page; generated from governed metrics.
+  url: /ask
+  depends_on:
+  - ref('metric_orders')
+  - ref('dim_date')
+  owner:
+    name: Northstar analytics
+- name: question_report
+  label: Report
+  type: dashboard
+  maturity: medium
+  description: Question book report page; generated from governed metrics.
+  url: /report
+  depends_on:
+  - ref('metric_orders')
+  - ref('dim_date')
+  owner:
+    name: Northstar analytics
