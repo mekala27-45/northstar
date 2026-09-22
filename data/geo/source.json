@@ -1,0 +1,8 @@
+{
+  "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_1_states_provinces.geojson",
+  "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5",
+  "retrieved_on": "2026-09-22",
+  "license": "Public domain",
+  "source_features": 4596,
+  "filtered_features": 27
+}
