@@ -1,0 +1,23 @@
+Olist source data and derived data extracts
+SPDX-License-Identifier: CC-BY-NC-SA-4.0
+
+The Brazilian E-Commerce Public Dataset by Olist is distributed under the
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International license.
+Attribution: Olist, Brazilian E-Commerce Public Dataset.
+Source: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
+License: https://creativecommons.org/licenses/by-nc-sa/4.0/
+Legal code: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+The code repository's Apache-2.0 license does not replace the license of Olist
+source records, parquet exports, data extracts, or other adapted Olist data.
+Use requires attribution, is restricted to noncommercial purposes, and must
+follow the ShareAlike terms where applicable. See the linked legal code.
+
+Natural Earth geographic boundaries
+Public domain, as declared by the publisher:
+https://www.naturalearthdata.com/about/terms-of-use/
+The Brazil state extract under data/geo retains Natural Earth geometry.
+
+Synthetic fixtures
+The generator and its separately generated synthetic fixtures are provided
+under the repository's Apache-2.0 license. They are not Olist source records.
