@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from scripts.check_no_em_dash import SKIP, TEXT
+from scripts.check_no_em_dash import SKIP, TEXT, authored_files
 
 WORDS = ("lever" + "age", "del" + "ve", "seam" + "less", "cutting" + " edge", "comprehen" + "sive",
          "state" + " of the art", "empo" + "wer", "unlo" + "ck", "ele" + "vate", "stream" + "line",
@@ -19,7 +19,7 @@ def check_text(text: str) -> bool:
 
 def check(root: Path) -> int:
     count = 0
-    for path in root.rglob("*"):
+    for path in authored_files(root):
         relative = path.relative_to(root)
         if not path.is_file() or path.suffix not in TEXT or any(part in SKIP for part in relative.parts):
             continue
