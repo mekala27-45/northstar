@@ -10,6 +10,14 @@ The earlier development-only reload failure came from Next's internal manifest l
 
 The final overview, chart evidence with KPI equations, question entry, and actual SQL result frames are in `../artifacts/demo`. Light, dark, and mobile screenshots are in `artifacts` and were visually inspected.
 
+## Hosted verification
+
+The same 10 browser tests passed against https://mekala27-45.github.io/northstar/ on 2026-09-22, including all 40 numerical browser execution cases. Hosted evidence is kept separately in `artifacts/hosted-browser-results.json` and `artifacts/hosted-browser-assistant-evaluation.json`; local records and demo frames remain unchanged.
+
+Additional browser checks opened the actual executive memo, all four notebook tabs, and dbt warehouse documentation in their frames. The dbt project tree was expanded through models and marts to the `fact_orders` detail page, where its description, columns, and data tests rendered. No JavaScript errors were observed. Results are in `artifacts/hosted-document-results.json`, with representative hosted screenshots alongside it.
+
+The unmodified dbt documentation bundle makes two transient requests for unresolved Angular icon templates, returning 404 before binding the real image sources. This occurs both locally and on the hosted site and does not prevent rendering. Its body element has zero height because the visible content is absolutely positioned; the verification checks visible headings and model details instead of the body bounding box. The local/hosted comparison is recorded in `artifacts/hosted-dbt-inspection.json`.
+
 ## Boundaries
 
 - The static site uses the finite browser grammar when no API URL is configured. Browser questions are not durable API audit entries. The displayed server scorecard is labeled separately from the browser execution evidence.

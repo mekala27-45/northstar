@@ -64557,10 +64557,12 @@
     "site_url": "https://mekala27-45.github.io/northstar/",
     "repo_url": "https://github.com/mekala27-45/northstar",
     "api_url": null,
-    "status": "GitHub Pages publication prepared; remote API unconfigured",
+    "status": "GitHub Pages live; remote API unconfigured",
     "api_reason": "No Fly or Neon credentials and no verified ongoing zero-cost Fly allowance",
     "local_api": "Docker API and PostgreSQL query path verified",
-    "provider_reference": "https://fly.io/docs/about/billing/"
+    "provider_reference": "https://fly.io/docs/about/billing/",
+    "pages_run": "https://github.com/mekala27-45/northstar/actions/runs/35788379930",
+    "verified_http_status": 200
   },
   "capabilities": {
     "warehouse": "Executed dbt with labeled source data and independent metric reconciliation",
@@ -64571,7 +64573,7 @@
     "tableau": "CSV extract only",
     "airflow": "DAG provided; native Windows execution unavailable",
     "spark": "Optional scale path not installed",
-    "hosting": "GitHub Pages publication prepared; remote API unconfigured"
+    "hosting": "GitHub Pages live; remote API unconfigured"
   },
   "exports": {
     "workbook": "exports/northstar-executive.xlsx",

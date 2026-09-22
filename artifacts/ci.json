@@ -1,0 +1,369 @@
+{
+  "conclusion": "success",
+  "headSha": "888be36c3369b6a990e90aad19710dd5f8e2b227",
+  "jobs": [
+    {
+      "completedAt": "2026-09-22T21:46:15Z",
+      "conclusion": "success",
+      "databaseId": 106950652201,
+      "name": "web",
+      "startedAt": "2026-09-22T21:44:02Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-09-22T21:44:04Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-09-22T21:44:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:44:10Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "startedAt": "2026-09-22T21:44:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:44:11Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@v4",
+          "number": 3,
+          "startedAt": "2026-09-22T21:44:10Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:44:19Z",
+          "conclusion": "success",
+          "name": "Run npm ci",
+          "number": 4,
+          "startedAt": "2026-09-22T21:44:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:44:59Z",
+          "conclusion": "success",
+          "name": "Run npm run typecheck && npm run build && npm test",
+          "number": 5,
+          "startedAt": "2026-09-22T21:44:19Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:45:22Z",
+          "conclusion": "success",
+          "name": "Run npx playwright install --with-deps chromium",
+          "number": 6,
+          "startedAt": "2026-09-22T21:44:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:46:11Z",
+          "conclusion": "success",
+          "name": "Run npm run test:browser",
+          "number": 7,
+          "startedAt": "2026-09-22T21:45:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:46:11Z",
+          "conclusion": "success",
+          "name": "Run node scripts/validate_palette.js",
+          "number": 8,
+          "startedAt": "2026-09-22T21:46:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:46:12Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 9,
+          "startedAt": "2026-09-22T21:46:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:46:13Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@v4",
+          "number": 17,
+          "startedAt": "2026-09-22T21:46:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:46:13Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 18,
+          "startedAt": "2026-09-22T21:46:13Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:46:13Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-09-22T21:46:13Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/mekala27-45/northstar/actions/runs/35788379934/job/106950652201"
+    },
+    {
+      "completedAt": "2026-09-22T21:50:31Z",
+      "conclusion": "success",
+      "databaseId": 106950652342,
+      "name": "python",
+      "startedAt": "2026-09-22T21:44:02Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-09-22T21:44:04Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-09-22T21:44:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:44:16Z",
+          "conclusion": "success",
+          "name": "Initialize containers",
+          "number": 2,
+          "startedAt": "2026-09-22T21:44:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:44:20Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 3,
+          "startedAt": "2026-09-22T21:44:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:44:22Z",
+          "conclusion": "success",
+          "name": "Run astral-sh/setup-uv@v6",
+          "number": 4,
+          "startedAt": "2026-09-22T21:44:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:44:24Z",
+          "conclusion": "success",
+          "name": "Run uv sync --frozen",
+          "number": 5,
+          "startedAt": "2026-09-22T21:44:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:45:59Z",
+          "conclusion": "success",
+          "name": "Run uv run python -m packages.pipeline build --backend synthetic",
+          "number": 6,
+          "startedAt": "2026-09-22T21:44:24Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:45:59Z",
+          "conclusion": "success",
+          "name": "Run uv run ruff check packages tests scripts",
+          "number": 7,
+          "startedAt": "2026-09-22T21:45:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:46:29Z",
+          "conclusion": "success",
+          "name": "Run uv run mypy packages",
+          "number": 8,
+          "startedAt": "2026-09-22T21:45:59Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:50:14Z",
+          "conclusion": "success",
+          "name": "Run uv run pytest --cov=packages --cov-report=xml",
+          "number": 9,
+          "startedAt": "2026-09-22T21:46:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:50:22Z",
+          "conclusion": "success",
+          "name": "Run uv run python scripts/check_no_em_dash.py",
+          "number": 10,
+          "startedAt": "2026-09-22T21:50:14Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:50:23Z",
+          "conclusion": "success",
+          "name": "Run uv run python -m scripts.check_vocabulary",
+          "number": 11,
+          "startedAt": "2026-09-22T21:50:22Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:50:27Z",
+          "conclusion": "success",
+          "name": "Run uv run pytest --nbmake notebooks",
+          "number": 12,
+          "startedAt": "2026-09-22T21:50:23Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:50:28Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 13,
+          "startedAt": "2026-09-22T21:50:27Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:50:29Z",
+          "conclusion": "success",
+          "name": "Post Run astral-sh/setup-uv@v6",
+          "number": 24,
+          "startedAt": "2026-09-22T21:50:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:50:29Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 25,
+          "startedAt": "2026-09-22T21:50:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:50:29Z",
+          "conclusion": "success",
+          "name": "Stop containers",
+          "number": 26,
+          "startedAt": "2026-09-22T21:50:29Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:50:29Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 27,
+          "startedAt": "2026-09-22T21:50:29Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/mekala27-45/northstar/actions/runs/35788379934/job/106950652342"
+    },
+    {
+      "completedAt": "2026-09-22T21:45:34Z",
+      "conclusion": "success",
+      "databaseId": 106950652406,
+      "name": "containers",
+      "startedAt": "2026-09-22T21:44:02Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-09-22T21:44:04Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-09-22T21:44:03Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:44:08Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "startedAt": "2026-09-22T21:44:04Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:44:10Z",
+          "conclusion": "success",
+          "name": "Run astral-sh/setup-uv@v6",
+          "number": 3,
+          "startedAt": "2026-09-22T21:44:08Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:44:12Z",
+          "conclusion": "success",
+          "name": "Run uv sync --frozen",
+          "number": 4,
+          "startedAt": "2026-09-22T21:44:10Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:44:43Z",
+          "conclusion": "success",
+          "name": "Run uv run python -m packages.pipeline data --backend synthetic",
+          "number": 5,
+          "startedAt": "2026-09-22T21:44:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:45:07Z",
+          "conclusion": "success",
+          "name": "Run docker build -f Dockerfile.api -t northstar-api .",
+          "number": 6,
+          "startedAt": "2026-09-22T21:44:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:45:26Z",
+          "conclusion": "success",
+          "name": "Run docker build -f Dockerfile.pipeline -t northstar-pipeline .",
+          "number": 7,
+          "startedAt": "2026-09-22T21:45:07Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:45:31Z",
+          "conclusion": "success",
+          "name": "Run docker run --rm northstar-pipeline uv run python -c \"import lightgbm, scipy, duckdb\"",
+          "number": 8,
+          "startedAt": "2026-09-22T21:45:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:45:32Z",
+          "conclusion": "success",
+          "name": "Post Run astral-sh/setup-uv@v6",
+          "number": 15,
+          "startedAt": "2026-09-22T21:45:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:45:32Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 16,
+          "startedAt": "2026-09-22T21:45:32Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-09-22T21:45:33Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 17,
+          "startedAt": "2026-09-22T21:45:32Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/mekala27-45/northstar/actions/runs/35788379934/job/106950652406"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/mekala27-45/northstar/actions/runs/35788379934",
+  "python_tests": {
+    "passed": 105,
+    "skipped": 1,
+    "skip_reason": "LibreOffice unavailable on hosted CI; native recalculation and mutation passed locally"
+  },
+  "notebook_tests": {
+    "passed": 4
+  }
+}

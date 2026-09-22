@@ -779,6 +779,7 @@ docs/
   demo.gif
   metrics.md
   models.md
+  releases/v0.1.0.md
   runbook.md
   social-preview.png
 .github/workflows/

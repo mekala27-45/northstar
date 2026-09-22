@@ -1,0 +1,97 @@
+{
+  "url": "https://mekala27-45.github.io/northstar",
+  "outcome": "passed",
+  "documents": [
+    {
+      "route": "report",
+      "title": "Executive memo",
+      "source": "/northstar/report/memo.html",
+      "text_length": 10084,
+      "beginning": "NORTHSTAR / DECISION MEMORANDUM\n\nMake delivery reliability the next experiment.\n\nTo the Chief Executive, Olist marketplace\nreal_olist. Snapshot 2018-10-17. BRL.\n\nThe answer\n\nI recommend a measured delivery-reliability pilot before broad cross-sell spending. The latest comparable week, beginning 2018-08-20, delivered R$ 125,413; sparse source coverage and unobserved delivery outcomes are marked separately. lightgbm estimates late risk with heldout PR AUC 0.088 and calibration error 5.2%; 4 of 5 promotion gates pass.\n\nWhat is going well\n\n3.1% of mature customers have repeated; the largest fifth of sellers accounts for 83.0% of delivered GMV. 3.0% of mature delivered customers repeat; BG/NBD holdout MAE is 0.013, versus 0.006 for predicting no repeat purchase.\n\nUse fully observed purchase cohorts to judge the outcome. The shared metric layer keeps the board report, workbook and charts on the same definition.\n\nWhat needs attention\n\nLate delivery is associated with -1.99 review stars after ",
+      "headings": [
+        "Make delivery reliability the next experiment.",
+        "The answer",
+        "What is going well",
+        "What needs attention",
+        "The action",
+        "Cost, risk and the decision rule",
+        "What would change my recommendation",
+        "Evidence register"
+      ]
+    },
+    {
+      "route": "notebooks",
+      "title": "Exploratory analysis",
+      "source": "/northstar/notebooks/01_eda.html",
+      "text_length": 4069,
+      "beginning": "\t\nThe boundary in the business calendar\n\nThis notebook reads the source-bound evidence produced by the tested pipeline. It does not contain a second business definition.\n\nIn [1]:\t\nfrom pathlib import Path\nimport json\nimport pandas as pd\nroot = Path.cwd()\nif not (root / 'results/manifest.json').exists(): root = root.parent\nm = json.loads((root / 'results/manifest.json').read_text(encoding='utf-8'))\nprint(m['metadata']['backend'], m['metadata']['as_of'], m['metadata']['data_hash'])\n\n\t\nreal_olist 2018-10-17 1ef0ef5468fdf4603387b33feb00b2c0a03baa8669079cb744c8d8c8cc579a80\n\nIn [2]:\t\nq = m['questions']['business']\nprint(q['answer'])\nprint(q['method'])\nfor item in q['limitations']: print(item)\n\n\t\nThe latest comparable week, beginning 2018-08-20, delivered R$ 125,413; sparse source coverage and unobserved delivery outcomes are marked separately.\nDelivered GMV equals delivered orders times average item value, at order grain. Weekly comparisons require a full calendar week, mature delivery outco",
+      "headings": [
+        "The boundary in the business calendar¶",
+        "A dead end, retained with its result¶",
+        "What moved into the pipeline and what did not¶"
+      ]
+    },
+    {
+      "route": "notebooks",
+      "title": "Reviews and text",
+      "source": "/northstar/notebooks/02_reviews.html",
+      "text_length": 7109,
+      "beginning": "\t\nWhat survives adjustment in customer reviews?\n\nThis notebook reads the source-bound evidence produced by the tested pipeline. It does not contain a second business definition.\n\nIn [1]:\t\nfrom pathlib import Path\nimport json\nimport pandas as pd\nroot = Path.cwd()\nif not (root / 'results/manifest.json').exists(): root = root.parent\nm = json.loads((root / 'results/manifest.json').read_text(encoding='utf-8'))\nprint(m['metadata']['backend'], m['metadata']['as_of'], m['metadata']['data_hash'])\n\n\t\nreal_olist 2018-10-17 1ef0ef5468fdf4603387b33feb00b2c0a03baa8669079cb744c8d8c8cc579a80\n\nIn [2]:\t\nq = m['questions']['experience']\nprint(q['answer'])\nprint(q['method'])\nfor item in q['limitations']: print(item)\n\n\t\nLate delivery is associated with -1.99 review stars after weighting; Portuguese text predicts the exact star rating with heldout macro F1 0.424.\nA multivariate linear review model includes lateness, freight ratio, category, seller, payment type, installments, item value and distance. Interv",
+      "headings": [
+        "What survives adjustment in customer reviews?¶",
+        "A dead end, retained with its result¶",
+        "What moved into the pipeline and what did not¶"
+      ]
+    },
+    {
+      "route": "notebooks",
+      "title": "Forecast selection",
+      "source": "/northstar/notebooks/03_forecast_selection.html",
+      "text_length": 5576,
+      "beginning": "\t\nA forecast earns its place against a baseline\n\nThis notebook reads the source-bound evidence produced by the tested pipeline. It does not contain a second business definition.\n\nIn [1]:\t\nfrom pathlib import Path\nimport json\nimport pandas as pd\nroot = Path.cwd()\nif not (root / 'results/manifest.json').exists(): root = root.parent\nm = json.loads((root / 'results/manifest.json').read_text(encoding='utf-8'))\nprint(m['metadata']['backend'], m['metadata']['as_of'], m['metadata']['data_hash'])\n\n\t\nreal_olist 2018-10-17 1ef0ef5468fdf4603387b33feb00b2c0a03baa8669079cb744c8d8c8cc579a80\n\nIn [2]:\t\nq = m['questions']['forecast']\nprint(q['answer'])\nprint(q['method'])\nfor item in q['limitations']: print(item)\n\n\t\nets was selected on the early folds; its mean backtest WAPE is 14.9%, with 37.5% measured interval coverage on untouched later folds.\nWeekly GMV and order forecasts compare naive, seasonal naive, moving average, damped ETS, and a recursive LightGBM model over eight rolling origins. Each origi",
+      "headings": [
+        "A forecast earns its place against a baseline¶",
+        "A dead end, retained with its result¶",
+        "What moved into the pipeline and what did not¶"
+      ]
+    },
+    {
+      "route": "notebooks",
+      "title": "Late delivery model",
+      "source": "/northstar/notebooks/04_late_delivery_model.html",
+      "text_length": 5988,
+      "beginning": "\t\nCalibrated logistics risk at purchase time\n\nThis notebook reads the source-bound evidence produced by the tested pipeline. It does not contain a second business definition.\n\nIn [1]:\t\nfrom pathlib import Path\nimport json\nimport pandas as pd\nroot = Path.cwd()\nif not (root / 'results/manifest.json').exists(): root = root.parent\nm = json.loads((root / 'results/manifest.json').read_text(encoding='utf-8'))\nprint(m['metadata']['backend'], m['metadata']['as_of'], m['metadata']['data_hash'])\n\n\t\nreal_olist 2018-10-17 1ef0ef5468fdf4603387b33feb00b2c0a03baa8669079cb744c8d8c8cc579a80\n\nIn [2]:\t\nq = m['questions']['logistics']\nprint(q['answer'])\nprint(q['method'])\nfor item in q['limitations']: print(item)\n\n\t\nlightgbm estimates late risk with heldout PR AUC 0.088 and calibration error 5.2%; 4 of 5 promotion gates pass.\nBase rate, logistic regression, and LightGBM use chronological training, calibration, and test periods. Outcome labels must have arrived before the next partition starts. Seller histo",
+      "headings": [
+        "Calibrated logistics risk at purchase time¶",
+        "A dead end, retained with its result¶",
+        "What moved into the pipeline and what did not¶"
+      ]
+    },
+    {
+      "route": "warehouse",
+      "title": "dbt warehouse documentation",
+      "source": "/northstar/warehouse-docs/index.html",
+      "text_length": 4735,
+      "beginning": "Overview\n Project\n Database\n Group\nSources\nraw\n\n\nExposures\nDashboard\n\n\nProjects\nnorthstar\nmacros\nmodels\nintermediate\nmarts\nagg_daily\nagg_monthly\nagg_state\nagg_weekly\ndim_customer\ndim_date\ndim_geo\ndim_product\ndim_seller\nf\nact_order_items\nfact_orders\nfact_payments\nfact_reviews\nmetric_orders\nstaging\ntests\nfact_orders table\nDetails\nDescription\nColumns\nReferenced By\nDepends On\nCode\nDetails\nTAGS\nuntagged\n \nOWNER\nTYPE\ntable\nPACKAGE\nnorthstar\nLANGUAGE\nsql\nRELATION\nwarehouse.main.fact_orders\nACCESS\nprotected\nVERSION\nCONTRACT\nNot Enforced\nDescription\n\nOne row per accepted order. Items, payments and reviews are each aggregated before joining. Unknown physical features remain null.\n\nColumns\nCOLUMN\tTYPE\tDESCRIPTION\tCONSTRAINTS\tDATA TESTS\tMORE?\n\norder_id\n\tVARCHAR\n\n\torder id\t\tU N\t\n\ncustomer_id\n\tVARCHAR\n\n\tcustomer id\t\tN F\t\n\ncustomer_unique_id\n\tVARCHAR\n\n\tcustomer unique id\t\tN\t\n\npurchase_date\n\tDATE\n\n\tpurchase date\t\tN F\t\n\npurchase_timestamp\n\tTIMESTAMP\n\n\tpurchase timestamp\t\tN\t\n\ndelivered_date\n\tDATE\n\n\t\t\t\t\n",
+      "headings": [
+        "\n                    fact_orders\n                    table\n                ",
+        "\n                \n                0 search results\n            "
+      ]
+    }
+  ],
+  "client_errors": [],
+  "http_errors": [
+    {
+      "url": "https://mekala27-45.github.io/northstar/warehouse-docs/%7B%7B%20getIcon(item.type,%20'off')%20%7D%7D",
+      "status": 404
+    },
+    {
+      "url": "https://mekala27-45.github.io/northstar/warehouse-docs/%7B%7B%20getIcon(item.type,%20'on')%20%7D%7D",
+      "status": 404
+    }
+  ],
+  "notes": [
+    "dbt uses absolutely positioned content with a zero-height body; visible headings and project navigation are the appropriate render assertions.",
+    "Two transient getIcon template requests return404 before Angular binds image sources. They occur in the unmodified dbt bundle on both local and hosted pages; all documentation content renders and there are no JavaScript errors."
+  ]
+}

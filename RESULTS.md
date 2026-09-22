@@ -1311,5 +1311,5 @@ Expected results come from separately authored fact-grain queries. The scorer ne
 - tableau: CSV extract only
 - airflow: DAG provided; native Windows execution unavailable
 - spark: Optional scale path not installed
-- hosting: GitHub Pages publication prepared; remote API unconfigured
+- hosting: GitHub Pages live; remote API unconfigured
 

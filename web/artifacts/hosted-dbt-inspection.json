@@ -1,0 +1,46 @@
+[
+  {
+    "name": "hosted",
+    "url": "https://mekala27-45.github.io/northstar/warehouse-docs/index.html",
+    "body": {
+      "height": 0,
+      "display": "block",
+      "visibility": "visible",
+      "children": 4
+    },
+    "errors": [],
+    "http": [
+      {
+        "url": "https://mekala27-45.github.io/northstar/warehouse-docs/%7B%7B%20getIcon(item.type,%20'on')%20%7D%7D",
+        "status": 404
+      },
+      {
+        "url": "https://mekala27-45.github.io/northstar/warehouse-docs/%7B%7B%20getIcon(item.type,%20'off')%20%7D%7D",
+        "status": 404
+      }
+    ],
+    "content": "Overview\n Project\n Database\n Group\nSources\nraw\n\n\nExposures\nDashboard\n\n\nProjects\nnorthstar\n\nWelcome!\n\nWelcome to the auto-generated documentation for your dbt project!\n\nNavigation\n\nYou can use the Project and Database navigation tabs on the left side of the window to explore the models in your project.\n\nProject Tab\n\nThe Project tab mirrors the directory structure of your dbt project. In this tab, you can see all of the models defined in your dbt project, as well as models imported from dbt packages.\n\nDatabase Tab\n\nThe Database tab also exposes your models, but in a format that looks more like a database explorer. This view shows relations (tables and views) grouped into database schemas. Note that ephemeral models are not shown in this interface, as they do not exist in the database.\n\nGraph Exploration\n\nYou can click the blue icon on the bottom-right corner of the page to view the lineage graph of your models.\n\nOn model pages, you'll see the immediate parents and children of the model you're exploring. By clicking the Expand button at the top-right of this lineage pane, you'll be able to see all of the models that are used to build, or are built from, the model you're exploring.\n\nOnce expanded, you'll be able to use the --select and --exclude model selection syntax to filter the models in the graph. For more information on model selection, check out the dbt docs.\n\nNote that you can also right-click on models to interactively filter and explore the graph.\n\nMore information\nWhat is dbt?\nRead the dbt viewpoint\nInstallation\nJoin the dbt Community for questions and discussion"
+  },
+  {
+    "name": "local",
+    "url": "http://127.0.0.1:3007/northstar/warehouse-docs/index.html",
+    "body": {
+      "height": 0,
+      "display": "block",
+      "visibility": "visible",
+      "children": 4
+    },
+    "errors": [],
+    "http": [
+      {
+        "url": "http://127.0.0.1:3007/northstar/warehouse-docs/%7B%7B%20getIcon(item.type,%20'on')%20%7D%7D",
+        "status": 404
+      },
+      {
+        "url": "http://127.0.0.1:3007/northstar/warehouse-docs/%7B%7B%20getIcon(item.type,%20'off')%20%7D%7D",
+        "status": 404
+      }
+    ],
+    "content": "Overview\n Project\n Database\n Group\nSources\nraw\n\n\nExposures\nDashboard\n\n\nProjects\nnorthstar\n\nWelcome!\n\nWelcome to the auto-generated documentation for your dbt project!\n\nNavigation\n\nYou can use the Project and Database navigation tabs on the left side of the window to explore the models in your project.\n\nProject Tab\n\nThe Project tab mirrors the directory structure of your dbt project. In this tab, you can see all of the models defined in your dbt project, as well as models imported from dbt packages.\n\nDatabase Tab\n\nThe Database tab also exposes your models, but in a format that looks more like a database explorer. This view shows relations (tables and views) grouped into database schemas. Note that ephemeral models are not shown in this interface, as they do not exist in the database.\n\nGraph Exploration\n\nYou can click the blue icon on the bottom-right corner of the page to view the lineage graph of your models.\n\nOn model pages, you'll see the immediate parents and children of the model you're exploring. By clicking the Expand button at the top-right of this lineage pane, you'll be able to see all of the models that are used to build, or are built from, the model you're exploring.\n\nOnce expanded, you'll be able to use the --select and --exclude model selection syntax to filter the models in the graph. For more information on model selection, check out the dbt docs.\n\nNote that you can also right-click on models to interactively filter and explore the graph.\n\nMore information\nWhat is dbt?\nRead the dbt viewpoint\nInstallation\nJoin the dbt Community for questions and discussion"
+  }
+]
