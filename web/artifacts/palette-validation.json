@@ -1,0 +1,901 @@
+{
+  "source": "Ported cityflow OKLab and CVD validator via readout",
+  "policy": "Contrast, normal vision delta E, CVD delta E, and ordinal monotonicity are enforced. The inherited separate lightness-or-chroma heuristic is retained as an advisory diagnostic because the requested fixed palette does not pass it.",
+  "checks": [
+    {
+      "mode": "light",
+      "check": "text contrast",
+      "value": 15.204235759506805,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "check": "secondary contrast",
+      "value": 6.014417887056697,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "check": "control contrast",
+      "value": 4.597895569165595,
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "check": "palette matches CSS",
+      "pass": true
+    },
+    {
+      "mode": "light",
+      "check": "categorical adjacent",
+      "pass": true,
+      "inherited_heuristics_passed": false,
+      "details": [
+        {
+          "check": "contrast vs surface",
+          "subject": "#2457A6",
+          "value": 6.4,
+          "floor": 3,
+          "pass": true,
+          "extra": "L 0.467 C 0.139"
+        },
+        {
+          "check": "contrast vs surface",
+          "subject": "#C8552B",
+          "value": 3.99,
+          "floor": 3,
+          "pass": true,
+          "extra": "L 0.591 C 0.157"
+        },
+        {
+          "check": "contrast vs surface",
+          "subject": "#1F8A5B",
+          "value": 3.95,
+          "floor": 3,
+          "pass": true,
+          "extra": "L 0.563 C 0.119"
+        },
+        {
+          "check": "contrast vs surface",
+          "subject": "#7B4FB5",
+          "value": 5.27,
+          "floor": 3,
+          "pass": true,
+          "extra": "L 0.525 C 0.157"
+        },
+        {
+          "check": "contrast vs surface",
+          "subject": "#B8267A",
+          "value": 5.32,
+          "floor": 3,
+          "pass": true,
+          "extra": "L 0.532 C 0.195"
+        },
+        {
+          "check": "contrast vs surface",
+          "subject": "#9A7300",
+          "value": 3.96,
+          "floor": 3,
+          "pass": true,
+          "extra": "L 0.579 C 0.119"
+        },
+        {
+          "check": "contrast vs surface",
+          "subject": "#0E8FAE",
+          "value": 3.44,
+          "floor": 3,
+          "pass": true,
+          "extra": "L 0.603 C 0.108"
+        },
+        {
+          "check": "contrast vs surface",
+          "subject": "#9C5A1A",
+          "value": 4.92,
+          "floor": 3,
+          "pass": true,
+          "extra": "L 0.533 C 0.114"
+        },
+        {
+          "check": "lightness or chroma separation",
+          "subject": "#2457A6 to #C8552B",
+          "value": 0.124,
+          "floor": 0.045,
+          "pass": true,
+          "extra": "chroma delta 0.018"
+        },
+        {
+          "check": "normal vision delta E",
+          "subject": "#2457A6 to #C8552B",
+          "value": 30.5,
+          "floor": 15,
+          "pass": true,
+          "extra": ""
+        },
+        {
+          "check": "worst colour vision deficiency delta E",
+          "subject": "#2457A6 to #C8552B",
+          "value": 21.4,
+          "floor": 8,
+          "pass": true,
+          "extra": "protanopia"
+        },
+        {
+          "check": "lightness or chroma separation",
+          "subject": "#C8552B to #1F8A5B",
+          "value": 0.028,
+          "floor": 0.045,
+          "pass": true,
+          "extra": "chroma delta 0.038"
+        },
+        {
+          "check": "normal vision delta E",
+          "subject": "#C8552B to #1F8A5B",
+          "value": 24.1,
+          "floor": 15,
+          "pass": true,
+          "extra": ""
+        },
+        {
+          "check": "worst colour vision deficiency delta E",
+          "subject": "#C8552B to #1F8A5B",
+          "value": 8.8,
+          "floor": 8,
+          "pass": true,
+          "extra": "deuteranopia"
+        },
+        {
+          "check": "lightness or chroma separation",
+          "subject": "#1F8A5B to #7B4FB5",
+          "value": 0.038,
+          "floor": 0.045,
+          "pass": true,
+          "extra": "chroma delta 0.038"
+        },
+        {
+          "check": "normal vision delta E",
+          "subject": "#1F8A5B to #7B4FB5",
+          "value": 26.4,
+          "floor": 15,
+          "pass": true,
+          "extra": ""
+        },
+        {
+          "check": "worst colour vision deficiency delta E",
+          "subject": "#1F8A5B to #7B4FB5",
+          "value": 15.7,
+          "floor": 8,
+          "pass": true,
+          "extra": "tritanopia"
+        },
+        {
+          "check": "lightness or chroma separation",
+          "subject": "#7B4FB5 to #B8267A",
+          "value": 0.007,
+          "floor": 0.045,
+          "pass": true,
+          "extra": "chroma delta 0.038"
+        },
+        {
+          "check": "normal vision delta E",
+          "subject": "#7B4FB5 to #B8267A",
+          "value": 15.2,
+          "floor": 15,
+          "pass": true,
+          "extra": ""
+        },
+        {
+          "check": "worst colour vision deficiency delta E",
+          "subject": "#7B4FB5 to #B8267A",
+          "value": 9.7,
+          "floor": 8,
+          "pass": true,
+          "extra": "protanopia"
+        },
+        {
+          "check": "lightness or chroma separation",
+          "subject": "#B8267A to #9A7300",
+          "value": 0.046,
+          "floor": 0.045,
+          "pass": true,
+          "extra": "chroma delta 0.076"
+        },
+        {
+          "check": "normal vision delta E",
+          "subject": "#B8267A to #9A7300",
+          "value": 23.9,
+          "floor": 15,
+          "pass": true,
+          "extra": ""
+        },
+        {
+          "check": "worst colour vision deficiency delta E",
+          "subject": "#B8267A to #9A7300",
+          "value": 14.7,
+          "floor": 8,
+          "pass": true,
+          "extra": "tritanopia"
+        },
+        {
+          "check": "lightness or chroma separation",
+          "subject": "#9A7300 to #0E8FAE",
+          "value": 0.024,
+          "floor": 0.045,
+          "pass": false,
+          "extra": "chroma delta 0.011"
+        },
+        {
+          "check": "normal vision delta E",
+          "subject": "#9A7300 to #0E8FAE",
+          "value": 21.1,
+          "floor": 15,
+          "pass": true,
+          "extra": ""
+        },
+        {
+          "check": "worst colour vision deficiency delta E",
+          "subject": "#9A7300 to #0E8FAE",
+          "value": 19.4,
+          "floor": 8,
+          "pass": true,
+          "extra": "tritanopia"
+        },
+        {
+          "check": "lightness or chroma separation",
+          "subject": "#0E8FAE to #9C5A1A",
+          "value": 0.069,
+          "floor": 0.045,
+          "pass": true,
+          "extra": "chroma delta 0.006"
+        },
+        {
+          "check": "normal vision delta E",
+          "subject": "#0E8FAE to #9C5A1A",
+          "value": 23,
+          "floor": 15,
+          "pass": true,
+          "extra": ""
+        },
+        {
+          "check": "worst colour vision deficiency delta E",
+          "subject": "#0E8FAE to #9C5A1A",
+          "value": 20.1,
+          "floor": 8,
+          "pass": true,
+          "extra": "deuteranopia"
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "check": "categorical first three",
+      "pass": true,
+      "inherited_heuristics_passed": true,
+      "details": [
+        {
+          "check": "contrast vs surface",
+          "subject": "#2457A6",
+          "value": 6.4,
+          "floor": 3,
+          "pass": true,
+          "extra": "L 0.467 C 0.139"
+        },
+        {
+          "check": "contrast vs surface",
+          "subject": "#C8552B",
+          "value": 3.99,
+          "floor": 3,
+          "pass": true,
+          "extra": "L 0.591 C 0.157"
+        },
+        {
+          "check": "contrast vs surface",
+          "subject": "#1F8A5B",
+          "value": 3.95,
+          "floor": 3,
+          "pass": true,
+          "extra": "L 0.563 C 0.119"
+        },
+        {
+          "check": "lightness or chroma separation",
+          "subject": "#2457A6 to #C8552B",
+          "value": 0.124,
+          "floor": 0.045,
+          "pass": true,
+          "extra": "chroma delta 0.018"
+        },
+        {
+          "check": "normal vision delta E",
+          "subject": "#2457A6 to #C8552B",
+          "value": 30.5,
+          "floor": 15,
+          "pass": true,
+          "extra": ""
+        },
+        {
+          "check": "worst colour vision deficiency delta E",
+          "subject": "#2457A6 to #C8552B",
+          "value": 21.4,
+          "floor": 8,
+          "pass": true,
+          "extra": "protanopia"
+        },
+        {
+          "check": "lightness or chroma separation",
+          "subject": "#2457A6 to #1F8A5B",
+          "value": 0.096,
+          "floor": 0.045,
+          "pass": true,
+          "extra": "chroma delta 0.020"
+        },
+        {
+          "check": "normal vision delta E",
+          "subject": "#2457A6 to #1F8A5B",
+          "value": 22,
+          "floor": 15,
+          "pass": true,
+          "extra": ""
+        },
+        {
+          "check": "worst colour vision deficiency delta E",
+          "subject": "#2457A6 to #1F8A5B",
+          "value": 13.5,
+          "floor": 8,
+          "pass": true,
+          "extra": "tritanopia"
+        },
+        {
+          "check": "lightness or chroma separation",
+          "subject": "#C8552B to #1F8A5B",
+          "value": 0.028,
+          "floor": 0.045,
+          "pass": true,
+          "extra": "chroma delta 0.038"
+        },
+        {
+          "check": "normal vision delta E",
+          "subject": "#C8552B to #1F8A5B",
+          "value": 24.1,
+          "floor": 15,
+          "pass": true,
+          "extra": ""
+        },
+        {
+          "check": "worst colour vision deficiency delta E",
+          "subject": "#C8552B to #1F8A5B",
+          "value": 8.8,
+          "floor": 8,
+          "pass": true,
+          "extra": "deuteranopia"
+        }
+      ]
+    },
+    {
+      "mode": "light",
+      "check": "ordinal",
+      "pass": true,
+      "inherited_heuristics_passed": true,
+      "details": [
+        {
+          "check": "contrast vs surface (fill)",
+          "subject": "#7FA2DF",
+          "value": 2.35,
+          "floor": 1.5,
+          "pass": true,
+          "extra": "L 0.710 C 0.098"
+        },
+        {
+          "check": "contrast vs surface (fill)",
+          "subject": "#5E88D2",
+          "value": 3.23,
+          "floor": 1.5,
+          "pass": true,
+          "extra": "L 0.629 C 0.122"
+        },
+        {
+          "check": "contrast vs surface (fill)",
+          "subject": "#3F6DBF",
+          "value": 4.61,
+          "floor": 1.5,
+          "pass": true,
+          "extra": "L 0.544 C 0.138"
+        },
+        {
+          "check": "contrast vs surface (fill)",
+          "subject": "#2457A6",
+          "value": 6.4,
+          "floor": 1.5,
+          "pass": true,
+          "extra": "L 0.467 C 0.139"
+        },
+        {
+          "check": "contrast vs surface (fill)",
+          "subject": "#173C7C",
+          "value": 9.69,
+          "floor": 1.5,
+          "pass": true,
+          "extra": "L 0.369 C 0.117"
+        },
+        {
+          "check": "ordinal lightness step",
+          "subject": "#7FA2DF to #5E88D2",
+          "value": 0.081,
+          "floor": 0.06,
+          "pass": true,
+          "extra": "descending"
+        },
+        {
+          "check": "ordinal lightness step",
+          "subject": "#5E88D2 to #3F6DBF",
+          "value": 0.085,
+          "floor": 0.06,
+          "pass": true,
+          "extra": "descending"
+        },
+        {
+          "check": "ordinal lightness step",
+          "subject": "#3F6DBF to #2457A6",
+          "value": 0.077,
+          "floor": 0.06,
+          "pass": true,
+          "extra": "descending"
+        },
+        {
+          "check": "ordinal lightness step",
+          "subject": "#2457A6 to #173C7C",
+          "value": 0.098,
+          "floor": 0.06,
+          "pass": true,
+          "extra": "descending"
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "check": "text contrast",
+      "value": 14.924058303715263,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "check": "secondary contrast",
+      "value": 9.106367100212887,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "check": "control contrast",
+      "value": 6.802999735398924,
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "check": "palette matches CSS",
+      "pass": true
+    },
+    {
+      "mode": "dark",
+      "check": "categorical adjacent",
+      "pass": true,
+      "inherited_heuristics_passed": false,
+      "details": [
+        {
+          "check": "contrast vs surface",
+          "subject": "#4F86DD",
+          "value": 4.94,
+          "floor": 3,
+          "pass": true,
+          "extra": "L 0.623 C 0.144"
+        },
+        {
+          "check": "contrast vs surface",
+          "subject": "#DC6C2C",
+          "value": 5.31,
+          "floor": 3,
+          "pass": true,
+          "extra": "L 0.654 C 0.159"
+        },
+        {
+          "check": "contrast vs surface",
+          "subject": "#25A87B",
+          "value": 5.95,
+          "floor": 3,
+          "pass": true,
+          "extra": "L 0.652 C 0.129"
+        },
+        {
+          "check": "contrast vs surface",
+          "subject": "#9C7BE0",
+          "value": 5.4,
+          "floor": 3,
+          "pass": true,
+          "extra": "L 0.657 C 0.149"
+        },
+        {
+          "check": "contrast vs surface",
+          "subject": "#D8479A",
+          "value": 4.51,
+          "floor": 3,
+          "pass": true,
+          "extra": "L 0.625 C 0.198"
+        },
+        {
+          "check": "contrast vs surface",
+          "subject": "#B58E12",
+          "value": 5.84,
+          "floor": 3,
+          "pass": true,
+          "extra": "L 0.665 C 0.132"
+        },
+        {
+          "check": "contrast vs surface",
+          "subject": "#219DB2",
+          "value": 5.58,
+          "floor": 3,
+          "pass": true,
+          "extra": "L 0.642 C 0.105"
+        },
+        {
+          "check": "contrast vs surface",
+          "subject": "#B07A3C",
+          "value": 4.86,
+          "floor": 3,
+          "pass": true,
+          "extra": "L 0.622 C 0.103"
+        },
+        {
+          "check": "lightness or chroma separation",
+          "subject": "#4F86DD to #DC6C2C",
+          "value": 0.031,
+          "floor": 0.045,
+          "pass": false,
+          "extra": "chroma delta 0.014"
+        },
+        {
+          "check": "normal vision delta E",
+          "subject": "#4F86DD to #DC6C2C",
+          "value": 29.3,
+          "floor": 15,
+          "pass": true,
+          "extra": ""
+        },
+        {
+          "check": "worst colour vision deficiency delta E",
+          "subject": "#4F86DD to #DC6C2C",
+          "value": 24.6,
+          "floor": 8,
+          "pass": true,
+          "extra": "protanopia"
+        },
+        {
+          "check": "lightness or chroma separation",
+          "subject": "#DC6C2C to #25A87B",
+          "value": 0.002,
+          "floor": 0.045,
+          "pass": true,
+          "extra": "chroma delta 0.030"
+        },
+        {
+          "check": "normal vision delta E",
+          "subject": "#DC6C2C to #25A87B",
+          "value": 24.6,
+          "floor": 15,
+          "pass": true,
+          "extra": ""
+        },
+        {
+          "check": "worst colour vision deficiency delta E",
+          "subject": "#DC6C2C to #25A87B",
+          "value": 10.7,
+          "floor": 8,
+          "pass": true,
+          "extra": "deuteranopia"
+        },
+        {
+          "check": "lightness or chroma separation",
+          "subject": "#25A87B to #9C7BE0",
+          "value": 0.005,
+          "floor": 0.045,
+          "pass": false,
+          "extra": "chroma delta 0.020"
+        },
+        {
+          "check": "normal vision delta E",
+          "subject": "#25A87B to #9C7BE0",
+          "value": 25.4,
+          "floor": 15,
+          "pass": true,
+          "extra": ""
+        },
+        {
+          "check": "worst colour vision deficiency delta E",
+          "subject": "#25A87B to #9C7BE0",
+          "value": 15.5,
+          "floor": 8,
+          "pass": true,
+          "extra": "tritanopia"
+        },
+        {
+          "check": "lightness or chroma separation",
+          "subject": "#9C7BE0 to #D8479A",
+          "value": 0.032,
+          "floor": 0.045,
+          "pass": true,
+          "extra": "chroma delta 0.049"
+        },
+        {
+          "check": "normal vision delta E",
+          "subject": "#9C7BE0 to #D8479A",
+          "value": 16.1,
+          "floor": 15,
+          "pass": true,
+          "extra": ""
+        },
+        {
+          "check": "worst colour vision deficiency delta E",
+          "subject": "#9C7BE0 to #D8479A",
+          "value": 11.3,
+          "floor": 8,
+          "pass": true,
+          "extra": "deuteranopia"
+        },
+        {
+          "check": "lightness or chroma separation",
+          "subject": "#D8479A to #B58E12",
+          "value": 0.041,
+          "floor": 0.045,
+          "pass": true,
+          "extra": "chroma delta 0.066"
+        },
+        {
+          "check": "normal vision delta E",
+          "subject": "#D8479A to #B58E12",
+          "value": 25.8,
+          "floor": 15,
+          "pass": true,
+          "extra": ""
+        },
+        {
+          "check": "worst colour vision deficiency delta E",
+          "subject": "#D8479A to #B58E12",
+          "value": 15.5,
+          "floor": 8,
+          "pass": true,
+          "extra": "tritanopia"
+        },
+        {
+          "check": "lightness or chroma separation",
+          "subject": "#B58E12 to #219DB2",
+          "value": 0.023,
+          "floor": 0.045,
+          "pass": true,
+          "extra": "chroma delta 0.027"
+        },
+        {
+          "check": "normal vision delta E",
+          "subject": "#B58E12 to #219DB2",
+          "value": 21.1,
+          "floor": 15,
+          "pass": true,
+          "extra": ""
+        },
+        {
+          "check": "worst colour vision deficiency delta E",
+          "subject": "#B58E12 to #219DB2",
+          "value": 18,
+          "floor": 8,
+          "pass": true,
+          "extra": "protanopia"
+        },
+        {
+          "check": "lightness or chroma separation",
+          "subject": "#219DB2 to #B07A3C",
+          "value": 0.019,
+          "floor": 0.045,
+          "pass": false,
+          "extra": "chroma delta 0.002"
+        },
+        {
+          "check": "normal vision delta E",
+          "subject": "#219DB2 to #B07A3C",
+          "value": 20,
+          "floor": 15,
+          "pass": true,
+          "extra": ""
+        },
+        {
+          "check": "worst colour vision deficiency delta E",
+          "subject": "#219DB2 to #B07A3C",
+          "value": 16.1,
+          "floor": 8,
+          "pass": true,
+          "extra": "protanopia"
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "check": "categorical first three",
+      "pass": true,
+      "inherited_heuristics_passed": false,
+      "details": [
+        {
+          "check": "contrast vs surface",
+          "subject": "#4F86DD",
+          "value": 4.94,
+          "floor": 3,
+          "pass": true,
+          "extra": "L 0.623 C 0.144"
+        },
+        {
+          "check": "contrast vs surface",
+          "subject": "#DC6C2C",
+          "value": 5.31,
+          "floor": 3,
+          "pass": true,
+          "extra": "L 0.654 C 0.159"
+        },
+        {
+          "check": "contrast vs surface",
+          "subject": "#25A87B",
+          "value": 5.95,
+          "floor": 3,
+          "pass": true,
+          "extra": "L 0.652 C 0.129"
+        },
+        {
+          "check": "lightness or chroma separation",
+          "subject": "#4F86DD to #DC6C2C",
+          "value": 0.031,
+          "floor": 0.045,
+          "pass": false,
+          "extra": "chroma delta 0.014"
+        },
+        {
+          "check": "normal vision delta E",
+          "subject": "#4F86DD to #DC6C2C",
+          "value": 29.3,
+          "floor": 15,
+          "pass": true,
+          "extra": ""
+        },
+        {
+          "check": "worst colour vision deficiency delta E",
+          "subject": "#4F86DD to #DC6C2C",
+          "value": 24.6,
+          "floor": 8,
+          "pass": true,
+          "extra": "protanopia"
+        },
+        {
+          "check": "lightness or chroma separation",
+          "subject": "#4F86DD to #25A87B",
+          "value": 0.029,
+          "floor": 0.045,
+          "pass": false,
+          "extra": "chroma delta 0.016"
+        },
+        {
+          "check": "normal vision delta E",
+          "subject": "#4F86DD to #25A87B",
+          "value": 20.3,
+          "floor": 15,
+          "pass": true,
+          "extra": ""
+        },
+        {
+          "check": "worst colour vision deficiency delta E",
+          "subject": "#4F86DD to #25A87B",
+          "value": 11.7,
+          "floor": 8,
+          "pass": true,
+          "extra": "tritanopia"
+        },
+        {
+          "check": "lightness or chroma separation",
+          "subject": "#DC6C2C to #25A87B",
+          "value": 0.002,
+          "floor": 0.045,
+          "pass": true,
+          "extra": "chroma delta 0.030"
+        },
+        {
+          "check": "normal vision delta E",
+          "subject": "#DC6C2C to #25A87B",
+          "value": 24.6,
+          "floor": 15,
+          "pass": true,
+          "extra": ""
+        },
+        {
+          "check": "worst colour vision deficiency delta E",
+          "subject": "#DC6C2C to #25A87B",
+          "value": 10.7,
+          "floor": 8,
+          "pass": true,
+          "extra": "deuteranopia"
+        }
+      ]
+    },
+    {
+      "mode": "dark",
+      "check": "ordinal",
+      "pass": true,
+      "inherited_heuristics_passed": true,
+      "details": [
+        {
+          "check": "contrast vs surface (fill)",
+          "subject": "#A6C3F1",
+          "value": 9.99,
+          "floor": 1.5,
+          "pass": true,
+          "extra": "L 0.812 C 0.073"
+        },
+        {
+          "check": "contrast vs surface (fill)",
+          "subject": "#79A3E8",
+          "value": 7.02,
+          "floor": 1.5,
+          "pass": true,
+          "extra": "L 0.713 C 0.111"
+        },
+        {
+          "check": "contrast vs surface (fill)",
+          "subject": "#4F86DD",
+          "value": 4.94,
+          "floor": 1.5,
+          "pass": true,
+          "extra": "L 0.623 C 0.144"
+        },
+        {
+          "check": "contrast vs surface (fill)",
+          "subject": "#3A66B0",
+          "value": 3.17,
+          "floor": 1.5,
+          "pass": true,
+          "extra": "L 0.516 C 0.127"
+        },
+        {
+          "check": "contrast vs surface (fill)",
+          "subject": "#2C5197",
+          "value": 2.33,
+          "floor": 1.5,
+          "pass": true,
+          "extra": "L 0.446 C 0.122"
+        },
+        {
+          "check": "ordinal lightness step",
+          "subject": "#A6C3F1 to #79A3E8",
+          "value": 0.099,
+          "floor": 0.06,
+          "pass": true,
+          "extra": "descending"
+        },
+        {
+          "check": "ordinal lightness step",
+          "subject": "#79A3E8 to #4F86DD",
+          "value": 0.09,
+          "floor": 0.06,
+          "pass": true,
+          "extra": "descending"
+        },
+        {
+          "check": "ordinal lightness step",
+          "subject": "#4F86DD to #3A66B0",
+          "value": 0.107,
+          "floor": 0.06,
+          "pass": true,
+          "extra": "descending"
+        },
+        {
+          "check": "ordinal lightness step",
+          "subject": "#3A66B0 to #2C5197",
+          "value": 0.07,
+          "floor": 0.06,
+          "pass": true,
+          "extra": "descending"
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

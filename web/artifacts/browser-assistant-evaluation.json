@@ -1,0 +1,290 @@
+{
+  "backend": "browser_grammar_duckdb_wasm",
+  "data_hash": "1ef0ef5468fdf4603387b33feb00b2c0a03baa8669079cb744c8d8c8cc579a80",
+  "as_of": "2018-10-17",
+  "evaluation": "UI query execution and CSV result comparison against independent fact-grain oracles",
+  "total": 40,
+  "passed": 40,
+  "cases": [
+    {
+      "id": "gold-01",
+      "category": "simple_metric",
+      "question": "What is the delivered gmv?",
+      "passed": true,
+      "rows": 1
+    },
+    {
+      "id": "gold-02",
+      "category": "simple_metric",
+      "question": "What is the orders?",
+      "passed": true,
+      "rows": 1
+    },
+    {
+      "id": "gold-03",
+      "category": "simple_metric",
+      "question": "What is the delivered orders?",
+      "passed": true,
+      "rows": 1
+    },
+    {
+      "id": "gold-04",
+      "category": "simple_metric",
+      "question": "What is the average order value?",
+      "passed": true,
+      "rows": 1
+    },
+    {
+      "id": "gold-05",
+      "category": "simple_metric",
+      "question": "What is the late rate?",
+      "passed": true,
+      "rows": 1
+    },
+    {
+      "id": "gold-06",
+      "category": "simple_metric",
+      "question": "What is the average review score?",
+      "passed": true,
+      "rows": 1
+    },
+    {
+      "id": "gold-07",
+      "category": "simple_metric",
+      "question": "What is the freight value?",
+      "passed": true,
+      "rows": 1
+    },
+    {
+      "id": "gold-08",
+      "category": "simple_metric",
+      "question": "What is the payment value?",
+      "passed": true,
+      "rows": 1
+    },
+    {
+      "id": "gold-09",
+      "category": "metric_by_dimension",
+      "question": "delivered gmv by state",
+      "passed": true,
+      "rows": 27
+    },
+    {
+      "id": "gold-10",
+      "category": "metric_by_dimension",
+      "question": "orders by state",
+      "passed": true,
+      "rows": 27
+    },
+    {
+      "id": "gold-11",
+      "category": "metric_by_dimension",
+      "question": "delivered orders by state",
+      "passed": true,
+      "rows": 27
+    },
+    {
+      "id": "gold-12",
+      "category": "metric_by_dimension",
+      "question": "average order value by state",
+      "passed": true,
+      "rows": 27
+    },
+    {
+      "id": "gold-13",
+      "category": "metric_by_dimension",
+      "question": "late rate by state",
+      "passed": true,
+      "rows": 27
+    },
+    {
+      "id": "gold-14",
+      "category": "metric_by_dimension",
+      "question": "average review score by state",
+      "passed": true,
+      "rows": 27
+    },
+    {
+      "id": "gold-15",
+      "category": "metric_by_dimension",
+      "question": "freight value by state",
+      "passed": true,
+      "rows": 27
+    },
+    {
+      "id": "gold-16",
+      "category": "metric_by_dimension",
+      "question": "payment value by state",
+      "passed": true,
+      "rows": 27
+    },
+    {
+      "id": "gold-17",
+      "category": "time_comparison",
+      "question": "Compare delivered gmv in 2017 and 2018",
+      "passed": true,
+      "rows": 2
+    },
+    {
+      "id": "gold-18",
+      "category": "time_comparison",
+      "question": "Compare orders in 2017 and 2018",
+      "passed": true,
+      "rows": 2
+    },
+    {
+      "id": "gold-19",
+      "category": "time_comparison",
+      "question": "Compare delivered orders in 2017 and 2018",
+      "passed": true,
+      "rows": 2
+    },
+    {
+      "id": "gold-20",
+      "category": "time_comparison",
+      "question": "Compare average order value in 2017 and 2018",
+      "passed": true,
+      "rows": 2
+    },
+    {
+      "id": "gold-21",
+      "category": "time_comparison",
+      "question": "Compare late rate in 2017 and 2018",
+      "passed": true,
+      "rows": 2
+    },
+    {
+      "id": "gold-22",
+      "category": "time_comparison",
+      "question": "Compare average review score in 2017 and 2018",
+      "passed": true,
+      "rows": 2
+    },
+    {
+      "id": "gold-23",
+      "category": "time_comparison",
+      "question": "Compare freight value in 2017 and 2018",
+      "passed": true,
+      "rows": 2
+    },
+    {
+      "id": "gold-24",
+      "category": "time_comparison",
+      "question": "Compare payment value in 2017 and 2018",
+      "passed": true,
+      "rows": 2
+    },
+    {
+      "id": "gold-25",
+      "category": "filter_and_rank",
+      "question": "Top 5 delivered gmv by category in SP",
+      "passed": true,
+      "rows": 5
+    },
+    {
+      "id": "gold-26",
+      "category": "filter_and_rank",
+      "question": "Top 5 orders by category in SP",
+      "passed": true,
+      "rows": 5
+    },
+    {
+      "id": "gold-27",
+      "category": "filter_and_rank",
+      "question": "Top 5 delivered orders by category in SP",
+      "passed": true,
+      "rows": 5
+    },
+    {
+      "id": "gold-28",
+      "category": "filter_and_rank",
+      "question": "Top 5 average order value by category in SP",
+      "passed": true,
+      "rows": 5
+    },
+    {
+      "id": "gold-29",
+      "category": "filter_and_rank",
+      "question": "Top 5 late rate by category in SP",
+      "passed": true,
+      "rows": 5
+    },
+    {
+      "id": "gold-30",
+      "category": "filter_and_rank",
+      "question": "Top 5 average review score by category in SP",
+      "passed": true,
+      "rows": 5
+    },
+    {
+      "id": "gold-31",
+      "category": "filter_and_rank",
+      "question": "Top 5 freight value by category in SP",
+      "passed": true,
+      "rows": 5
+    },
+    {
+      "id": "gold-32",
+      "category": "filter_and_rank",
+      "question": "Top 5 payment value by category in SP",
+      "passed": true,
+      "rows": 5
+    },
+    {
+      "id": "gold-33",
+      "category": "multi_table_join",
+      "question": "delivered gmv by state with join",
+      "passed": true,
+      "rows": 27
+    },
+    {
+      "id": "gold-34",
+      "category": "multi_table_join",
+      "question": "orders by state with join",
+      "passed": true,
+      "rows": 27
+    },
+    {
+      "id": "gold-35",
+      "category": "multi_table_join",
+      "question": "delivered orders by state with join",
+      "passed": true,
+      "rows": 27
+    },
+    {
+      "id": "gold-36",
+      "category": "multi_table_join",
+      "question": "average order value by state with join",
+      "passed": true,
+      "rows": 27
+    },
+    {
+      "id": "gold-37",
+      "category": "multi_table_join",
+      "question": "late rate by state with join",
+      "passed": true,
+      "rows": 27
+    },
+    {
+      "id": "gold-38",
+      "category": "multi_table_join",
+      "question": "average review score by state with join",
+      "passed": true,
+      "rows": 27
+    },
+    {
+      "id": "gold-39",
+      "category": "multi_table_join",
+      "question": "freight value by state with join",
+      "passed": true,
+      "rows": 27
+    },
+    {
+      "id": "gold-40",
+      "category": "multi_table_join",
+      "question": "payment value by state with join",
+      "passed": true,
+      "rows": 27
+    }
+  ]
+}
