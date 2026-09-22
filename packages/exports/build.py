@@ -8,6 +8,7 @@ from typing import Any, cast
 import duckdb
 from openpyxl import Workbook, load_workbook
 from openpyxl.chart import LineChart, Reference
+from openpyxl.chart.axis import TextAxis
 from openpyxl.formatting.rule import CellIsRule
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils.cell import get_column_letter
@@ -116,7 +117,7 @@ def build(root: Path, manifest: dict[str, Any]) -> dict[str, Any]:
     chart.add_data(Reference(monthly_sheet, min_col=14, min_row=1, max_row=plot_row - 1), titles_from_data=True)
     chart.set_categories(Reference(monthly_sheet, min_col=13, min_row=2, max_row=plot_row - 1))
     chart.display_blanks = "gap"
-    chart.x_axis.tickLblSkip = 2
+    cast(TextAxis, chart.x_axis).tickLblSkip = 2
     chart.series[0].smooth = False
     chart.height, chart.width = 9, 19
     chart.legend = None
