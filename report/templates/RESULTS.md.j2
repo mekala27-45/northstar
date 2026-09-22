@@ -1,0 +1,56 @@
+# Measured results
+
+Source: {{ m.metadata.backend }}. Snapshot: {{ m.metadata.as_of }}. Data fingerprint: `{{ m.metadata.data_hash }}`.
+
+{% for slug,q in m.questions.items() %}
+## {{ q.title }}
+
+{{ q.answer }}
+
+{{ q.method }}
+
+{% for chart in q.charts %}{{ chart.callout }}
+
+{% endfor %}{% for t in q.tables %}
+### {{ t.title }}
+
+| {% for c in t.columns %}{{ c }} | {% endfor %}
+| {% for c in t.columns %}--- | {% endfor %}
+{% for row in t.rows[:20] %}| {% for c in t.columns %}{{ row[c]|decimal }} | {% endfor %}
+{% endfor %}
+
+{% endfor %}Limitations:
+{% for line in q.limitations %}
+- {{ line }}
+{% endfor %}
+
+{% endfor %}
+## Assistant execution scorecard
+
+| Category | Backend | Passed | Total | Accuracy |
+| --- | --- | --- | --- | --- |
+{% for r in m.assistant.scorecard %}| {{ r.category }} | {{ r.backend }} | {{ r.passed }} | {{ r.total }} | {{ r.accuracy|percent }} |
+{% endfor %}
+
+Expected results come from separately authored fact-grain queries. The scorer never asks a model to grade itself. The paid backend was not run; its spend ceiling is disabled by default.
+
+## Quarantine by rule
+
+| Rule | Table | Count |
+| --- | --- | --- |
+{% for r in m.quality.quarantine %}| {{ r.rule }} | {{ r.table }} | {{ r.count|number }} |
+{% endfor %}
+
+## Reconciliation
+
+{{ m.quality.reconciliation|length }} metric and grain comparisons are recorded in the base manifest. Failed comparisons: {{ m.reconciliation_failures }}. These compare separately aggregated source facts with the shipped metric copies.
+
+## First automated insights
+
+{% for r in m.insights[:3] %}- {{ r.text }}
+{% endfor %}
+
+## Availability
+
+{% for name,status in m.capabilities.items() %}- {{ name }}: {{ status }}
+{% endfor %}

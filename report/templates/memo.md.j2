@@ -1,0 +1,45 @@
+# Chief executive memo
+
+To: Chief Executive, Olist marketplace
+
+Source: {{ m.metadata.backend }}. As of {{ m.metadata.as_of }}. Values in BRL.
+
+## The answer
+
+I recommend a measured delivery-reliability pilot before broad cross-sell spending. {{ m.questions.business.answer }} {{ m.questions.logistics.answer }} I would judge the pilot against delivered merchandise value and review outcomes on fully observed purchase cohorts.
+
+## What is going well
+
+{{ m.questions.growth.answer }} {{ m.questions.customers.answer }} The warehouse lets us compare orders, items, payments and reviews without multiplying item values across joins. It retains recent cohorts so the missing delivery outcome is visible.
+
+## What is going wrong
+
+{{ m.questions.experience.answer }} {{ m.questions.basket.answer }} {{ m.questions.anomalies.answer }} Recent purchases have an incomplete delivery window. Calling that a sales collapse would mix an observation problem with a business problem.
+
+## The recommendation, its cost and risk
+
+I would start with the seller and route groups identified by the logistics scorecard. Use the descriptive seller scorecard to choose an operations review cohort. The late-risk candidate has not passed every promotion gate and stays in evaluation. Randomize a proactive delivery update among eligible orders. Keep the current customer experience as the control. Measure delivery complaints and reviews after their maturity windows, and retain the assigned group regardless of whether an update was delivered.
+
+The dataset does not contain contact costs, staff capacity, gross margin or the cost of a failed promise. I would ask operations to price analyst time, message delivery and compensation before funding the pilot. Until those costs are supplied, I cannot state a defensible return on investment or spending ceiling. The principal risk is warning customers about an order that would have arrived on time. A second risk is moving attention away from customers with less history in the model.
+
+## What would change my recommendation
+
+{{ m.questions.forecast.answer }} I would change course if an adequately powered randomized pilot failed to improve review outcomes, or if its full cost exceeded the value of the observed benefit. Historical adjustment does not establish that changing a delivery warning changes customer satisfaction. {{ m.questions.sellers.answer }} The next decision requires experimental evidence and operating costs, not a more elaborate dashboard.
+
+## Appendix: evidence behind each conclusion
+
+{% for slug,q in m.questions.items() if slug not in ['report','quality','ask'] %}### {{ q.title }}
+
+{{ q.answer }}
+
+{% for chart in q.charts %}- {{ chart.title }}: {{ chart.callout }}
+{% endfor %}
+Method: {{ q.method }}
+
+Query:
+
+```sql
+{{ q.query }}
+```
+
+{% endfor %}
