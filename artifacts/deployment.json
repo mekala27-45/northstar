@@ -1,0 +1,9 @@
+{
+  "site_url": "https://mekala27-45.github.io/northstar/",
+  "repo_url": "https://github.com/mekala27-45/northstar",
+  "api_url": null,
+  "status": "GitHub Pages publication prepared; remote API unconfigured",
+  "api_reason": "No Fly or Neon credentials and no verified ongoing zero-cost Fly allowance",
+  "local_api": "Docker API and PostgreSQL query path verified",
+  "provider_reference": "https://fly.io/docs/about/billing/"
+}
