@@ -1,0 +1,28 @@
+-- Compiled from warehouse/metrics/metrics.yml.
+select date_trunc('week', purchase_date)::date as period,
+       COALESCE(SUM(delivered_gmv), 0) as delivered_gmv,
+       COUNT(*) as orders,
+       COUNT(*) FILTER (WHERE delivery_observed) as eligible_orders,
+       COUNT(*) FILTER (WHERE delivered_order) as delivered_orders,
+       SUM(delivered_gmv) / NULLIF(COUNT(*) FILTER (WHERE delivered_order), 0) as average_order_value,
+       COUNT(DISTINCT customer_unique_id) as customers,
+       COUNT(DISTINCT customer_unique_id) FILTER (WHERE delivered_order) as delivered_customers,
+       COUNT(*) FILTER (WHERE delivered_order) * 1.0 / NULLIF(COUNT(DISTINCT customer_unique_id) FILTER (WHERE delivered_order), 0) as orders_per_customer,
+       SUM(item_value) as item_value,
+       SUM(freight_value) as freight_value,
+       SUM(payment_value) as payment_value,
+       SUM(freight_value) FILTER (WHERE delivered_order) / NULLIF(SUM(delivered_gmv), 0) as freight_ratio,
+       COUNT(*) FILTER (WHERE delivery_observed AND order_status='canceled') * 1.0 / NULLIF(COUNT(*) FILTER (WHERE delivery_observed), 0) as cancellation_rate,
+       COUNT(*) FILTER (WHERE delivered_order AND is_late) * 1.0 / NULLIF(COUNT(*) FILTER (WHERE delivered_order AND is_late IS NOT NULL), 0) as late_rate,
+       COUNT(*) FILTER (WHERE delivered_order AND NOT is_late) * 1.0 / NULLIF(COUNT(*) FILTER (WHERE delivered_order AND is_late IS NOT NULL), 0) as on_time_rate,
+       AVG(review_score) FILTER (WHERE review_observed) as average_review_score,
+       COUNT(*) FILTER (WHERE review_observed AND review_score IS NOT NULL) as reviewed_orders,
+       COUNT(*) FILTER (WHERE review_observed AND review_score <= 2) * 1.0 / NULLIF(COUNT(*) FILTER (WHERE review_observed AND review_score IS NOT NULL), 0) as low_review_rate,
+       AVG(delivery_days) FILTER (WHERE delivered_order) as average_delivery_days,
+       COUNT(*) FILTER (WHERE delivery_observed AND order_status='canceled') as canceled_orders,
+       COUNT(*) FILTER (WHERE delivered_order AND is_late) as late_orders,
+       COUNT(*) FILTER (WHERE review_observed AND review_score IS NOT NULL) * 1.0 / NULLIF(COUNT(*) FILTER (WHERE review_observed), 0) as review_coverage,
+       COUNT(*) FILTER (WHERE payment_type='credit_card') * 1.0 / NULLIF(COUNT(*), 0) as credit_card_share,
+       AVG(installments) as average_installments
+from {{ ref('metric_orders') }}
+group by 1
