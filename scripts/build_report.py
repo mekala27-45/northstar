@@ -8,12 +8,14 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 m = json.loads((root / "results/manifest.json").read_text(encoding="utf-8"))
 coverage = json.loads((root / "artifacts/coverage.json").read_text(encoding="utf-8"))
+browser = json.loads((root / "web/artifacts/browser-results.json").read_text(encoding="utf-8"))
 suite = ET.parse(root / "artifacts/pytest.xml").getroot()
 test_count = sum(int(row.attrib.get("tests", 0)) - int(row.attrib.get("failures", 0)) - int(row.attrib.get("errors", 0)) - int(row.attrib.get("skipped", 0)) for row in suite.iter("testsuite"))
 lines = ["# Northstar build report", "", f"Source: {m['metadata']['backend']}. Snapshot: {m['metadata']['as_of']}.",
     "", f"Python suite: {test_count} passing tests. Measured statement coverage: {coverage['totals']['percent_covered']:.2f}%.",
     f"Warehouse: {m['quality']['dbt']['passed']} passing dbt tests and {len(m['quality']['reconciliation'])} passing metric/grain reconciliations.",
     f"Assistant: {m['assistant']['passed']}/{m['assistant']['total']} independent golden cases.", "",
+    f"Production browser suite: {browser['stats']['expected']} passing tests, {browser['stats']['unexpected']} failures. Every answered browser golden case was compared with its numerical oracle.", "",
     "The workbook was recalculated in LibreOffice and checked against DuckDB. Changing a source input changed the summary by the expected amount.",
     "Both Dockerfiles build. Linux model imports and the container API-to-PostgreSQL query path were exercised.", "",
     "## KPI tree", "", "```json", json.dumps(m["questions"]["business"]["metrics"], indent=2), "```", ""]
@@ -28,6 +30,7 @@ lines += ["## Quarantine", "", "```json", json.dumps(m["quality"]["quarantine"],
           "## Remaining external and optional steps", "",
           "- Remote Fly/Neon API deployment needs provider credentials and a verified allowance consistent with the zero-cost requirement.",
           "- Power BI native report pages and an optional Tableau Public workbook are desktop deliverables. The extracts, relationships, theme and DAX are provided.",
+          "- The repository social preview image is provided in docs/social-preview.png. Applying it and pinning the repository require an authenticated GitHub browser session.",
           "- Multilingual transformer weights, BERTopic embeddings, PySpark and Airflow runtime execution were not available or enabled. No quality results are claimed for them.",
           "- The late-risk candidate failed promotion; forecast interval coverage is below its target. The seasonal forecast baseline did not outperform naive on the observed real-data folds.", "",
           "## Repository layout", "", "```text"]
