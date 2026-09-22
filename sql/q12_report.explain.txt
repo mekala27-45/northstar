@@ -1,0 +1,104 @@
+┌───────────────────────────┐
+│           TOP_N           │
+│    ────────────────────   │
+│          Top: 20          │
+│                           │
+│         Order By:         │
+│  burden.late_orders DESC  │
+│    burden.seller_id ASC   │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│         seller_id         │
+│        late_orders        │
+│      delivered_orders     │
+│        mean_review        │
+│   cumulative_late_share   │
+│                           │
+│         ~454 rows         │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             #0            │
+│             #1            │
+│             #2            │
+│             #3            │
+│             #4            │
+│             #5            │
+│             #5            │
+│                           │
+│         ~454 rows         │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│           WINDOW          │
+│    ────────────────────   │
+│        Projections:       │
+│   sum(late_orders) OVER   │
+│ (ORDER BY late_orders DESC│
+│  NULLS LAST, seller_id ASC│
+│   NULLS LAST ROWS BETWEEN │
+│   UNBOUNDED PRECEDING AND │
+│        CURRENT ROW)       │
+│  sum(late_orders) OVER () │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             0             │
+│        late_orders        │
+│      delivered_orders     │
+│        mean_review        │
+│                           │
+│         ~454 rows         │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│           FILTER          │
+│    ────────────────────   │
+│    (count_star() >= 30)   │
+│                           │
+│         ~454 rows         │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│       HASH_GROUP_BY       │
+│    ────────────────────   │
+│         Groups: #0        │
+│                           │
+│        Aggregates:        │
+│        count_star()       │
+│ count_star() FILTER (WHERE│
+│       #1) Filter: #1      │
+│          avg(#2)          │
+│                           │
+│        ~2,274 rows        │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│         seller_id         │
+│          is_late          │
+│        review_score       │
+│                           │
+│        ~14,205 rows       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│          SEQ_SCAN         │
+│    ────────────────────   │
+│           Table:          │
+│ warehouse.main.fact_orders│
+│                           │
+│   Type: Sequential Scan   │
+│                           │
+│        Projections:       │
+│        review_score       │
+│          is_late          │
+│         seller_id         │
+│                           │
+│          Filters:         │
+│  order_status='delivered' │
+│     delivery_observed     │
+│                           │
+│        ~14,205 rows       │
+└───────────────────────────┘
+

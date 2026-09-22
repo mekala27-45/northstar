@@ -1,0 +1,64 @@
+┌───────────────────────────┐
+│          ORDER_BY         │
+│    ────────────────────   │
+│      changes.date ASC     │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│           FILTER          │
+│    ────────────────────   │
+│   ((delivery_observed IS  │
+│        DISTINCT FROM      │
+│     prior_delivery) OR    │
+│    (review_observed IS    │
+│        DISTINCT FROM      │
+│      prior_review) OR     │
+│    (repeat_observed IS    │
+│        DISTINCT FROM      │
+│       prior_repeat))      │
+│                           │
+│         ~154 rows         │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             #0            │
+│             #1            │
+│             #2            │
+│             #3            │
+│             #4            │
+│             #5            │
+│             #6            │
+│                           │
+│         ~774 rows         │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│           WINDOW          │
+│    ────────────────────   │
+│        Projections:       │
+│   LAG(delivery_observed)  │
+│   OVER (ORDER BY date ASC │
+│         NULLS LAST)       │
+│ LAG(review_observed) OVER │
+│  (ORDER BY date ASC NULLS │
+│            LAST)          │
+│ LAG(repeat_observed) OVER │
+│  (ORDER BY date ASC NULLS │
+│            LAST)          │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│          SEQ_SCAN         │
+│    ────────────────────   │
+│           Table:          │
+│  warehouse.main.dim_date  │
+│                           │
+│   Type: Sequential Scan   │
+│                           │
+│        Projections:       │
+│            date           │
+│     delivery_observed     │
+│      review_observed      │
+│      repeat_observed      │
+│                           │
+│         ~774 rows         │
+└───────────────────────────┘
+

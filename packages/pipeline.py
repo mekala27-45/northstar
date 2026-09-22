@@ -44,6 +44,32 @@ def assemble(root: Path) -> dict[str, Any]:
         "method": "A fixed memo template draws every measured claim from the question manifest and lists its source queries.",
         "limitations": ["Operating costs and causal intervention effects are absent from this historical dataset."],
         "query": questions["logistics"]["query"], "tables": []}
+    import duckdb
+
+    from packages.questions.common import evidence
+    auxiliary_queries = {
+        "quality": """-- Lag locates the exact point where outcome maturity changes.
+WITH changes AS (SELECT date,delivery_observed,review_observed,repeat_observed,
+LAG(delivery_observed) OVER (ORDER BY date) AS prior_delivery,
+LAG(review_observed) OVER (ORDER BY date) AS prior_review,
+LAG(repeat_observed) OVER (ORDER BY date) AS prior_repeat FROM dim_date)
+SELECT * FROM changes WHERE delivery_observed IS DISTINCT FROM prior_delivery
+OR review_observed IS DISTINCT FROM prior_review OR repeat_observed IS DISTINCT FROM prior_repeat ORDER BY date""",
+        "ask": """-- Ranking after governed aggregation preserves order grain.
+WITH state_value AS (SELECT customer_state,SUM(delivered_gmv) AS value FROM metric_orders GROUP BY 1)
+SELECT *,DENSE_RANK() OVER (ORDER BY value DESC) AS value_rank FROM state_value ORDER BY value_rank""",
+        "report": """-- Prioritize descriptive late-order burden without deploying an unpromoted model.
+WITH burden AS (SELECT seller_id,COUNT(*) FILTER (WHERE is_late) AS late_orders,
+COUNT(*) AS delivered_orders,AVG(review_score) AS mean_review FROM metric_orders
+WHERE delivered_order GROUP BY 1 HAVING COUNT(*) >= 30)
+SELECT *,SUM(late_orders) OVER (ORDER BY late_orders DESC,seller_id ROWS UNBOUNDED PRECEDING)
+/NULLIF(SUM(late_orders) OVER (),0) AS cumulative_late_share FROM burden
+ORDER BY late_orders DESC,seller_id LIMIT 20""",
+    }
+    with duckdb.connect(str(root / "data/warehouse.duckdb"), read_only=True) as con:
+        for slug, query in auxiliary_queries.items():
+            questions[slug]["query"] = query
+            evidence(root, con, f"q{questions[slug]['id']:02d}_{slug}", query)
     metrics = questions["business"]["metrics"]
     kpis = [{"key": key, "label": label, "value": metrics[key], "unit": unit, "detail": detail} for key, label, unit, detail in [
         ("latest_week_gmv", "Weekly delivered GMV", "BRL", "Latest comparable week: " + str(metrics["latest_observed_week"])),
@@ -64,7 +90,7 @@ def assemble(root: Path) -> dict[str, Any]:
     deployment = read(root, "artifacts/deployment.json") if deployment_path.exists() else {"site_url": None, "api_url": None, "status": "local"}
     manifest = {**base, "questions": questions, "kpis": kpis, "insights": insights, "assistant": assistant,
                 "reconciliation_failures": failures, "deployment": deployment,
-                "capabilities": {"warehouse": "Executed dbt with real source data and independent metric reconciliation",
+                "capabilities": {"warehouse": "Executed dbt with labeled source data and independent metric reconciliation",
                   "api": "FastAPI with PostgreSQL and SQLite persistence tests", "assistant": "Offline grammar evaluated; paid path disabled",
                   "nlp": "Held-out TF-IDF baseline and NMF topics; external model weights not downloaded",
                   "powerbi": "Star schema extracts, DAX and theme; native desktop report not created",
