@@ -14,9 +14,12 @@ Source: {{ m.metadata.backend }}. Snapshot: {{ m.metadata.as_of }}. Data fingerp
 {% endfor %}{% for t in q.tables %}
 ### {{ t.title }}
 
+{% if t.rows|length > 120 %}Preview of the first 20 of {{ t.rows|length }} rows. The complete table is in [the evidence manifest](results/manifest.json), under `questions.{{ slug }}.tables`.
+
+{% endif %}
 | {% for c in t.columns %}{{ c }} | {% endfor %}
 | {% for c in t.columns %}--- | {% endfor %}
-{% for row in t.rows[:20] %}| {% for c in t.columns %}{{ row[c]|decimal }} | {% endfor %}
+{% for row in (t.rows[:20] if t.rows|length > 120 else t.rows) %}| {% for c in t.columns %}{{ row[c]|decimal }} | {% endfor %}
 {% endfor %}
 
 {% endfor %}Limitations:
