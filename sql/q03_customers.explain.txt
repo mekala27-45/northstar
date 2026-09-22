@@ -1,0 +1,118 @@
+┌───────────────────────────┐
+│          ORDER_BY         │
+│    ────────────────────   │
+│ rfm.customer_unique_id ASC│
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             #0            │
+│             #1            │
+│             #2            │
+│             #3            │
+│             #4            │
+│             #5            │
+│             #6            │
+│                           │
+│        ~12,768 rows       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│           WINDOW          │
+│    ────────────────────   │
+│        Projections:       │
+│  NTILE(5) OVER (ORDER BY  │
+│  monetary ASC NULLS LAST, │
+│   customer_unique_id ASC  │
+│         NULLS LAST)       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│           WINDOW          │
+│    ────────────────────   │
+│        Projections:       │
+│  NTILE(5) OVER (ORDER BY  │
+│  frequency ASC NULLS LAST,│
+│   customer_unique_id ASC  │
+│         NULLS LAST)       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│           WINDOW          │
+│    ────────────────────   │
+│        Projections:       │
+│  NTILE(5) OVER (ORDER BY  │
+│   recency_days DESC NULLS │
+│  LAST, customer_unique_id │
+│       ASC NULLS LAST)     │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             0             │
+│        recency_days       │
+│         frequency         │
+│          monetary         │
+│                           │
+│        ~12,768 rows       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│       CROSS_PRODUCT       ├──────────────┐
+└─────────────┬─────────────┘              │
+┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+│       HASH_GROUP_BY       ││         PROJECTION        │
+│    ────────────────────   ││    ────────────────────   │
+│         Groups: #0        ││ CASE  WHEN ((#1 > 1)) THEN│
+│                           ││   ("error"('More than one │
+│        Aggregates:        ││      row returned by a    │
+│          max(#1)          ││     subquery used as an   │
+│        count_star()       ││     expression - scalar   │
+│          sum(#2)          ││     subqueries can only   │
+│                           ││    return a single row.   │
+│                           ││          Use "SET         │
+│                           ││ scalar_subquery_error_on_m│
+│                           ││   ultiple_rows=false" to  │
+│                           ││     revert to previous    │
+│                           ││   behavior of returning a │
+│                           ││ random row.')) ELSE #0 END│
+│                           ││                           │
+│        ~12,768 rows       ││           ~1 row          │
+└─────────────┬─────────────┘└─────────────┬─────────────┘
+┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+│         PROJECTION        ││    UNGROUPED_AGGREGATE    │
+│    ────────────────────   ││    ────────────────────   │
+│     customer_unique_id    ││        Aggregates:        │
+│       purchase_date       ││        "first"(#0)        │
+│       delivered_gmv       ││        count_star()       │
+│                           ││                           │
+│        ~14,205 rows       ││                           │
+└─────────────┬─────────────┘└─────────────┬─────────────┘
+┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+│         PROJECTION        ││         PROJECTION        │
+│    ────────────────────   ││    ────────────────────   │
+│     customer_unique_id    ││             #0            │
+│       purchase_date       ││                           │
+│       delivered_gmv       ││                           │
+│                           ││                           │
+│        ~14,205 rows       ││           ~1 row          │
+└─────────────┬─────────────┘└─────────────┬─────────────┘
+┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+│          SEQ_SCAN         ││      COLUMN_DATA_SCAN     │
+│    ────────────────────   ││    ────────────────────   │
+│           Table:          ││                           │
+│ warehouse.main.fact_orders││                           │
+│                           ││                           │
+│   Type: Sequential Scan   ││                           │
+│                           ││                           │
+│        Projections:       ││                           │
+│     customer_unique_id    ││                           │
+│       purchase_date       ││                           │
+│        order_status       ││                           │
+│         item_value        ││                           │
+│     delivery_observed     ││                           │
+│                           ││                           │
+│          Filters:         ││                           │
+│  order_status='delivered' ││                           │
+│     delivery_observed     ││                           │
+│      repeat_observed      ││                           │
+│                           ││                           │
+│        ~14,205 rows       ││           ~1 row          │
+└───────────────────────────┘└───────────────────────────┘
+

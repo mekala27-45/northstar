@@ -1,0 +1,59 @@
+┌───────────────────────────┐
+│          ORDER_BY         │
+│    ────────────────────   │
+│       i.order_id ASC      │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│          order_id         │
+│         categories        │
+│           items           │
+│                           │
+│        ~14,189 rows       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│       HASH_GROUP_BY       │
+│    ────────────────────   │
+│         Groups: #0        │
+│                           │
+│        Aggregates:        │
+│     list(DISTINCT #1)     │
+│        count_star()       │
+│                           │
+│        ~14,189 rows       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│          order_id         │
+│          category         │
+│                           │
+│        ~16,092 rows       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         HASH_JOIN         │
+│    ────────────────────   │
+│      Join Type: INNER     │
+│                           │
+│        Conditions:        ├──────────────┐
+│    order_id = order_id    │              │
+│                           │              │
+│        ~16,092 rows       │              │
+└─────────────┬─────────────┘              │
+┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+│          SEQ_SCAN         ││          SEQ_SCAN         │
+│    ────────────────────   ││    ────────────────────   │
+│           Table:          ││           Table:          │
+│       warehouse.main      ││ warehouse.main.fact_orders│
+│     .fact_order_items     ││                           │
+│                           ││   Type: Sequential Scan   │
+│   Type: Sequential Scan   ││   Projections: order_id   │
+│                           ││                           │
+│        Projections:       ││          Filters:         │
+│          order_id         ││  order_status='delivered' │
+│          category         ││     delivery_observed     │
+│                           ││                           │
+│       ~112,642 rows       ││        ~14,205 rows       │
+└───────────────────────────┘└───────────────────────────┘
+

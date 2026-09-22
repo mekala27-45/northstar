@@ -1,0 +1,153 @@
+┌───────────────────────────┐
+│          ORDER_BY         │
+│    ────────────────────   │
+│    CAST(flags."week" AS   │
+│        VARCHAR) ASC       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│            week           │
+│       delivered_gmv       │
+│        observed_gmv       │
+│       placed_orders       │
+│    minimum_daily_orders   │
+│          censored         │
+│       source_sparse       │
+│     calendar_complete     │
+│         comparable        │
+│    comparability_reason   │
+│                           │
+│         ~387 rows         │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│            week           │
+│         comparable        │
+│        observed_gmv       │
+│       fully_observed      │
+│       placed_orders       │
+│    minimum_daily_orders   │
+│          censored         │
+│       source_sparse       │
+│     calendar_complete     │
+│                           │
+│         ~387 rows         │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│            week           │
+│       fully_observed      │
+│     calendar_complete     │
+│    minimum_daily_orders   │
+│       placed_orders       │
+│        observed_gmv       │
+│         comparable        │
+│                           │
+│         ~387 rows         │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             0             │
+│       fully_observed      │
+│     calendar_complete     │
+│    minimum_daily_orders   │
+│       placed_orders       │
+│        observed_gmv       │
+│                           │
+│         ~387 rows         │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│   PERFECT_HASH_GROUP_BY   │
+│    ────────────────────   │
+│         Groups: #0        │
+│                           │
+│        Aggregates:        │
+│        bool_and(#1)       │
+│        count_star()       │
+│          min(#2)          │
+│          sum(#3)          │
+│          sum(#4)          │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│            week           │
+│     delivery_observed     │
+│             #2            │
+│             #2            │
+│ COALESCE(delivered_gmv, 0 │
+│            .0)            │
+│                           │
+│         ~774 rows         │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│            date           │
+│     delivery_observed     │
+│ COALESCE(placed_orders, 0)│
+│       delivered_gmv       │
+│                           │
+│         ~774 rows         │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         HASH_JOIN         │
+│    ────────────────────   │
+│      Join Type: RIGHT     │
+│                           │
+│        Conditions:        ├──────────────┐
+│        date = date        │              │
+│                           │              │
+│         ~774 rows         │              │
+└─────────────┬─────────────┘              │
+┌─────────────┴─────────────┐┌─────────────┴─────────────┐
+│   PERFECT_HASH_GROUP_BY   ││          SEQ_SCAN         │
+│    ────────────────────   ││    ────────────────────   │
+│         Groups: #0        ││           Table:          │
+│                           ││  warehouse.main.dim_date  │
+│        Aggregates:        ││                           │
+│        count_star()       ││   Type: Sequential Scan   │
+│          sum(#1)          ││                           │
+│                           ││        Projections:       │
+│                           ││            date           │
+│                           ││     delivery_observed     │
+│                           ││                           │
+│                           ││         ~774 rows         │
+└─────────────┬─────────────┘└───────────────────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│            date           │
+│       delivered_gmv       │
+│                           │
+│        ~99,433 rows       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│       purchase_date       │
+│       delivered_gmv       │
+│                           │
+│        ~99,433 rows       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│          SEQ_SCAN         │
+│    ────────────────────   │
+│           Table:          │
+│ warehouse.main.fact_orders│
+│                           │
+│   Type: Sequential Scan   │
+│                           │
+│        Projections:       │
+│       purchase_date       │
+│        order_status       │
+│         item_value        │
+│     delivery_observed     │
+│                           │
+│        ~99,433 rows       │
+└───────────────────────────┘
+

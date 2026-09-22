@@ -1,0 +1,102 @@
+┌───────────────────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│__internal_decompress_strin│
+│           g(#0)           │
+│             #1            │
+│             #2            │
+│             #3            │
+│             #4            │
+│                           │
+│          ~0 rows          │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│          ORDER_BY         │
+│    ────────────────────   │
+│  avg(CAST(warehouse.main  │
+│ .metric_orders.is_late AS │
+│       INTEGER)) DESC      │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│__internal_compress_string_│
+│        uinteger(#0)       │
+│             #1            │
+│             #2            │
+│             #3            │
+│             #4            │
+│                           │
+│          ~28 rows         │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│__internal_decompress_strin│
+│           g(#0)           │
+│             #1            │
+│             #2            │
+│             #3            │
+│             #4            │
+│                           │
+│          ~28 rows         │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│       HASH_GROUP_BY       │
+│    ────────────────────   │
+│         Groups: #0        │
+│                           │
+│        Aggregates:        │
+│        count_star()       │
+│          avg(#1)          │
+│          avg(#2)          │
+│          avg(#3)          │
+│                           │
+│          ~28 rows         │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│       customer_state      │
+│  CAST(is_late AS INTEGER) │
+│       delivery_days       │
+│      date_diff('day',     │
+│       estimated_date,     │
+│       delivered_date)     │
+│                           │
+│        ~14,205 rows       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             #0            │
+│             #1            │
+│__internal_compress_string_│
+│        uinteger(#2)       │
+│             #3            │
+│             #4            │
+│                           │
+│        ~14,205 rows       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│          SEQ_SCAN         │
+│    ────────────────────   │
+│           Table:          │
+│ warehouse.main.fact_orders│
+│                           │
+│   Type: Sequential Scan   │
+│                           │
+│        Projections:       │
+│       delivered_date      │
+│       estimated_date      │
+│       customer_state      │
+│       delivery_days       │
+│          is_late          │
+│                           │
+│          Filters:         │
+│  order_status='delivered' │
+│     delivery_observed     │
+│                           │
+│        ~14,205 rows       │
+└───────────────────────────┘
+

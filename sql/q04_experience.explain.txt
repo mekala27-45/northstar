@@ -1,0 +1,114 @@
+┌───────────────────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             #0            │
+│             #1            │
+│             #2            │
+│             #3            │
+│__internal_decompress_strin│
+│           g(#4)           │
+│__internal_decompress_integ│
+│     ral_integer(#5, 0)    │
+│             #6            │
+│             #7            │
+│             #8            │
+│             #9            │
+│__internal_decompress_strin│
+│           g(#10)          │
+│__internal_decompress_strin│
+│           g(#11)          │
+│            #12            │
+│            #13            │
+│            #14            │
+│                           │
+│          ~0 rows          │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│          ORDER_BY         │
+│    ────────────────────   │
+│       warehouse.main      │
+│       .metric_orders      │
+│  .purchase_timestamp ASC  │
+│       warehouse.main      │
+│.metric_orders.order_id ASC│
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             #0            │
+│             #1            │
+│             #2            │
+│             #3            │
+│__internal_compress_string_│
+│        uhugeint(#4)       │
+│__internal_compress_integra│
+│     l_utinyint(#5, 0)     │
+│             #6            │
+│             #7            │
+│             #8            │
+│             #9            │
+│__internal_compress_string_│
+│       uinteger(#10)       │
+│__internal_compress_string_│
+│        ubigint(#11)       │
+│            #12            │
+│            #13            │
+│            #14            │
+│                           │
+│        ~14,205 rows       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│          order_id         │
+│     purchase_timestamp    │
+│         seller_id         │
+│          category         │
+│        payment_type       │
+│        installments       │
+│         item_value        │
+│       freight_value       │
+│        distance_km        │
+│          weight_g         │
+│       customer_state      │
+│        seller_state       │
+│          is_late          │
+│        review_score       │
+│        review_text        │
+│                           │
+│        ~14,205 rows       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│          SEQ_SCAN         │
+│    ────────────────────   │
+│           Table:          │
+│ warehouse.main.fact_orders│
+│                           │
+│   Type: Sequential Scan   │
+│                           │
+│        Projections:       │
+│          order_id         │
+│     purchase_timestamp    │
+│       customer_state      │
+│        seller_state       │
+│          category         │
+│         item_value        │
+│       freight_value       │
+│        review_score       │
+│        review_text        │
+│          is_late          │
+│          weight_g         │
+│        distance_km        │
+│         seller_id         │
+│        payment_type       │
+│        installments       │
+│                           │
+│          Filters:         │
+│  order_status='delivered' │
+│ (review_score IS NOT NULL)│
+│     delivery_observed     │
+│      review_observed      │
+│                           │
+│        ~14,205 rows       │
+└───────────────────────────┘
+

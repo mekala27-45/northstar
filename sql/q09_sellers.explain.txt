@@ -1,0 +1,110 @@
+┌───────────────────────────┐
+│          ORDER_BY         │
+│    ────────────────────   │
+│  dense_rank() OVER (ORDER │
+│   BY seller.delivered_gmv │
+│          DESC) ASC        │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             #0            │
+│             #1            │
+│             #2            │
+│             #3            │
+│             #4            │
+│             #5            │
+│             #6            │
+│                           │
+│        ~2,279 rows        │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│           WINDOW          │
+│    ────────────────────   │
+│        Projections:       │
+│  RANK_DENSE() OVER (ORDER │
+│    BY delivered_gmv DESC  │
+│         NULLS LAST)       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│       HASH_GROUP_BY       │
+│    ────────────────────   │
+│         Groups: #0        │
+│                           │
+│        Aggregates:        │
+│          sum(#1)          │
+│ avg(#2) FILTER (WHERE #4) │
+│         Filter: #4        │
+│ avg(#4) FILTER (WHERE #5) │
+│         Filter: #5        │
+│ avg(#6) FILTER (WHERE #6) │
+│         Filter: #6        │
+│        count_star()       │
+│                           │
+│        ~2,279 rows        │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│         seller_id         │
+│       delivered_gmv       │
+│  CAST(is_late AS INTEGER) │
+│      delivered_order      │
+│        review_score       │
+│      review_observed      │
+│   CAST((order_status =    │
+│  'canceled') AS INTEGER)  │
+│       eligible_order      │
+│                           │
+│        ~99,433 rows       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│        order_status       │
+│        review_score       │
+│          is_late          │
+│      review_observed      │
+│         seller_id         │
+│       delivered_gmv       │
+│       eligible_order      │
+│      delivered_order      │
+│                           │
+│        ~99,433 rows       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│        order_status       │
+│        review_score       │
+│          is_late          │
+│      review_observed      │
+│         seller_id         │
+│  (delivery_observed AND   │
+│ (order_status = 'delivered│
+│            '))            │
+│         item_value        │
+│       eligible_order      │
+│                           │
+│        ~99,433 rows       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│          SEQ_SCAN         │
+│    ────────────────────   │
+│           Table:          │
+│ warehouse.main.fact_orders│
+│                           │
+│   Type: Sequential Scan   │
+│                           │
+│        Projections:       │
+│        order_status       │
+│         item_value        │
+│        review_score       │
+│          is_late          │
+│     delivery_observed     │
+│      review_observed      │
+│         seller_id         │
+│                           │
+│        ~99,433 rows       │
+└───────────────────────────┘
+

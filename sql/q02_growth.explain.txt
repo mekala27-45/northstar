@@ -1,0 +1,108 @@
+┌───────────────────────────┐
+│          ORDER_BY         │
+│    ────────────────────   │
+│         month ASC         │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             0             │
+│         new_orders        │
+│       repeat_orders       │
+│       delivered_gmv       │
+│          censored         │
+│                           │
+│        ~49,716 rows       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│       HASH_GROUP_BY       │
+│    ────────────────────   │
+│         Groups: #0        │
+│                           │
+│        Aggregates:        │
+│ count_star() FILTER (WHERE│
+│       #2) Filter: #2      │
+│ count_star() FILTER (WHERE│
+│       #3) Filter: #3      │
+│          sum(#3)          │
+│        bool_and(#4)       │
+│                           │
+│        ~49,716 rows       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│           month           │
+│   (purchase_number = 1)   │
+│   (purchase_number > 1)   │
+│       delivered_gmv       │
+│     delivery_observed     │
+│                           │
+│        ~99,433 rows       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│       purchase_date       │
+│     delivery_observed     │
+│       delivered_gmv       │
+│      purchase_number      │
+│                           │
+│        ~99,433 rows       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│             #0            │
+│             #1            │
+│             #2            │
+│             #3            │
+│             #4            │
+│             #5            │
+│             #6            │
+│                           │
+│        ~99,433 rows       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│           WINDOW          │
+│    ────────────────────   │
+│        Projections:       │
+│     ROW_NUMBER() OVER     │
+│       (PARTITION BY       │
+│  customer_unique_id ORDER │
+│  BY purchase_timestamp ASC│
+│  NULLS LAST, order_id ASC │
+│         NULLS LAST)       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│         PROJECTION        │
+│    ────────────────────   │
+│          order_id         │
+│     customer_unique_id    │
+│       purchase_date       │
+│     purchase_timestamp    │
+│     delivery_observed     │
+│       delivered_gmv       │
+│                           │
+│        ~99,433 rows       │
+└─────────────┬─────────────┘
+┌─────────────┴─────────────┐
+│          SEQ_SCAN         │
+│    ────────────────────   │
+│           Table:          │
+│ warehouse.main.fact_orders│
+│                           │
+│   Type: Sequential Scan   │
+│                           │
+│        Projections:       │
+│          order_id         │
+│     customer_unique_id    │
+│       purchase_date       │
+│     purchase_timestamp    │
+│        order_status       │
+│         item_value        │
+│     delivery_observed     │
+│                           │
+│        ~99,433 rows       │
+└───────────────────────────┘
+
