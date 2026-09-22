@@ -1,0 +1,241 @@
+{
+  "metrics": {
+    "delivered_gmv": {
+      "name": "delivered_gmv",
+      "description": "Item value of delivered orders with a fully observed delivery window, in BRL.",
+      "sql": "COALESCE(SUM(delivered_gmv), 0)",
+      "grain": "order",
+      "direction": "up",
+      "censoring_rule": "delivery_45_days"
+    },
+    "orders": {
+      "name": "orders",
+      "description": "Accepted orders purchased in the selected period, including immature orders.",
+      "sql": "COUNT(*)",
+      "grain": "order",
+      "direction": "up",
+      "censoring_rule": "none_purchase_observed"
+    },
+    "eligible_orders": {
+      "name": "eligible_orders",
+      "description": "Orders whose purchase date has a fully observed delivery window.",
+      "sql": "COUNT(*) FILTER (WHERE delivery_observed)",
+      "grain": "order",
+      "direction": "neutral",
+      "censoring_rule": "delivery_45_days"
+    },
+    "delivered_orders": {
+      "name": "delivered_orders",
+      "description": "Delivered orders with a fully observed delivery window.",
+      "sql": "COUNT(*) FILTER (WHERE delivered_order)",
+      "grain": "order",
+      "direction": "up",
+      "censoring_rule": "delivery_45_days"
+    },
+    "average_order_value": {
+      "name": "average_order_value",
+      "description": "Delivered GMV divided by mature delivered orders, in BRL.",
+      "sql": "SUM(delivered_gmv) / NULLIF(COUNT(*) FILTER (WHERE delivered_order), 0)",
+      "grain": "order",
+      "direction": "up",
+      "censoring_rule": "delivery_45_days"
+    },
+    "customers": {
+      "name": "customers",
+      "description": "Distinct anonymized customers purchasing in the selected period.",
+      "sql": "COUNT(DISTINCT customer_unique_id)",
+      "grain": "customer",
+      "direction": "up",
+      "censoring_rule": "none_purchase_observed"
+    },
+    "delivered_customers": {
+      "name": "delivered_customers",
+      "description": "Distinct customers with a mature delivered order.",
+      "sql": "COUNT(DISTINCT customer_unique_id) FILTER (WHERE delivered_order)",
+      "grain": "customer",
+      "direction": "up",
+      "censoring_rule": "delivery_45_days"
+    },
+    "orders_per_customer": {
+      "name": "orders_per_customer",
+      "description": "Mature delivered orders per customer with a mature delivered order.",
+      "sql": "COUNT(*) FILTER (WHERE delivered_order) * 1.0 / NULLIF(COUNT(DISTINCT customer_unique_id) FILTER (WHERE delivered_order), 0)",
+      "grain": "customer",
+      "direction": "up",
+      "censoring_rule": "delivery_45_days"
+    },
+    "item_value": {
+      "name": "item_value",
+      "description": "Item value on all accepted orders, independent of outcome, in BRL.",
+      "sql": "SUM(item_value)",
+      "grain": "order",
+      "direction": "up",
+      "censoring_rule": "none_purchase_observed"
+    },
+    "freight_value": {
+      "name": "freight_value",
+      "description": "Freight value on all accepted orders, in BRL.",
+      "sql": "SUM(freight_value)",
+      "grain": "order",
+      "direction": "down",
+      "censoring_rule": "none_purchase_observed"
+    },
+    "payment_value": {
+      "name": "payment_value",
+      "description": "Sum of payments aggregated before joining to orders, in BRL.",
+      "sql": "SUM(payment_value)",
+      "grain": "order",
+      "direction": "up",
+      "censoring_rule": "none_purchase_observed"
+    },
+    "freight_ratio": {
+      "name": "freight_ratio",
+      "description": "Freight divided by item value on mature delivered orders.",
+      "sql": "SUM(freight_value) FILTER (WHERE delivered_order) / NULLIF(SUM(delivered_gmv), 0)",
+      "grain": "order",
+      "direction": "down",
+      "censoring_rule": "delivery_45_days"
+    },
+    "cancellation_rate": {
+      "name": "cancellation_rate",
+      "description": "Canceled orders divided by all delivery-mature orders.",
+      "sql": "COUNT(*) FILTER (WHERE delivery_observed AND order_status='canceled') * 1.0 / NULLIF(COUNT(*) FILTER (WHERE delivery_observed), 0)",
+      "grain": "order",
+      "direction": "down",
+      "censoring_rule": "delivery_45_days"
+    },
+    "late_rate": {
+      "name": "late_rate",
+      "description": "Mature delivered orders after the estimated delivery date divided by mature delivered orders with timing observed.",
+      "sql": "COUNT(*) FILTER (WHERE delivered_order AND is_late) * 1.0 / NULLIF(COUNT(*) FILTER (WHERE delivered_order AND is_late IS NOT NULL), 0)",
+      "grain": "order",
+      "direction": "down",
+      "censoring_rule": "delivery_45_days"
+    },
+    "on_time_rate": {
+      "name": "on_time_rate",
+      "description": "Mature delivered orders on or before the estimated date divided by mature delivered orders with timing observed.",
+      "sql": "COUNT(*) FILTER (WHERE delivered_order AND NOT is_late) * 1.0 / NULLIF(COUNT(*) FILTER (WHERE delivered_order AND is_late IS NOT NULL), 0)",
+      "grain": "order",
+      "direction": "up",
+      "censoring_rule": "delivery_45_days"
+    },
+    "average_review_score": {
+      "name": "average_review_score",
+      "description": "Mean per-order review score after the review observation window.",
+      "sql": "AVG(review_score) FILTER (WHERE review_observed)",
+      "grain": "order",
+      "direction": "up",
+      "censoring_rule": "review_60_days"
+    },
+    "reviewed_orders": {
+      "name": "reviewed_orders",
+      "description": "Orders with a review score after the review observation window.",
+      "sql": "COUNT(*) FILTER (WHERE review_observed AND review_score IS NOT NULL)",
+      "grain": "order",
+      "direction": "up",
+      "censoring_rule": "review_60_days"
+    },
+    "low_review_rate": {
+      "name": "low_review_rate",
+      "description": "Mature reviewed orders with score at most two divided by mature reviewed orders.",
+      "sql": "COUNT(*) FILTER (WHERE review_observed AND review_score <= 2) * 1.0 / NULLIF(COUNT(*) FILTER (WHERE review_observed AND review_score IS NOT NULL), 0)",
+      "grain": "order",
+      "direction": "down",
+      "censoring_rule": "review_60_days"
+    },
+    "average_delivery_days": {
+      "name": "average_delivery_days",
+      "description": "Mean elapsed days from purchase timestamp to delivery date for mature delivered orders.",
+      "sql": "AVG(delivery_days) FILTER (WHERE delivered_order)",
+      "grain": "order",
+      "direction": "down",
+      "censoring_rule": "delivery_45_days"
+    },
+    "canceled_orders": {
+      "name": "canceled_orders",
+      "description": "Number of canceled orders after the delivery window.",
+      "sql": "COUNT(*) FILTER (WHERE delivery_observed AND order_status='canceled')",
+      "grain": "order",
+      "direction": "down",
+      "censoring_rule": "delivery_45_days"
+    },
+    "late_orders": {
+      "name": "late_orders",
+      "description": "Number of late delivered orders after the delivery window.",
+      "sql": "COUNT(*) FILTER (WHERE delivered_order AND is_late)",
+      "grain": "order",
+      "direction": "down",
+      "censoring_rule": "delivery_45_days"
+    },
+    "review_coverage": {
+      "name": "review_coverage",
+      "description": "Share of review-mature orders with at least one review.",
+      "sql": "COUNT(*) FILTER (WHERE review_observed AND review_score IS NOT NULL) * 1.0 / NULLIF(COUNT(*) FILTER (WHERE review_observed), 0)",
+      "grain": "order",
+      "direction": "up",
+      "censoring_rule": "review_60_days"
+    },
+    "credit_card_share": {
+      "name": "credit_card_share",
+      "description": "Share of orders whose largest payment is a credit card payment.",
+      "sql": "COUNT(*) FILTER (WHERE payment_type='credit_card') * 1.0 / NULLIF(COUNT(*), 0)",
+      "grain": "order",
+      "direction": "neutral",
+      "censoring_rule": "none_purchase_observed"
+    },
+    "average_installments": {
+      "name": "average_installments",
+      "description": "Mean largest-payment installment count per order.",
+      "sql": "AVG(installments)",
+      "grain": "order",
+      "direction": "neutral",
+      "censoring_rule": "none_purchase_observed"
+    }
+  },
+  "aliases": {
+    "delivered_gmv": [
+      "delivered gmv",
+      "gmv",
+      "revenue"
+    ],
+    "orders": [
+      "orders",
+      "order count"
+    ],
+    "delivered_orders": [
+      "delivered orders"
+    ],
+    "average_order_value": [
+      "average order value",
+      "aov"
+    ],
+    "late_rate": [
+      "late rate",
+      "late delivery rate"
+    ],
+    "average_review_score": [
+      "average review score",
+      "review score",
+      "satisfaction"
+    ],
+    "freight_value": [
+      "freight value",
+      "freight"
+    ],
+    "payment_value": [
+      "payment value",
+      "payments"
+    ]
+  },
+  "dimensions": {
+    "state": "customer_state",
+    "seller state": "seller_state",
+    "category": "category",
+    "month": "strftime(purchase_date, '%Y-%m')",
+    "week": "date_trunc('week', purchase_date)",
+    "day": "purchase_date",
+    "payment type": "payment_type",
+    "seller": "seller_id"
+  }
+}
