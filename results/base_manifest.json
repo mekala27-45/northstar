@@ -1,0 +1,2299 @@
+{
+  "metadata": {
+    "backend": "real_olist",
+    "as_of": "2018-10-17",
+    "seed": null,
+    "generated_at": "2018-10-17T23:59:59Z",
+    "generation_clock": "deterministic source snapshot, not wall clock",
+    "raw_rows": {
+      "orders": 99441,
+      "customers": 99441,
+      "order_items": 112650,
+      "order_payments": 103886,
+      "order_reviews": 99224,
+      "products": 32951,
+      "sellers": 3095,
+      "geolocation": 1000163,
+      "category_translation": 71
+    },
+    "accepted_rows": {
+      "orders": 99433,
+      "customers": 99441,
+      "order_items": 112642,
+      "order_payments": 103878,
+      "order_reviews": 99216,
+      "products": 32951,
+      "sellers": 3095,
+      "geolocation": 1000121,
+      "category_translation": 71
+    },
+    "order_count": 99433,
+    "censoring_days": {
+      "delivery": 45,
+      "review": 60,
+      "repeat": 90
+    },
+    "data_hash": "1ef0ef5468fdf4603387b33feb00b2c0a03baa8669079cb744c8d8c8cc579a80",
+    "currency": "BRL",
+    "source_url": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+    "license": "CC BY-NC-SA 4.0"
+  },
+  "quality": {
+    "quarantine": [
+      {
+        "table": "category_translation",
+        "rule": "duplicate_source_key",
+        "count": 0,
+        "description": "Duplicate key on product_category_name; retain first source row",
+        "action": "reject"
+      },
+      {
+        "table": "customers",
+        "rule": "duplicate_source_key",
+        "count": 0,
+        "description": "Duplicate key on customer_id; retain first source row",
+        "action": "reject"
+      },
+      {
+        "table": "geolocation",
+        "rule": "coordinates_outside_brazil",
+        "count": 42,
+        "description": "Latitude [-33.8,5.3], longitude [-73.99,-34.7]",
+        "action": "reject"
+      },
+      {
+        "table": "order_items",
+        "rule": "duplicate_source_key",
+        "count": 0,
+        "description": "Duplicate key on order_id, order_item_id; retain first source row",
+        "action": "reject"
+      },
+      {
+        "table": "order_items",
+        "rule": "orphan_order_id",
+        "count": 8,
+        "description": "No accepted parent in orders.order_id",
+        "action": "reject"
+      },
+      {
+        "table": "order_items",
+        "rule": "orphan_product_id",
+        "count": 0,
+        "description": "No accepted parent in products.product_id",
+        "action": "reject"
+      },
+      {
+        "table": "order_items",
+        "rule": "orphan_seller_id",
+        "count": 0,
+        "description": "No accepted parent in sellers.seller_id",
+        "action": "reject"
+      },
+      {
+        "table": "order_payments",
+        "rule": "duplicate_source_key",
+        "count": 0,
+        "description": "Duplicate key on order_id, payment_sequential; retain first source row",
+        "action": "reject"
+      },
+      {
+        "table": "order_payments",
+        "rule": "orphan_order_id",
+        "count": 8,
+        "description": "No accepted parent in orders.order_id",
+        "action": "reject"
+      },
+      {
+        "table": "order_reviews",
+        "rule": "duplicate_source_key",
+        "count": 0,
+        "description": "Duplicate key on review_id, order_id; retain first source row",
+        "action": "reject"
+      },
+      {
+        "table": "order_reviews",
+        "rule": "orphan_order_id",
+        "count": 8,
+        "description": "No accepted parent in orders.order_id",
+        "action": "reject"
+      },
+      {
+        "table": "order_reviews",
+        "rule": "review_id_reused",
+        "count": 1603,
+        "description": "Review ID is not globally unique; use (review_id,order_id)",
+        "action": "retain_composite_key"
+      },
+      {
+        "table": "orders",
+        "rule": "delivered_without_timestamp",
+        "count": 8,
+        "description": "Delivered status requires delivery timestamp",
+        "action": "reject"
+      },
+      {
+        "table": "orders",
+        "rule": "delivery_before_purchase",
+        "count": 0,
+        "description": "Delivery timestamp precedes purchase",
+        "action": "reject"
+      },
+      {
+        "table": "orders",
+        "rule": "duplicate_source_key",
+        "count": 0,
+        "description": "Duplicate key on order_id; retain first source row",
+        "action": "reject"
+      },
+      {
+        "table": "orders",
+        "rule": "orphan_customer_id",
+        "count": 0,
+        "description": "No accepted parent in customers.customer_id",
+        "action": "reject"
+      },
+      {
+        "table": "products",
+        "rule": "duplicate_source_key",
+        "count": 0,
+        "description": "Duplicate key on product_id; retain first source row",
+        "action": "reject"
+      },
+      {
+        "table": "products",
+        "rule": "invalid_product_dimensions",
+        "count": 6,
+        "description": "Missing or nonpositive weight or dimensions are unknown, never zero",
+        "action": "repair_null"
+      },
+      {
+        "table": "sellers",
+        "rule": "duplicate_source_key",
+        "count": 0,
+        "description": "Duplicate key on seller_id; retain first source row",
+        "action": "reject"
+      },
+      {
+        "table": "orders",
+        "rule": "right_censored_delivery",
+        "count": 20,
+        "description": "Purchase within delivery observation window; retained and excluded only from delivery-based metrics",
+        "action": "mark_censored"
+      },
+      {
+        "table": "orders",
+        "rule": "sparse_month",
+        "count": 25,
+        "description": "Calendar months with fewer than 100 accepted orders are not comparable",
+        "action": "mark_not_comparable"
+      }
+    ],
+    "quarantined_row_evidence": 1683,
+    "reconciliation": [
+      {
+        "metric": "delivered_gmv",
+        "grain": "daily",
+        "expected": 13220248.930000013,
+        "actual": 13220248.93000001,
+        "difference": 1.4551915228366852e-10,
+        "passed": true,
+        "groups": 634,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "orders",
+        "grain": "daily",
+        "expected": 99433.0,
+        "actual": 99433.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 634,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "eligible_orders",
+        "grain": "daily",
+        "expected": 99413.0,
+        "actual": 99413.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 634,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "delivered_orders",
+        "grain": "daily",
+        "expected": 96470.0,
+        "actual": 96470.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 634,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "average_order_value",
+        "grain": "daily",
+        "expected": 84646.10263189973,
+        "actual": 84646.10263189973,
+        "difference": 3.126388037344441e-13,
+        "passed": true,
+        "groups": 634,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "customers",
+        "grain": "daily",
+        "expected": 98472.0,
+        "actual": 98472.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 634,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "delivered_customers",
+        "grain": "daily",
+        "expected": 95580.0,
+        "actual": 95580.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 634,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "orders_per_customer",
+        "grain": "daily",
+        "expected": 618.8467365982825,
+        "actual": 618.8467365982825,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 634,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "item_value",
+        "grain": "daily",
+        "expected": 13590394.520000013,
+        "actual": 13590394.52000001,
+        "difference": 1.1641532182693481e-10,
+        "passed": true,
+        "groups": 634,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "freight_value",
+        "grain": "daily",
+        "expected": 2251779.8,
+        "actual": 2251779.8,
+        "difference": 2.546585164964199e-11,
+        "passed": true,
+        "groups": 634,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "payment_value",
+        "grain": "daily",
+        "expected": 16007493.199999997,
+        "actual": 16007493.199999997,
+        "difference": 8.003553375601768e-11,
+        "passed": true,
+        "groups": 634,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "freight_ratio",
+        "grain": "daily",
+        "expected": 103.12577191929489,
+        "actual": 103.12577191929489,
+        "difference": 4.163336342344337e-16,
+        "passed": true,
+        "groups": 634,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "cancellation_rate",
+        "grain": "daily",
+        "expected": 10.699664836107484,
+        "actual": 10.699664836107484,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 634,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "late_rate",
+        "grain": "daily",
+        "expected": 34.46327213867345,
+        "actual": 34.46327213867345,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 634,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "on_time_rate",
+        "grain": "daily",
+        "expected": 577.5367278613267,
+        "actual": 577.5367278613267,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 634,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "average_review_score",
+        "grain": "daily",
+        "expected": 2459.0837115646673,
+        "actual": 2459.0837115646673,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 634,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "reviewed_orders",
+        "grain": "daily",
+        "expected": 97243.0,
+        "actual": 97243.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 634,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "low_review_rate",
+        "grain": "daily",
+        "expected": 93.39966129557598,
+        "actual": 93.39966129557598,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 634,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "average_delivery_days",
+        "grain": "daily",
+        "expected": 7724.759741825214,
+        "actual": 7724.759741825214,
+        "difference": 2.1316282072803006e-14,
+        "passed": true,
+        "groups": 634,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "canceled_orders",
+        "grain": "daily",
+        "expected": 606.0,
+        "actual": 606.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 634,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "late_orders",
+        "grain": "daily",
+        "expected": 6534.0,
+        "actual": 6534.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 634,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "review_coverage",
+        "grain": "daily",
+        "expected": 601.167615070846,
+        "actual": 601.167615070846,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 634,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "credit_card_share",
+        "grain": "daily",
+        "expected": 464.33594069608046,
+        "actual": 464.33594069608046,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 634,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "average_installments",
+        "grain": "daily",
+        "expected": 1848.3191603657283,
+        "actual": 1848.3191603657283,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 634,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "delivered_gmv",
+        "grain": "weekly",
+        "expected": 13220248.92999991,
+        "actual": 13220248.929999907,
+        "difference": 7.275957614183426e-10,
+        "passed": true,
+        "groups": 101,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "orders",
+        "grain": "weekly",
+        "expected": 99433.0,
+        "actual": 99433.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 101,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "eligible_orders",
+        "grain": "weekly",
+        "expected": 99413.0,
+        "actual": 99413.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 101,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "delivered_orders",
+        "grain": "weekly",
+        "expected": 96470.0,
+        "actual": 96470.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 101,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "average_order_value",
+        "grain": "weekly",
+        "expected": 12291.318513142063,
+        "actual": 12291.318513142063,
+        "difference": 4.831690603168681e-13,
+        "passed": true,
+        "groups": 101,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "customers",
+        "grain": "weekly",
+        "expected": 98349.0,
+        "actual": 98349.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 101,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "delivered_customers",
+        "grain": "weekly",
+        "expected": 95468.0,
+        "actual": 95468.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 101,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "orders_per_customer",
+        "grain": "weekly",
+        "expected": 92.46801552430713,
+        "actual": 92.46801552430713,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 101,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "item_value",
+        "grain": "weekly",
+        "expected": 13590394.519999906,
+        "actual": 13590394.519999903,
+        "difference": 7.8580342233181e-10,
+        "passed": true,
+        "groups": 101,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "freight_value",
+        "grain": "weekly",
+        "expected": 2251779.7999999984,
+        "actual": 2251779.799999998,
+        "difference": 1.2369127944111824e-10,
+        "passed": true,
+        "groups": 101,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "payment_value",
+        "grain": "weekly",
+        "expected": 16007493.2,
+        "actual": 16007493.200000001,
+        "difference": 6.402842700481415e-10,
+        "passed": true,
+        "groups": 101,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "freight_ratio",
+        "grain": "weekly",
+        "expected": 15.535054047168735,
+        "actual": 15.535054047168735,
+        "difference": 6.106226635438361e-16,
+        "passed": true,
+        "groups": 101,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "cancellation_rate",
+        "grain": "weekly",
+        "expected": 4.265143764547442,
+        "actual": 4.265143764547442,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 101,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "late_rate",
+        "grain": "weekly",
+        "expected": 5.84457784354571,
+        "actual": 5.84457784354571,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 101,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "on_time_rate",
+        "grain": "weekly",
+        "expected": 85.15542215645429,
+        "actual": 85.15542215645429,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 101,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "average_review_score",
+        "grain": "weekly",
+        "expected": 365.9509762261563,
+        "actual": 365.9509762261563,
+        "difference": 8.881784197001252e-16,
+        "passed": true,
+        "groups": 101,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "reviewed_orders",
+        "grain": "weekly",
+        "expected": 97243.0,
+        "actual": 97243.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 101,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "low_review_rate",
+        "grain": "weekly",
+        "expected": 17.620593543062594,
+        "actual": 17.620593543062594,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 101,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "average_delivery_days",
+        "grain": "weekly",
+        "expected": 1174.5391362340256,
+        "actual": 1174.5391362340258,
+        "difference": 6.039613253960852e-14,
+        "passed": true,
+        "groups": 101,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "canceled_orders",
+        "grain": "weekly",
+        "expected": 606.0,
+        "actual": 606.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 101,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "late_orders",
+        "grain": "weekly",
+        "expected": 6534.0,
+        "actual": 6534.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 101,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "review_coverage",
+        "grain": "weekly",
+        "expected": 92.27961706759358,
+        "actual": 92.27961706759358,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 101,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "credit_card_share",
+        "grain": "weekly",
+        "expected": 70.77638897725082,
+        "actual": 70.77638897725082,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 101,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "average_installments",
+        "grain": "weekly",
+        "expected": 277.5467183216539,
+        "actual": 277.5467183216539,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 101,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "delivered_gmv",
+        "grain": "monthly",
+        "expected": 13220248.930000272,
+        "actual": 13220248.93000028,
+        "difference": 2.561137080192566e-09,
+        "passed": true,
+        "groups": 25,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "orders",
+        "grain": "monthly",
+        "expected": 99433.0,
+        "actual": 99433.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 25,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "eligible_orders",
+        "grain": "monthly",
+        "expected": 99413.0,
+        "actual": 99413.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 25,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "delivered_orders",
+        "grain": "monthly",
+        "expected": 96470.0,
+        "actual": 96470.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 25,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "average_order_value",
+        "grain": "monthly",
+        "expected": 3059.7642664376435,
+        "actual": 3059.7642664376444,
+        "difference": 7.958078640513122e-13,
+        "passed": true,
+        "groups": 25,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "customers",
+        "grain": "monthly",
+        "expected": 98038.0,
+        "actual": 98038.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 25,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "delivered_customers",
+        "grain": "monthly",
+        "expected": 95186.0,
+        "actual": 95186.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 25,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "orders_per_customer",
+        "grain": "monthly",
+        "expected": 23.32016523375944,
+        "actual": 23.32016523375944,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 25,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "item_value",
+        "grain": "monthly",
+        "expected": 13590394.520000285,
+        "actual": 13590394.520000294,
+        "difference": 3.3760443329811096e-09,
+        "passed": true,
+        "groups": 25,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "freight_value",
+        "grain": "monthly",
+        "expected": 2251779.800000009,
+        "actual": 2251779.800000008,
+        "difference": 1.0477378964424133e-09,
+        "passed": true,
+        "groups": 25,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "payment_value",
+        "grain": "monthly",
+        "expected": 16007493.199999997,
+        "actual": 16007493.20000001,
+        "difference": 6.05359673500061e-09,
+        "passed": true,
+        "groups": 25,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "freight_ratio",
+        "grain": "monthly",
+        "expected": 4.286810648870449,
+        "actual": 4.286810648870446,
+        "difference": 9.992007221626409e-16,
+        "passed": true,
+        "groups": 25,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "cancellation_rate",
+        "grain": "monthly",
+        "expected": 0.6973775104568712,
+        "actual": 0.6973775104568712,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 25,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "late_rate",
+        "grain": "monthly",
+        "expected": 2.184927051384131,
+        "actual": 2.184927051384131,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 25,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "on_time_rate",
+        "grain": "monthly",
+        "expected": 20.815072948615867,
+        "actual": 20.815072948615867,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 25,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "average_review_score",
+        "grain": "monthly",
+        "expected": 91.44254029487617,
+        "actual": 91.44254029487617,
+        "difference": 8.881784197001252e-16,
+        "passed": true,
+        "groups": 25,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "reviewed_orders",
+        "grain": "monthly",
+        "expected": 97243.0,
+        "actual": 97243.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 25,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "low_review_rate",
+        "grain": "monthly",
+        "expected": 4.172777074917949,
+        "actual": 4.172777074917949,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 25,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "average_delivery_days",
+        "grain": "monthly",
+        "expected": 329.30530159664056,
+        "actual": 329.3053015966406,
+        "difference": 5.5067062021407764e-14,
+        "passed": true,
+        "groups": 25,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "canceled_orders",
+        "grain": "monthly",
+        "expected": 606.0,
+        "actual": 606.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 25,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "late_orders",
+        "grain": "monthly",
+        "expected": 6534.0,
+        "actual": 6534.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 25,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "review_coverage",
+        "grain": "monthly",
+        "expected": 22.825272943947713,
+        "actual": 22.825272943947713,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 25,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "credit_card_share",
+        "grain": "monthly",
+        "expected": 17.497145348712756,
+        "actual": 17.497145348712756,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 25,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "average_installments",
+        "grain": "monthly",
+        "expected": 67.48746080992592,
+        "actual": 67.48746080992592,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 25,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "delivered_gmv",
+        "grain": "state",
+        "expected": 13220248.930000784,
+        "actual": 13220248.930000741,
+        "difference": 3.632158041000366e-08,
+        "passed": true,
+        "groups": 27,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "orders",
+        "grain": "state",
+        "expected": 99433.0,
+        "actual": 99433.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 27,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "eligible_orders",
+        "grain": "state",
+        "expected": 99413.0,
+        "actual": 99413.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 27,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "delivered_orders",
+        "grain": "state",
+        "expected": 96470.0,
+        "actual": 96470.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 27,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "average_order_value",
+        "grain": "state",
+        "expected": 4431.122557104426,
+        "actual": 4431.122557104424,
+        "difference": 8.952838470577262e-13,
+        "passed": true,
+        "groups": 27,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "customers",
+        "grain": "state",
+        "expected": 96128.0,
+        "actual": 96128.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 27,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "delivered_customers",
+        "grain": "state",
+        "expected": 93388.0,
+        "actual": 93388.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 27,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "orders_per_customer",
+        "grain": "state",
+        "expected": 27.808615221353666,
+        "actual": 27.808615221353666,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 27,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "item_value",
+        "grain": "state",
+        "expected": 13590394.520000914,
+        "actual": 13590394.520000895,
+        "difference": 1.6763806343078613e-08,
+        "passed": true,
+        "groups": 27,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "freight_value",
+        "grain": "state",
+        "expected": 2251779.799999995,
+        "actual": 2251779.8,
+        "difference": 8.265487849712372e-09,
+        "passed": true,
+        "groups": 27,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "payment_value",
+        "grain": "state",
+        "expected": 16007493.199999886,
+        "actual": 16007493.199999893,
+        "difference": 7.450580596923828e-09,
+        "passed": true,
+        "groups": 27,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "freight_ratio",
+        "grain": "state",
+        "expected": 5.586294719138597,
+        "actual": 5.5862947191386,
+        "difference": 2.831068712794149e-15,
+        "passed": true,
+        "groups": 27,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "cancellation_rate",
+        "grain": "state",
+        "expected": 0.12689139294435486,
+        "actual": 0.12689139294435486,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 27,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "late_rate",
+        "grain": "state",
+        "expected": 2.4694131576799903,
+        "actual": 2.4694131576799903,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 27,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "on_time_rate",
+        "grain": "state",
+        "expected": 24.530586842320005,
+        "actual": 24.530586842320005,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 27,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "average_review_score",
+        "grain": "state",
+        "expected": 108.01063493464088,
+        "actual": 108.01063493464088,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 27,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "reviewed_orders",
+        "grain": "state",
+        "expected": 97243.0,
+        "actual": 97243.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 27,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "low_review_rate",
+        "grain": "state",
+        "expected": 4.431750465252365,
+        "actual": 4.431750465252365,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 27,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "average_delivery_days",
+        "grain": "state",
+        "expected": 507.04976254382217,
+        "actual": 507.04976254382217,
+        "difference": 8.348877145181177e-14,
+        "passed": true,
+        "groups": 27,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "canceled_orders",
+        "grain": "state",
+        "expected": 606.0,
+        "actual": 606.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 27,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "late_orders",
+        "grain": "state",
+        "expected": 6534.0,
+        "actual": 6534.0,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 27,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "review_coverage",
+        "grain": "state",
+        "expected": 26.79257555647306,
+        "actual": 26.79257555647306,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 27,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "credit_card_share",
+        "grain": "state",
+        "expected": 20.129139577482302,
+        "actual": 20.129139577482302,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 27,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      },
+      {
+        "metric": "average_installments",
+        "grain": "state",
+        "expected": 87.03661726586417,
+        "actual": 87.03661726586417,
+        "difference": 0.0,
+        "passed": true,
+        "groups": 27,
+        "comparison": "Independent pandas order reconstruction versus exported dbt aggregate parquet; expected/actual summarize group values and difference is max group error."
+      }
+    ],
+    "dbt": {
+      "passed": 202,
+      "failed": 0,
+      "total": 202,
+      "models_executed": 26
+    },
+    "censoring": [
+      {
+        "metric": "delivery",
+        "days": 45,
+        "observed_dates": 729,
+        "censored_dates": 45,
+        "latest_observed_date": "2018-09-02",
+        "rule": "purchase_date <= as_of minus 45 days"
+      },
+      {
+        "metric": "review",
+        "days": 60,
+        "observed_dates": 714,
+        "censored_dates": 60,
+        "latest_observed_date": "2018-08-18",
+        "rule": "purchase_date <= as_of minus 60 days"
+      },
+      {
+        "metric": "repeat",
+        "days": 90,
+        "observed_dates": 684,
+        "censored_dates": 90,
+        "latest_observed_date": "2018-07-19",
+        "rule": "purchase_date <= as_of minus 90 days"
+      }
+    ],
+    "sparse_months": [
+      {
+        "month": "2016-09-01",
+        "orders": 4
+      },
+      {
+        "month": "2016-11-01",
+        "orders": 0
+      },
+      {
+        "month": "2016-12-01",
+        "orders": 1
+      },
+      {
+        "month": "2018-09-01",
+        "orders": 16
+      },
+      {
+        "month": "2018-10-01",
+        "orders": 4
+      }
+    ],
+    "source_partitions_preserved": true
+  },
+  "warehouse": {
+    "tables": [
+      {
+        "name": "metric_orders",
+        "file": "metric_orders.parquet",
+        "columns": [
+          {
+            "name": "order_id",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "customer_id",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "customer_unique_id",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "purchase_date",
+            "type": "DATE"
+          },
+          {
+            "name": "purchase_timestamp",
+            "type": "TIMESTAMP"
+          },
+          {
+            "name": "delivered_date",
+            "type": "DATE"
+          },
+          {
+            "name": "estimated_date",
+            "type": "DATE"
+          },
+          {
+            "name": "order_status",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "customer_state",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "seller_state",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "category",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "item_value",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "freight_value",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "payment_value",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "review_score",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "review_text",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "delivery_days",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "is_late",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "delivery_observed",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "review_observed",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "repeat_observed",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "weight_g",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "length_cm",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "height_cm",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "width_cm",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "distance_km",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "seller_id",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "payment_type",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "installments",
+            "type": "INTEGER"
+          },
+          {
+            "name": "item_count",
+            "type": "INTEGER"
+          },
+          {
+            "name": "payment_count",
+            "type": "INTEGER"
+          },
+          {
+            "name": "review_count",
+            "type": "INTEGER"
+          },
+          {
+            "name": "month_comparable",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "quality_rule",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "delivered_gmv",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "eligible_order",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "delivered_order",
+            "type": "BOOLEAN"
+          }
+        ],
+        "rows": 99433
+      },
+      {
+        "name": "fact_orders",
+        "file": "fact_orders.parquet",
+        "columns": [
+          {
+            "name": "order_id",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "customer_id",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "customer_unique_id",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "purchase_date",
+            "type": "DATE"
+          },
+          {
+            "name": "purchase_timestamp",
+            "type": "TIMESTAMP"
+          },
+          {
+            "name": "delivered_date",
+            "type": "DATE"
+          },
+          {
+            "name": "estimated_date",
+            "type": "DATE"
+          },
+          {
+            "name": "order_status",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "customer_state",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "seller_state",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "category",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "item_value",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "freight_value",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "payment_value",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "review_score",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "review_text",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "delivery_days",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "is_late",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "delivery_observed",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "review_observed",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "repeat_observed",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "weight_g",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "length_cm",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "height_cm",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "width_cm",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "distance_km",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "seller_id",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "payment_type",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "installments",
+            "type": "INTEGER"
+          },
+          {
+            "name": "item_count",
+            "type": "INTEGER"
+          },
+          {
+            "name": "payment_count",
+            "type": "INTEGER"
+          },
+          {
+            "name": "review_count",
+            "type": "INTEGER"
+          },
+          {
+            "name": "month_comparable",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "quality_rule",
+            "type": "VARCHAR"
+          }
+        ],
+        "rows": 99433
+      },
+      {
+        "name": "fact_order_items",
+        "file": "fact_order_items.parquet",
+        "columns": [
+          {
+            "name": "order_id",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "order_item_id",
+            "type": "INTEGER"
+          },
+          {
+            "name": "product_id",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "seller_id",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "shipping_limit_date",
+            "type": "TIMESTAMP"
+          },
+          {
+            "name": "price",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "freight_value",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "source_row",
+            "type": "BIGINT"
+          },
+          {
+            "name": "quality_rule",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "category",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "item_key",
+            "type": "VARCHAR"
+          }
+        ],
+        "rows": 112642
+      },
+      {
+        "name": "fact_payments",
+        "file": "fact_payments.parquet",
+        "columns": [
+          {
+            "name": "order_id",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "payment_sequential",
+            "type": "INTEGER"
+          },
+          {
+            "name": "payment_type",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "payment_installments",
+            "type": "INTEGER"
+          },
+          {
+            "name": "payment_value",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "source_row",
+            "type": "BIGINT"
+          },
+          {
+            "name": "quality_rule",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "payment_key",
+            "type": "VARCHAR"
+          }
+        ],
+        "rows": 103878
+      },
+      {
+        "name": "fact_reviews",
+        "file": "fact_reviews.parquet",
+        "columns": [
+          {
+            "name": "review_id",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "order_id",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "review_score",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "review_comment_title",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "review_comment_message",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "review_creation_date",
+            "type": "TIMESTAMP"
+          },
+          {
+            "name": "review_answer_timestamp",
+            "type": "TIMESTAMP"
+          },
+          {
+            "name": "review_key",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "source_row",
+            "type": "BIGINT"
+          },
+          {
+            "name": "quality_rule",
+            "type": "VARCHAR"
+          }
+        ],
+        "rows": 99216
+      },
+      {
+        "name": "dim_customer",
+        "file": "dim_customer.parquet",
+        "columns": [
+          {
+            "name": "customer_id",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "customer_unique_id",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "customer_zip_code_prefix",
+            "type": "INTEGER"
+          },
+          {
+            "name": "customer_city",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "customer_state",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "source_row",
+            "type": "BIGINT"
+          },
+          {
+            "name": "quality_rule",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "latitude",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "longitude",
+            "type": "DOUBLE"
+          }
+        ],
+        "rows": 99441
+      },
+      {
+        "name": "dim_seller",
+        "file": "dim_seller.parquet",
+        "columns": [
+          {
+            "name": "seller_id",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "seller_zip_code_prefix",
+            "type": "INTEGER"
+          },
+          {
+            "name": "seller_city",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "seller_state",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "source_row",
+            "type": "BIGINT"
+          },
+          {
+            "name": "quality_rule",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "latitude",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "longitude",
+            "type": "DOUBLE"
+          }
+        ],
+        "rows": 3095
+      },
+      {
+        "name": "dim_product",
+        "file": "dim_product.parquet",
+        "columns": [
+          {
+            "name": "product_id",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "product_category_name",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "product_name_length",
+            "type": "INTEGER"
+          },
+          {
+            "name": "product_description_length",
+            "type": "INTEGER"
+          },
+          {
+            "name": "product_photos_qty",
+            "type": "INTEGER"
+          },
+          {
+            "name": "product_weight_g",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "product_length_cm",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "product_height_cm",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "product_width_cm",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "source_row",
+            "type": "BIGINT"
+          },
+          {
+            "name": "quality_rule",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "category",
+            "type": "VARCHAR"
+          }
+        ],
+        "rows": 32951
+      },
+      {
+        "name": "dim_geo",
+        "file": "dim_geo.parquet",
+        "columns": [
+          {
+            "name": "zip_code_prefix",
+            "type": "INTEGER"
+          },
+          {
+            "name": "latitude",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "longitude",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "state",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "coordinate_samples",
+            "type": "BIGINT"
+          }
+        ],
+        "rows": 19010
+      },
+      {
+        "name": "dim_date",
+        "file": "dim_date.parquet",
+        "columns": [
+          {
+            "name": "date",
+            "type": "DATE"
+          },
+          {
+            "name": "week",
+            "type": "DATE"
+          },
+          {
+            "name": "month",
+            "type": "DATE"
+          },
+          {
+            "name": "year",
+            "type": "INTEGER"
+          },
+          {
+            "name": "month_number",
+            "type": "INTEGER"
+          },
+          {
+            "name": "day_of_week",
+            "type": "INTEGER"
+          },
+          {
+            "name": "delivery_observed",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "review_observed",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "repeat_observed",
+            "type": "BOOLEAN"
+          },
+          {
+            "name": "as_of",
+            "type": "DATE"
+          },
+          {
+            "name": "monthly_orders",
+            "type": "BIGINT"
+          },
+          {
+            "name": "month_comparable",
+            "type": "BOOLEAN"
+          }
+        ],
+        "rows": 774
+      },
+      {
+        "name": "agg_daily",
+        "file": "agg_daily.parquet",
+        "columns": [
+          {
+            "name": "period",
+            "type": "DATE"
+          },
+          {
+            "name": "delivered_gmv",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "orders",
+            "type": "BIGINT"
+          },
+          {
+            "name": "eligible_orders",
+            "type": "BIGINT"
+          },
+          {
+            "name": "delivered_orders",
+            "type": "BIGINT"
+          },
+          {
+            "name": "average_order_value",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "customers",
+            "type": "BIGINT"
+          },
+          {
+            "name": "delivered_customers",
+            "type": "BIGINT"
+          },
+          {
+            "name": "orders_per_customer",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "item_value",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "freight_value",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "payment_value",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "freight_ratio",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "cancellation_rate",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "late_rate",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "on_time_rate",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "average_review_score",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "reviewed_orders",
+            "type": "BIGINT"
+          },
+          {
+            "name": "low_review_rate",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "average_delivery_days",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "canceled_orders",
+            "type": "BIGINT"
+          },
+          {
+            "name": "late_orders",
+            "type": "BIGINT"
+          },
+          {
+            "name": "review_coverage",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "credit_card_share",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "average_installments",
+            "type": "DOUBLE"
+          }
+        ],
+        "rows": 634
+      },
+      {
+        "name": "agg_weekly",
+        "file": "agg_weekly.parquet",
+        "columns": [
+          {
+            "name": "period",
+            "type": "DATE"
+          },
+          {
+            "name": "delivered_gmv",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "orders",
+            "type": "BIGINT"
+          },
+          {
+            "name": "eligible_orders",
+            "type": "BIGINT"
+          },
+          {
+            "name": "delivered_orders",
+            "type": "BIGINT"
+          },
+          {
+            "name": "average_order_value",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "customers",
+            "type": "BIGINT"
+          },
+          {
+            "name": "delivered_customers",
+            "type": "BIGINT"
+          },
+          {
+            "name": "orders_per_customer",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "item_value",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "freight_value",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "payment_value",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "freight_ratio",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "cancellation_rate",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "late_rate",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "on_time_rate",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "average_review_score",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "reviewed_orders",
+            "type": "BIGINT"
+          },
+          {
+            "name": "low_review_rate",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "average_delivery_days",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "canceled_orders",
+            "type": "BIGINT"
+          },
+          {
+            "name": "late_orders",
+            "type": "BIGINT"
+          },
+          {
+            "name": "review_coverage",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "credit_card_share",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "average_installments",
+            "type": "DOUBLE"
+          }
+        ],
+        "rows": 101
+      },
+      {
+        "name": "agg_monthly",
+        "file": "agg_monthly.parquet",
+        "columns": [
+          {
+            "name": "period",
+            "type": "DATE"
+          },
+          {
+            "name": "delivered_gmv",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "orders",
+            "type": "BIGINT"
+          },
+          {
+            "name": "eligible_orders",
+            "type": "BIGINT"
+          },
+          {
+            "name": "delivered_orders",
+            "type": "BIGINT"
+          },
+          {
+            "name": "average_order_value",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "customers",
+            "type": "BIGINT"
+          },
+          {
+            "name": "delivered_customers",
+            "type": "BIGINT"
+          },
+          {
+            "name": "orders_per_customer",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "item_value",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "freight_value",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "payment_value",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "freight_ratio",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "cancellation_rate",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "late_rate",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "on_time_rate",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "average_review_score",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "reviewed_orders",
+            "type": "BIGINT"
+          },
+          {
+            "name": "low_review_rate",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "average_delivery_days",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "canceled_orders",
+            "type": "BIGINT"
+          },
+          {
+            "name": "late_orders",
+            "type": "BIGINT"
+          },
+          {
+            "name": "review_coverage",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "credit_card_share",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "average_installments",
+            "type": "DOUBLE"
+          }
+        ],
+        "rows": 25
+      },
+      {
+        "name": "agg_state",
+        "file": "agg_state.parquet",
+        "columns": [
+          {
+            "name": "period",
+            "type": "VARCHAR"
+          },
+          {
+            "name": "delivered_gmv",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "orders",
+            "type": "BIGINT"
+          },
+          {
+            "name": "eligible_orders",
+            "type": "BIGINT"
+          },
+          {
+            "name": "delivered_orders",
+            "type": "BIGINT"
+          },
+          {
+            "name": "average_order_value",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "customers",
+            "type": "BIGINT"
+          },
+          {
+            "name": "delivered_customers",
+            "type": "BIGINT"
+          },
+          {
+            "name": "orders_per_customer",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "item_value",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "freight_value",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "payment_value",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "freight_ratio",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "cancellation_rate",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "late_rate",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "on_time_rate",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "average_review_score",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "reviewed_orders",
+            "type": "BIGINT"
+          },
+          {
+            "name": "low_review_rate",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "average_delivery_days",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "canceled_orders",
+            "type": "BIGINT"
+          },
+          {
+            "name": "late_orders",
+            "type": "BIGINT"
+          },
+          {
+            "name": "review_coverage",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "credit_card_share",
+            "type": "DOUBLE"
+          },
+          {
+            "name": "average_installments",
+            "type": "DOUBLE"
+          }
+        ],
+        "rows": 27
+      }
+    ],
+    "docs": "/warehouse-docs/index.html",
+    "schema": "star",
+    "metric_registry": "warehouse/metrics/metrics.yml"
+  }
+}

@@ -1,0 +1,5526 @@
+{
+  "metadata": {
+    "dbt_schema_version": "https://schemas.getdbt.com/dbt/run-results/v6.json",
+    "dbt_version": "1.10.23",
+    "generated_at": "2026-09-22T21:39:39.264128Z",
+    "invocation_id": "4ca96cc2-b7cf-4dbf-a3f1-e4448f33bf73",
+    "invocation_started_at": "2026-09-22T21:39:35.810475Z",
+    "env": {}
+  },
+  "results": [
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:36.748293Z",
+          "completed_at": "2026-09-22T21:39:36.768292Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:36.768292Z",
+          "completed_at": "2026-09-22T21:39:36.783300Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.055587053298950195,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.accepted_values_dim_seller_seller_state__AC__AL__AP__AM__BA__CE__DF__ES__GO__MA__MT__MS__MG__PA__PB__PR__PE__PI__RJ__RN__RS__RO__RR__SC__SP__SE__TO.27e9bbd456",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith all_values as (\n\n    select\n        seller_state as value_field,\n        count(*) as n_records\n\n    from \"warehouse\".\"main\".\"dim_seller\"\n    group by seller_state\n\n)\n\nselect *\nfrom all_values\nwhere value_field not in (\n    'AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'\n)\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:36.752292Z",
+          "completed_at": "2026-09-22T21:39:36.771292Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:36.771292Z",
+          "completed_at": "2026-09-22T21:39:36.785300Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.05710458755493164,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.accepted_values_fact_orders_order_status__created__approved__invoiced__processing__shipped__delivered__canceled__unavailable.f8e3b98a3e",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith all_values as (\n\n    select\n        order_status as value_field,\n        count(*) as n_records\n\n    from \"warehouse\".\"main\".\"fact_orders\"\n    group by order_status\n\n)\n\nselect *\nfrom all_values\nwhere value_field not in (\n    'created','approved','invoiced','processing','shipped','delivered','canceled','unavailable'\n)\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:36.750291Z",
+          "completed_at": "2026-09-22T21:39:36.768292Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:36.770292Z",
+          "completed_at": "2026-09-22T21:39:36.794322Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.07261204719543457,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.accepted_values_fact_orders_customer_state__AC__AL__AP__AM__BA__CE__DF__ES__GO__MA__MT__MS__MG__PA__PB__PR__PE__PI__RJ__RN__RS__RO__RR__SC__SP__SE__TO.e2d8d353c3",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith all_values as (\n\n    select\n        customer_state as value_field,\n        count(*) as n_records\n\n    from \"warehouse\".\"main\".\"fact_orders\"\n    group by customer_state\n\n)\n\nselect *\nfrom all_values\nwhere value_field not in (\n    'AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'\n)\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:36.732292Z",
+          "completed_at": "2026-09-22T21:39:36.757292Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:36.758292Z",
+          "completed_at": "2026-09-22T21:39:36.796325Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.07361221313476562,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.accepted_values_dim_customer_customer_state__AC__AL__AP__AM__BA__CE__DF__ES__GO__MA__MT__MS__MG__PA__PB__PR__PE__PI__RJ__RN__RS__RO__RR__SC__SP__SE__TO.df2adb72b8",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith all_values as (\n\n    select\n        customer_state as value_field,\n        count(*) as n_records\n\n    from \"warehouse\".\"main\".\"dim_customer\"\n    group by customer_state\n\n)\n\nselect *\nfrom all_values\nwhere value_field not in (\n    'AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'\n)\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:36.788817Z",
+          "completed_at": "2026-09-22T21:39:36.796325Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:36.799325Z",
+          "completed_at": "2026-09-22T21:39:36.820439Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.03462076187133789,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.accepted_values_fact_orders_payment_type__credit_card__boleto__voucher__debit_card__not_defined.bdd2ad4ab6",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith all_values as (\n\n    select\n        payment_type as value_field,\n        count(*) as n_records\n\n    from \"warehouse\".\"main\".\"fact_orders\"\n    group by payment_type\n\n)\n\nselect *\nfrom all_values\nwhere value_field not in (\n    'credit_card','boleto','voucher','debit_card','not_defined'\n)\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:36.808846Z",
+          "completed_at": "2026-09-22T21:39:36.814439Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:36.815435Z",
+          "completed_at": "2026-09-22T21:39:36.829439Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.026592016220092773,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.accepted_values_fact_payments_payment_type__credit_card__boleto__voucher__debit_card__not_defined.30f644b9b0",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith all_values as (\n\n    select\n        payment_type as value_field,\n        count(*) as n_records\n\n    from \"warehouse\".\"main\".\"fact_payments\"\n    group by payment_type\n\n)\n\nselect *\nfrom all_values\nwhere value_field not in (\n    'credit_card','boleto','voucher','debit_card','not_defined'\n)\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:36.796325Z",
+          "completed_at": "2026-09-22T21:39:36.804325Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:36.804837Z",
+          "completed_at": "2026-09-22T21:39:36.830435Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.04011654853820801,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.accepted_values_fact_orders_seller_state__AC__AL__AP__AM__BA__CE__DF__ES__GO__MA__MT__MS__MG__PA__PB__PR__PE__PI__RJ__RN__RS__RO__RR__SC__SP__SE__TO__unknown.b6d6d39aa0",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith all_values as (\n\n    select\n        seller_state as value_field,\n        count(*) as n_records\n\n    from \"warehouse\".\"main\".\"fact_orders\"\n    group by seller_state\n\n)\n\nselect *\nfrom all_values\nwhere value_field not in (\n    'AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO','unknown'\n)\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:36.812439Z",
+          "completed_at": "2026-09-22T21:39:36.817439Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:36.817439Z",
+          "completed_at": "2026-09-22T21:39:36.832438Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.02959275245666504,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.accepted_values_fact_reviews_review_score__1__2__3__4__5.a9de0bee7a",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith all_values as (\n\n    select\n        review_score as value_field,\n        count(*) as n_records\n\n    from \"warehouse\".\"main\".\"fact_reviews\"\n    group by review_score\n\n)\n\nselect *\nfrom all_values\nwhere value_field not in (\n    '1','2','3','4','5'\n)\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:36.826438Z",
+          "completed_at": "2026-09-22T21:39:36.832438Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:36.834439Z",
+          "completed_at": "2026-09-22T21:39:36.875781Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.052338361740112305,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.accepted_values_stg_customers_customer_state__AC__AL__AP__AM__BA__CE__DF__ES__GO__MA__MT__MS__MG__PA__PB__PR__PE__PI__RJ__RN__RS__RO__RR__SC__SP__SE__TO.75dc1b0616",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith all_values as (\n\n    select\n        customer_state as value_field,\n        count(*) as n_records\n\n    from \"warehouse\".\"main\".\"stg_customers\"\n    group by customer_state\n\n)\n\nselect *\nfrom all_values\nwhere value_field not in (\n    'AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'\n)\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:36.845435Z",
+          "completed_at": "2026-09-22T21:39:36.852439Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:36.852439Z",
+          "completed_at": "2026-09-22T21:39:36.918599Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.07615995407104492,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.accepted_values_stg_orders_order_status__created__approved__invoiced__processing__shipped__delivered__canceled__unavailable.d2915e2f67",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith all_values as (\n\n    select\n        order_status as value_field,\n        count(*) as n_records\n\n    from \"warehouse\".\"main\".\"stg_orders\"\n    group by order_status\n\n)\n\nselect *\nfrom all_values\nwhere value_field not in (\n    'created','approved','invoiced','processing','shipped','delivered','canceled','unavailable'\n)\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:36.878772Z",
+          "completed_at": "2026-09-22T21:39:36.882772Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:36.882772Z",
+          "completed_at": "2026-09-22T21:39:36.933747Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.061980485916137695,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.accepted_values_stg_sellers_seller_state__AC__AL__AP__AM__BA__CE__DF__ES__GO__MA__MT__MS__MG__PA__PB__PR__PE__PI__RJ__RN__RS__RO__RR__SC__SP__SE__TO.59a7e1acea",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith all_values as (\n\n    select\n        seller_state as value_field,\n        count(*) as n_records\n\n    from \"warehouse\".\"main\".\"stg_sellers\"\n    group by seller_state\n\n)\n\nselect *\nfrom all_values\nwhere value_field not in (\n    'AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'\n)\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:36.840438Z",
+          "completed_at": "2026-09-22T21:39:36.848438Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:36.851439Z",
+          "completed_at": "2026-09-22T21:39:36.934752Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.10231566429138184,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.accepted_values_stg_order_payments_payment_type__credit_card__boleto__voucher__debit_card__not_defined.5658caf87e",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith all_values as (\n\n    select\n        payment_type as value_field,\n        count(*) as n_records\n\n    from \"warehouse\".\"main\".\"stg_order_payments\"\n    group by payment_type\n\n)\n\nselect *\nfrom all_values\nwhere value_field not in (\n    'credit_card','boleto','voucher','debit_card','not_defined'\n)\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:36.842439Z",
+          "completed_at": "2026-09-22T21:39:36.848438Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:36.848438Z",
+          "completed_at": "2026-09-22T21:39:36.935755Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.10232019424438477,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.accepted_values_stg_order_reviews_review_score__1__2__3__4__5.83bdf8d08e",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith all_values as (\n\n    select\n        review_score as value_field,\n        count(*) as n_records\n\n    from \"warehouse\".\"main\".\"stg_order_reviews\"\n    group by review_score\n\n)\n\nselect *\nfrom all_values\nwhere value_field not in (\n    '1','2','3','4','5'\n)\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:36.922598Z",
+          "completed_at": "2026-09-22T21:39:36.925112Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:36.926119Z",
+          "completed_at": "2026-09-22T21:39:36.938752Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.020153522491455078,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.calendar_contiguous",
+      "compiled": true,
+      "compiled_code": "select count(*) as actual from \"warehouse\".\"main\".\"dim_date\"\nhaving count(*) <> date_diff('day', min(date), max(date)) + 1",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:36.945755Z",
+          "completed_at": "2026-09-22T21:39:36.951755Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:36.953753Z",
+          "completed_at": "2026-09-22T21:39:36.968760Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.028007030487060547,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.censoring_boundary",
+      "compiled": true,
+      "compiled_code": "select date from \"warehouse\".\"main\".\"dim_date\"\nwhere delivery_observed <> (date <= as_of - 45)\n   or review_observed <> (date <= as_of - 60)\n   or repeat_observed <> (date <= as_of - 90)",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:36.947755Z",
+          "completed_at": "2026-09-22T21:39:36.956755Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:36.956755Z",
+          "completed_at": "2026-09-22T21:39:36.970761Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.03017568588256836,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.delivery_metrics_exclude_censored",
+      "compiled": true,
+      "compiled_code": "select order_id from \"warehouse\".\"main\".\"metric_orders\" where not delivery_observed and delivered_gmv <> 0",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:36.949752Z",
+          "completed_at": "2026-09-22T21:39:36.956755Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:36.957761Z",
+          "completed_at": "2026-09-22T21:39:36.972930Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.0311737060546875,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.delivery_timestamp_consistency",
+      "compiled": true,
+      "compiled_code": "select order_id from \"warehouse\".\"main\".\"fact_orders\"\nwhere delivery_days < 0 or (order_status='delivered' and delivered_date is null)",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:36.951755Z",
+          "completed_at": "2026-09-22T21:39:36.959764Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:36.960761Z",
+          "completed_at": "2026-09-22T21:39:36.973929Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.028177261352539062,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.nonempty_warehouse",
+      "compiled": true,
+      "compiled_code": "select count(*) as actual from \"warehouse\".\"main\".\"fact_orders\" having count(*) = 0",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:36.980498Z",
+          "completed_at": "2026-09-22T21:39:36.987007Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:36.987007Z",
+          "completed_at": "2026-09-22T21:39:37.002859Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.029448270797729492,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_negative_dim_product_product_height_cm.c2d37d89ae",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"dim_product\" where product_height_cm < 0\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:36.984502Z",
+          "completed_at": "2026-09-22T21:39:36.992012Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:36.993015Z",
+          "completed_at": "2026-09-22T21:39:37.007378Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.030877113342285156,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_negative_dim_product_product_length_cm.ce9f65e349",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"dim_product\" where product_length_cm < 0\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:36.990012Z",
+          "completed_at": "2026-09-22T21:39:36.995210Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:36.996855Z",
+          "completed_at": "2026-09-22T21:39:37.011375Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.028875112533569336,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_negative_dim_product_product_width_cm.956feada5e",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"dim_product\" where product_width_cm < 0\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:36.989013Z",
+          "completed_at": "2026-09-22T21:39:36.994210Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:36.995210Z",
+          "completed_at": "2026-09-22T21:39:37.009373Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.02987504005432129,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_negative_dim_product_product_weight_g.639e38c42d",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"dim_product\" where product_weight_g < 0\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.015378Z",
+          "completed_at": "2026-09-22T21:39:37.021373Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.022377Z",
+          "completed_at": "2026-09-22T21:39:37.037377Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.02600407600402832,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_negative_fact_order_items_freight_value.0a8aea8351",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"fact_order_items\" where freight_value < 0\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.019377Z",
+          "completed_at": "2026-09-22T21:39:37.025377Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.027374Z",
+          "completed_at": "2026-09-22T21:39:37.041378Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.02900409698486328,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_negative_fact_order_items_price.4825a5716c",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"fact_order_items\" where price < 0\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.023377Z",
+          "completed_at": "2026-09-22T21:39:37.030377Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.030377Z",
+          "completed_at": "2026-09-22T21:39:37.042377Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.02600407600402832,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_negative_fact_orders_delivery_days.4a316dd33d",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"fact_orders\" where delivery_days < 0\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.025377Z",
+          "completed_at": "2026-09-22T21:39:37.031377Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.032377Z",
+          "completed_at": "2026-09-22T21:39:37.043375Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.026000022888183594,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_negative_fact_orders_freight_value.7a8fbbec83",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"fact_orders\" where freight_value < 0\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.048377Z",
+          "completed_at": "2026-09-22T21:39:37.053374Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.054377Z",
+          "completed_at": "2026-09-22T21:39:37.071377Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.02899956703186035,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_negative_fact_orders_item_count.fb72c0be8e",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"fact_orders\" where item_count < 0\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.056377Z",
+          "completed_at": "2026-09-22T21:39:37.063374Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.064377Z",
+          "completed_at": "2026-09-22T21:39:37.075377Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.026011943817138672,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_negative_fact_orders_item_value.26069b633f",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"fact_orders\" where item_value < 0\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.059377Z",
+          "completed_at": "2026-09-22T21:39:37.065377Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.066377Z",
+          "completed_at": "2026-09-22T21:39:37.078382Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.030008554458618164,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_negative_fact_orders_payment_count.4a0ef60e82",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"fact_orders\" where payment_count < 0\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.061377Z",
+          "completed_at": "2026-09-22T21:39:37.066377Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.068377Z",
+          "completed_at": "2026-09-22T21:39:37.084386Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.033026933670043945,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_negative_fact_orders_payment_value.0909c0504b",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"fact_orders\" where payment_value < 0\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.081383Z",
+          "completed_at": "2026-09-22T21:39:37.086386Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.089986Z",
+          "completed_at": "2026-09-22T21:39:37.108567Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.033188819885253906,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_negative_fact_orders_review_count.981a959327",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"fact_orders\" where review_count < 0\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.087386Z",
+          "completed_at": "2026-09-22T21:39:37.092008Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.093017Z",
+          "completed_at": "2026-09-22T21:39:37.109567Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.028187990188598633,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_negative_fact_payments_payment_installments.11d246bdf5",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"fact_payments\" where payment_installments < 0\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.094035Z",
+          "completed_at": "2026-09-22T21:39:37.101566Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.102566Z",
+          "completed_at": "2026-09-22T21:39:37.115575Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.03007030487060547,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_negative_fact_payments_payment_value.209ceae93e",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"fact_payments\" where payment_value < 0\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.097567Z",
+          "completed_at": "2026-09-22T21:39:37.103566Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.104565Z",
+          "completed_at": "2026-09-22T21:39:37.118575Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.028520822525024414,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_negative_int_order_items_freight_value.4af8a25afb",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"int_order_items\" where freight_value < 0\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.121571Z",
+          "completed_at": "2026-09-22T21:39:37.126090Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.126090Z",
+          "completed_at": "2026-09-22T21:39:37.144721Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.03214669227600098,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_negative_int_order_items_item_value.f3b15ac553",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"int_order_items\" where item_value < 0\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.128608Z",
+          "completed_at": "2026-09-22T21:39:37.134607Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.135603Z",
+          "completed_at": "2026-09-22T21:39:37.147722Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.026631593704223633,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_negative_int_order_payments_payment_value.0dc16c7250",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"int_order_payments\" where payment_value < 0\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.119575Z",
+          "completed_at": "2026-09-22T21:39:37.126090Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.127598Z",
+          "completed_at": "2026-09-22T21:39:37.146722Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.03514671325683594,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_negative_int_order_items_item_count.735f621e07",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"int_order_items\" where item_count < 0\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.132607Z",
+          "completed_at": "2026-09-22T21:39:37.136714Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.137718Z",
+          "completed_at": "2026-09-22T21:39:37.150722Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.022114276885986328,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_negative_metric_orders_delivered_gmv.5fa9f22b4c",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"metric_orders\" where delivered_gmv < 0\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.160721Z",
+          "completed_at": "2026-09-22T21:39:37.168721Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.168721Z",
+          "completed_at": "2026-09-22T21:39:37.180725Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.026003122329711914,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_negative_stg_order_items_price.1833c45d87",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"stg_order_items\" where price < 0\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.155722Z",
+          "completed_at": "2026-09-22T21:39:37.162722Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.164721Z",
+          "completed_at": "2026-09-22T21:39:37.180725Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.03100299835205078,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_negative_stg_order_items_freight_value.a8860dddff",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"stg_order_items\" where freight_value < 0\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.162722Z",
+          "completed_at": "2026-09-22T21:39:37.169721Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.170722Z",
+          "completed_at": "2026-09-22T21:39:37.181725Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.02751016616821289,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_negative_stg_order_payments_payment_installments.0b44b94132",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"stg_order_payments\" where payment_installments < 0\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.165722Z",
+          "completed_at": "2026-09-22T21:39:37.171718Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.172725Z",
+          "completed_at": "2026-09-22T21:39:37.184725Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.027519941329956055,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_negative_stg_order_payments_payment_value.6da9e788c7",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"stg_order_payments\" where payment_value < 0\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.191241Z",
+          "completed_at": "2026-09-22T21:39:37.203363Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.203363Z",
+          "completed_at": "2026-09-22T21:39:37.217367Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.03263592720031738,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_customer_customer_city.98bef70201",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect customer_city\nfrom \"warehouse\".\"main\".\"dim_customer\"\nwhere customer_city is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.194753Z",
+          "completed_at": "2026-09-22T21:39:37.204363Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.205363Z",
+          "completed_at": "2026-09-22T21:39:37.218368Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.03264641761779785,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_customer_customer_id.9775012dfc",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect customer_id\nfrom \"warehouse\".\"main\".\"dim_customer\"\nwhere customer_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.196753Z",
+          "completed_at": "2026-09-22T21:39:37.204363Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.206363Z",
+          "completed_at": "2026-09-22T21:39:37.220367Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.0336458683013916,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_customer_customer_state.4dc0500c82",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect customer_state\nfrom \"warehouse\".\"main\".\"dim_customer\"\nwhere customer_state is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.199365Z",
+          "completed_at": "2026-09-22T21:39:37.205363Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.207371Z",
+          "completed_at": "2026-09-22T21:39:37.220367Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.030133724212646484,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_customer_customer_unique_id.0020205ea4",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect customer_unique_id\nfrom \"warehouse\".\"main\".\"dim_customer\"\nwhere customer_unique_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.230502Z",
+          "completed_at": "2026-09-22T21:39:37.238500Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.238500Z",
+          "completed_at": "2026-09-22T21:39:37.250500Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.028614044189453125,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_date_as_of.61323e5612",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect as_of\nfrom \"warehouse\".\"main\".\"dim_date\"\nwhere as_of is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.227887Z",
+          "completed_at": "2026-09-22T21:39:37.236500Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.237501Z",
+          "completed_at": "2026-09-22T21:39:37.251500Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.030613422393798828,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_customer_customer_zip_code_prefix.09a71b4a65",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect customer_zip_code_prefix\nfrom \"warehouse\".\"main\".\"dim_customer\"\nwhere customer_zip_code_prefix is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.232501Z",
+          "completed_at": "2026-09-22T21:39:37.240500Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.242501Z",
+          "completed_at": "2026-09-22T21:39:37.252501Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.029613494873046875,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_date_date.78f11e7735",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect date\nfrom \"warehouse\".\"main\".\"dim_date\"\nwhere date is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.234501Z",
+          "completed_at": "2026-09-22T21:39:37.240500Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.241500Z",
+          "completed_at": "2026-09-22T21:39:37.255501Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.02799844741821289,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_date_day_of_week.45321d6610",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect day_of_week\nfrom \"warehouse\".\"main\".\"dim_date\"\nwhere day_of_week is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.261497Z",
+          "completed_at": "2026-09-22T21:39:37.271505Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.271505Z",
+          "completed_at": "2026-09-22T21:39:37.283505Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.02800273895263672,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_date_delivery_observed.d23b10d92f",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect delivery_observed\nfrom \"warehouse\".\"main\".\"dim_date\"\nwhere delivery_observed is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.264501Z",
+          "completed_at": "2026-09-22T21:39:37.272503Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.273501Z",
+          "completed_at": "2026-09-22T21:39:37.286505Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.03000807762145996,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_date_month.180a460136",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect month\nfrom \"warehouse\".\"main\".\"dim_date\"\nwhere month is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.266501Z",
+          "completed_at": "2026-09-22T21:39:37.273501Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.274501Z",
+          "completed_at": "2026-09-22T21:39:37.287505Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.03000807762145996,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_date_month_comparable.6a0f7e06cb",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect month_comparable\nfrom \"warehouse\".\"main\".\"dim_date\"\nwhere month_comparable is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.269501Z",
+          "completed_at": "2026-09-22T21:39:37.273501Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.275501Z",
+          "completed_at": "2026-09-22T21:39:37.290504Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.030153512954711914,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_date_month_number.cd129a2e7a",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect month_number\nfrom \"warehouse\".\"main\".\"dim_date\"\nwhere month_number is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.295654Z",
+          "completed_at": "2026-09-22T21:39:37.304651Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.305655Z",
+          "completed_at": "2026-09-22T21:39:37.318663Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.0291593074798584,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_date_monthly_orders.b7ae8e9459",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect monthly_orders\nfrom \"warehouse\".\"main\".\"dim_date\"\nwhere monthly_orders is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.300655Z",
+          "completed_at": "2026-09-22T21:39:37.308655Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.309655Z",
+          "completed_at": "2026-09-22T21:39:37.321663Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.030518054962158203,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_date_repeat_observed.700c75d793",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect repeat_observed\nfrom \"warehouse\".\"main\".\"dim_date\"\nwhere repeat_observed is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.306655Z",
+          "completed_at": "2026-09-22T21:39:37.312663Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.312663Z",
+          "completed_at": "2026-09-22T21:39:37.323662Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.023029327392578125,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_date_week.79971ff42a",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect week\nfrom \"warehouse\".\"main\".\"dim_date\"\nwhere week is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.302655Z",
+          "completed_at": "2026-09-22T21:39:37.308655Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.310663Z",
+          "completed_at": "2026-09-22T21:39:37.325168Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.030034780502319336,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_date_review_observed.58dfbdff49",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect review_observed\nfrom \"warehouse\".\"main\".\"dim_date\"\nwhere review_observed is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.336690Z",
+          "completed_at": "2026-09-22T21:39:37.344317Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.345317Z",
+          "completed_at": "2026-09-22T21:39:37.355317Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.0266268253326416,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_geo_latitude.3284958ac0",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect latitude\nfrom \"warehouse\".\"main\".\"dim_geo\"\nwhere latitude is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.334690Z",
+          "completed_at": "2026-09-22T21:39:37.343316Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.343316Z",
+          "completed_at": "2026-09-22T21:39:37.356317Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.027626752853393555,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_geo_coordinate_samples.9f4d4ed02e",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect coordinate_samples\nfrom \"warehouse\".\"main\".\"dim_geo\"\nwhere coordinate_samples is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.330690Z",
+          "completed_at": "2026-09-22T21:39:37.336690Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.339318Z",
+          "completed_at": "2026-09-22T21:39:37.357316Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.03262639045715332,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_date_year.aac8e263ab",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect year\nfrom \"warehouse\".\"main\".\"dim_date\"\nwhere year is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.341316Z",
+          "completed_at": "2026-09-22T21:39:37.346317Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.347317Z",
+          "completed_at": "2026-09-22T21:39:37.358316Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.0266265869140625,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_geo_longitude.1ebd75dbce",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect longitude\nfrom \"warehouse\".\"main\".\"dim_geo\"\nwhere longitude is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.368316Z",
+          "completed_at": "2026-09-22T21:39:37.376326Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.376326Z",
+          "completed_at": "2026-09-22T21:39:37.388838Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.029043912887573242,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_geo_zip_code_prefix.e51b701bd9",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect zip_code_prefix\nfrom \"warehouse\".\"main\".\"dim_geo\"\nwhere zip_code_prefix is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.366316Z",
+          "completed_at": "2026-09-22T21:39:37.375326Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.375326Z",
+          "completed_at": "2026-09-22T21:39:37.389841Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.031043291091918945,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_geo_state.a69d4f6e71",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect state\nfrom \"warehouse\".\"main\".\"dim_geo\"\nwhere state is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.371316Z",
+          "completed_at": "2026-09-22T21:39:37.378326Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.379326Z",
+          "completed_at": "2026-09-22T21:39:37.391841Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.031043291091918945,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_product_category.1cbc6e05d3",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect category\nfrom \"warehouse\".\"main\".\"dim_product\"\nwhere category is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.373326Z",
+          "completed_at": "2026-09-22T21:39:37.379326Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.380322Z",
+          "completed_at": "2026-09-22T21:39:37.391841Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.02904343605041504,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_product_product_id.02b1f06816",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect product_id\nfrom \"warehouse\".\"main\".\"dim_product\"\nwhere product_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.400356Z",
+          "completed_at": "2026-09-22T21:39:37.409967Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.409967Z",
+          "completed_at": "2026-09-22T21:39:37.421966Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.027606487274169922,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_seller_seller_city.9affaaf52d",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect seller_city\nfrom \"warehouse\".\"main\".\"dim_seller\"\nwhere seller_city is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.406966Z",
+          "completed_at": "2026-09-22T21:39:37.410966Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.411966Z",
+          "completed_at": "2026-09-22T21:39:37.424966Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.027000904083251953,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_seller_seller_zip_code_prefix.78e26fc472",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect seller_zip_code_prefix\nfrom \"warehouse\".\"main\".\"dim_seller\"\nwhere seller_zip_code_prefix is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.402965Z",
+          "completed_at": "2026-09-22T21:39:37.411966Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.413966Z",
+          "completed_at": "2026-09-22T21:39:37.425966Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.031606197357177734,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_seller_seller_id.3da5c751a2",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect seller_id\nfrom \"warehouse\".\"main\".\"dim_seller\"\nwhere seller_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.404965Z",
+          "completed_at": "2026-09-22T21:39:37.410966Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.412966Z",
+          "completed_at": "2026-09-22T21:39:37.426966Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.0306088924407959,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_dim_seller_seller_state.6a5663c3bb",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect seller_state\nfrom \"warehouse\".\"main\".\"dim_seller\"\nwhere seller_state is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.433966Z",
+          "completed_at": "2026-09-22T21:39:37.440966Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.443966Z",
+          "completed_at": "2026-09-22T21:39:37.457969Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.031003236770629883,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_order_items_freight_value.48910b256a",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect freight_value\nfrom \"warehouse\".\"main\".\"fact_order_items\"\nwhere freight_value is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.438966Z",
+          "completed_at": "2026-09-22T21:39:37.446966Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.447966Z",
+          "completed_at": "2026-09-22T21:39:37.460969Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.02800297737121582,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_order_items_item_key.f49a311514",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect item_key\nfrom \"warehouse\".\"main\".\"fact_order_items\"\nwhere item_key is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.444966Z",
+          "completed_at": "2026-09-22T21:39:37.448964Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.449963Z",
+          "completed_at": "2026-09-22T21:39:37.461969Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.027003049850463867,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_order_items_order_item_id.c847ce8ea0",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect order_item_id\nfrom \"warehouse\".\"main\".\"fact_order_items\"\nwhere order_item_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.441966Z",
+          "completed_at": "2026-09-22T21:39:37.449963Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.450966Z",
+          "completed_at": "2026-09-22T21:39:37.465969Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.033522605895996094,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_order_items_order_id.ce02dc1e7e",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect order_id\nfrom \"warehouse\".\"main\".\"fact_order_items\"\nwhere order_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.473488Z",
+          "completed_at": "2026-09-22T21:39:37.481088Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.481088Z",
+          "completed_at": "2026-09-22T21:39:37.495605Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.02963542938232422,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_order_items_product_id.54f1977fe9",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect product_id\nfrom \"warehouse\".\"main\".\"fact_order_items\"\nwhere product_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.469969Z",
+          "completed_at": "2026-09-22T21:39:37.476488Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.478488Z",
+          "completed_at": "2026-09-22T21:39:37.494605Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.030635595321655273,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_order_items_price.1be85cb90b",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect price\nfrom \"warehouse\".\"main\".\"fact_order_items\"\nwhere price is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.476488Z",
+          "completed_at": "2026-09-22T21:39:37.483088Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.485088Z",
+          "completed_at": "2026-09-22T21:39:37.497605Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.029112815856933594,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_order_items_seller_id.5febc4b883",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect seller_id\nfrom \"warehouse\".\"main\".\"fact_order_items\"\nwhere seller_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.483088Z",
+          "completed_at": "2026-09-22T21:39:37.488088Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.488088Z",
+          "completed_at": "2026-09-22T21:39:37.500605Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.023516416549682617,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_order_items_shipping_limit_date.7b3fc305fa",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect shipping_limit_date\nfrom \"warehouse\".\"main\".\"fact_order_items\"\nwhere shipping_limit_date is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.506117Z",
+          "completed_at": "2026-09-22T21:39:37.516124Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.517124Z",
+          "completed_at": "2026-09-22T21:39:37.530534Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.031595706939697266,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_orders_category.c8a567f682",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect category\nfrom \"warehouse\".\"main\".\"fact_orders\"\nwhere category is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.509113Z",
+          "completed_at": "2026-09-22T21:39:37.516124Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.518124Z",
+          "completed_at": "2026-09-22T21:39:37.531706Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.03158926963806152,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_orders_customer_id.9c2270d0dc",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect customer_id\nfrom \"warehouse\".\"main\".\"fact_orders\"\nwhere customer_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.511125Z",
+          "completed_at": "2026-09-22T21:39:37.520124Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.520124Z",
+          "completed_at": "2026-09-22T21:39:37.534706Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.03358888626098633,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_orders_customer_state.21eba439ba",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect customer_state\nfrom \"warehouse\".\"main\".\"fact_orders\"\nwhere customer_state is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.514124Z",
+          "completed_at": "2026-09-22T21:39:37.520124Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.521124Z",
+          "completed_at": "2026-09-22T21:39:37.535706Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.028085947036743164,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_orders_customer_unique_id.910a27cae4",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect customer_unique_id\nfrom \"warehouse\".\"main\".\"fact_orders\"\nwhere customer_unique_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.544804Z",
+          "completed_at": "2026-09-22T21:39:37.555804Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.555804Z",
+          "completed_at": "2026-09-22T21:39:37.568805Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.030003070831298828,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_orders_delivery_observed.eebd9cf67f",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect delivery_observed\nfrom \"warehouse\".\"main\".\"fact_orders\"\nwhere delivery_observed is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.546803Z",
+          "completed_at": "2026-09-22T21:39:37.557808Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.558808Z",
+          "completed_at": "2026-09-22T21:39:37.575809Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.03800249099731445,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_orders_estimated_date.4c27e643e1",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect estimated_date\nfrom \"warehouse\".\"main\".\"fact_orders\"\nwhere estimated_date is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.552804Z",
+          "completed_at": "2026-09-22T21:39:37.560804Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.560804Z",
+          "completed_at": "2026-09-22T21:39:37.576813Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.03200936317443848,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_orders_installments.02366e78a7",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect installments\nfrom \"warehouse\".\"main\".\"fact_orders\"\nwhere installments is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.550804Z",
+          "completed_at": "2026-09-22T21:39:37.562803Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.563800Z",
+          "completed_at": "2026-09-22T21:39:37.580812Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.04509878158569336,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_orders_freight_value.635873c84f",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect freight_value\nfrom \"warehouse\".\"main\".\"fact_orders\"\nwhere freight_value is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.581813Z",
+          "completed_at": "2026-09-22T21:39:37.588905Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.590915Z",
+          "completed_at": "2026-09-22T21:39:37.612440Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.03762698173522949,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_orders_item_count.66c279e73b",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect item_count\nfrom \"warehouse\".\"main\".\"fact_orders\"\nwhere item_count is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.596432Z",
+          "completed_at": "2026-09-22T21:39:37.605430Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.606434Z",
+          "completed_at": "2026-09-22T21:39:37.625565Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.03964948654174805,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_orders_order_id.6ba6d3f0a0",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect order_id\nfrom \"warehouse\".\"main\".\"fact_orders\"\nwhere order_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.601432Z",
+          "completed_at": "2026-09-22T21:39:37.608432Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.610441Z",
+          "completed_at": "2026-09-22T21:39:37.626565Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.03313302993774414,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_orders_payment_count.ff85ca2e48",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect payment_count\nfrom \"warehouse\".\"main\".\"fact_orders\"\nwhere payment_count is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.593422Z",
+          "completed_at": "2026-09-22T21:39:37.606434Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.608432Z",
+          "completed_at": "2026-09-22T21:39:37.627565Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.043654441833496094,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_orders_item_value.84dda005fc",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect item_value\nfrom \"warehouse\".\"main\".\"fact_orders\"\nwhere item_value is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.621438Z",
+          "completed_at": "2026-09-22T21:39:37.627565Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.628565Z",
+          "completed_at": "2026-09-22T21:39:37.655570Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.039125680923461914,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_orders_payment_type.7d9ff3adc2",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect payment_type\nfrom \"warehouse\".\"main\".\"fact_orders\"\nwhere payment_type is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.643564Z",
+          "completed_at": "2026-09-22T21:39:37.650565Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.652561Z",
+          "completed_at": "2026-09-22T21:39:37.666565Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.03700065612792969,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_orders_purchase_date.28bf6a8424",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect purchase_date\nfrom \"warehouse\".\"main\".\"fact_orders\"\nwhere purchase_date is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.646564Z",
+          "completed_at": "2026-09-22T21:39:37.653565Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.655570Z",
+          "completed_at": "2026-09-22T21:39:37.672566Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.03600144386291504,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_orders_purchase_timestamp.d65a9174af",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect purchase_timestamp\nfrom \"warehouse\".\"main\".\"fact_orders\"\nwhere purchase_timestamp is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.638564Z",
+          "completed_at": "2026-09-22T21:39:37.649564Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.650565Z",
+          "completed_at": "2026-09-22T21:39:37.670565Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.04300045967102051,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_orders_payment_value.089066e702",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect payment_value\nfrom \"warehouse\".\"main\".\"fact_orders\"\nwhere payment_value is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.666565Z",
+          "completed_at": "2026-09-22T21:39:37.674565Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.675565Z",
+          "completed_at": "2026-09-22T21:39:37.704097Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.0445404052734375,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_orders_repeat_observed.8096e9cf97",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect repeat_observed\nfrom \"warehouse\".\"main\".\"fact_orders\"\nwhere repeat_observed is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.688573Z",
+          "completed_at": "2026-09-22T21:39:37.698097Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.699095Z",
+          "completed_at": "2026-09-22T21:39:37.712106Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.03453326225280762,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_orders_review_observed.6056d180be",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect review_observed\nfrom \"warehouse\".\"main\".\"fact_orders\"\nwhere review_observed is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.681571Z",
+          "completed_at": "2026-09-22T21:39:37.687573Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.694087Z",
+          "completed_at": "2026-09-22T21:39:37.714106Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.04303288459777832,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_orders_review_count.e9a0b2bdbf",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect review_count\nfrom \"warehouse\".\"main\".\"fact_orders\"\nwhere review_count is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.691574Z",
+          "completed_at": "2026-09-22T21:39:37.700100Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.701097Z",
+          "completed_at": "2026-09-22T21:39:37.720106Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.039553165435791016,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_orders_seller_state.7648fef54a",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect seller_state\nfrom \"warehouse\".\"main\".\"fact_orders\"\nwhere seller_state is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.715103Z",
+          "completed_at": "2026-09-22T21:39:37.722609Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.723615Z",
+          "completed_at": "2026-09-22T21:39:37.755257Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.0451509952545166,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_payments_order_id.8191cf0e70",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect order_id\nfrom \"warehouse\".\"main\".\"fact_payments\"\nwhere order_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.727129Z",
+          "completed_at": "2026-09-22T21:39:37.733285Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.738989Z",
+          "completed_at": "2026-09-22T21:39:37.762257Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.0401310920715332,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_payments_payment_installments.55f3082a7e",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect payment_installments\nfrom \"warehouse\".\"main\".\"fact_payments\"\nwhere payment_installments is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.734287Z",
+          "completed_at": "2026-09-22T21:39:37.749256Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.752257Z",
+          "completed_at": "2026-09-22T21:39:37.848887Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.12459754943847656,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_payments_payment_key.6556c112a5",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect payment_key\nfrom \"warehouse\".\"main\".\"fact_payments\"\nwhere payment_key is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.743246Z",
+          "completed_at": "2026-09-22T21:39:37.749256Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.750256Z",
+          "completed_at": "2026-09-22T21:39:37.851887Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.12560009956359863,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_payments_payment_sequential.1c39e53231",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect payment_sequential\nfrom \"warehouse\".\"main\".\"fact_payments\"\nwhere payment_sequential is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.767257Z",
+          "completed_at": "2026-09-22T21:39:37.852887Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.853887Z",
+          "completed_at": "2026-09-22T21:39:37.878887Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.11763858795166016,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_payments_payment_type.c0dc9e6ae6",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect payment_type\nfrom \"warehouse\".\"main\".\"fact_payments\"\nwhere payment_type is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.856887Z",
+          "completed_at": "2026-09-22T21:39:37.862887Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.863887Z",
+          "completed_at": "2026-09-22T21:39:37.885901Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.03700852394104004,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_payments_payment_value.6bc2b68997",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect payment_value\nfrom \"warehouse\".\"main\".\"fact_payments\"\nwhere payment_value is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.870886Z",
+          "completed_at": "2026-09-22T21:39:37.876888Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.876888Z",
+          "completed_at": "2026-09-22T21:39:37.896409Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.03651762008666992,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_reviews_review_answer_timestamp.0efc571617",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect review_answer_timestamp\nfrom \"warehouse\".\"main\".\"fact_reviews\"\nwhere review_answer_timestamp is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.865887Z",
+          "completed_at": "2026-09-22T21:39:37.873886Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.874887Z",
+          "completed_at": "2026-09-22T21:39:37.895409Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.04052257537841797,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_reviews_order_id.7f8f3b96a9",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect order_id\nfrom \"warehouse\".\"main\".\"fact_reviews\"\nwhere order_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.889895Z",
+          "completed_at": "2026-09-22T21:39:37.897409Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.899408Z",
+          "completed_at": "2026-09-22T21:39:37.929445Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.045169830322265625,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_reviews_review_creation_date.7eb4ccf408",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect review_creation_date\nfrom \"warehouse\".\"main\".\"fact_reviews\"\nwhere review_creation_date is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.903409Z",
+          "completed_at": "2026-09-22T21:39:37.910409Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.911417Z",
+          "completed_at": "2026-09-22T21:39:37.934066Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.03566122055053711,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_reviews_review_id.4dfe63e834",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect review_id\nfrom \"warehouse\".\"main\".\"fact_reviews\"\nwhere review_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.919417Z",
+          "completed_at": "2026-09-22T21:39:37.923417Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.924416Z",
+          "completed_at": "2026-09-22T21:39:37.944065Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.03764915466308594,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_reviews_review_score.8508a12db1",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect review_score\nfrom \"warehouse\".\"main\".\"fact_reviews\"\nwhere review_score is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.915418Z",
+          "completed_at": "2026-09-22T21:39:37.924416Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.926930Z",
+          "completed_at": "2026-09-22T21:39:37.945066Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.039649009704589844,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_fact_reviews_review_key.5f7b22bd20",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect review_key\nfrom \"warehouse\".\"main\".\"fact_reviews\"\nwhere review_key is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.940066Z",
+          "completed_at": "2026-09-22T21:39:37.946066Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.947066Z",
+          "completed_at": "2026-09-22T21:39:37.973592Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.038533926010131836,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_int_order_items_freight_value.817a7a953b",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect freight_value\nfrom \"warehouse\".\"main\".\"int_order_items\"\nwhere freight_value is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.949066Z",
+          "completed_at": "2026-09-22T21:39:37.955066Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.956066Z",
+          "completed_at": "2026-09-22T21:39:37.978600Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.03718757629394531,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_int_order_items_item_count.45131622b8",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect item_count\nfrom \"warehouse\".\"main\".\"int_order_items\"\nwhere item_count is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.962073Z",
+          "completed_at": "2026-09-22T21:39:37.968073Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.970074Z",
+          "completed_at": "2026-09-22T21:39:37.988761Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.03620195388793945,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_int_order_items_order_id.c5329651c5",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect order_id\nfrom \"warehouse\".\"main\".\"int_order_items\"\nwhere order_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.959073Z",
+          "completed_at": "2026-09-22T21:39:37.968073Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.968073Z",
+          "completed_at": "2026-09-22T21:39:37.990772Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.04220843315124512,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_int_order_items_item_value.2e65a706bf",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect item_value\nfrom \"warehouse\".\"main\".\"int_order_items\"\nwhere item_value is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.984254Z",
+          "completed_at": "2026-09-22T21:39:37.992771Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:37.994275Z",
+          "completed_at": "2026-09-22T21:39:38.017220Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.03996706008911133,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_int_order_payments_order_id.57af36bc3b",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect order_id\nfrom \"warehouse\".\"main\".\"int_order_payments\"\nwhere order_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:37.996282Z",
+          "completed_at": "2026-09-22T21:39:38.001283Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.002282Z",
+          "completed_at": "2026-09-22T21:39:38.026310Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.0395503044128418,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_int_order_payments_payment_value.49c19fae43",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect payment_value\nfrom \"warehouse\".\"main\".\"int_order_payments\"\nwhere payment_value is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.006800Z",
+          "completed_at": "2026-09-22T21:39:38.016223Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.017220Z",
+          "completed_at": "2026-09-22T21:39:38.038318Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.04152560234069824,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_int_order_reviews_order_id.9983d35aba",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect order_id\nfrom \"warehouse\".\"main\".\"int_order_reviews\"\nwhere order_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.009798Z",
+          "completed_at": "2026-09-22T21:39:38.017220Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.019220Z",
+          "completed_at": "2026-09-22T21:39:38.039319Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.04252910614013672,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_int_order_reviews_review_score.3d258a40d8",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect review_score\nfrom \"warehouse\".\"main\".\"int_order_reviews\"\nwhere review_score is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.032318Z",
+          "completed_at": "2026-09-22T21:39:38.040318Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.041315Z",
+          "completed_at": "2026-09-22T21:39:38.067319Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.04300045967102051,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_metric_orders_delivered_gmv.1a33f417ca",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect delivered_gmv\nfrom \"warehouse\".\"main\".\"metric_orders\"\nwhere delivered_gmv is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.043319Z",
+          "completed_at": "2026-09-22T21:39:38.049318Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.050315Z",
+          "completed_at": "2026-09-22T21:39:38.069318Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.034999847412109375,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_metric_orders_delivered_order.88e1030607",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect delivered_order\nfrom \"warehouse\".\"main\".\"metric_orders\"\nwhere delivered_order is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.052319Z",
+          "completed_at": "2026-09-22T21:39:38.057315Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.061318Z",
+          "completed_at": "2026-09-22T21:39:38.078318Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.04001784324645996,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_metric_orders_eligible_order.96842a5c07",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect eligible_order\nfrom \"warehouse\".\"main\".\"metric_orders\"\nwhere eligible_order is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.057315Z",
+          "completed_at": "2026-09-22T21:39:38.064318Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.065318Z",
+          "completed_at": "2026-09-22T21:39:38.088333Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.03952741622924805,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_metric_orders_order_id.0f7004c4f0",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect order_id\nfrom \"warehouse\".\"main\".\"metric_orders\"\nwhere order_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.081327Z",
+          "completed_at": "2026-09-22T21:39:38.089330Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.089330Z",
+          "completed_at": "2026-09-22T21:39:38.111849Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.040534019470214844,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_category_translation_product_category_name.0e044050d1",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect product_category_name\nfrom \"warehouse\".\"main\".\"stg_category_translation\"\nwhere product_category_name is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.084327Z",
+          "completed_at": "2026-09-22T21:39:38.093835Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.094846Z",
+          "completed_at": "2026-09-22T21:39:38.116853Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.04152369499206543,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_customers_customer_city.fccd541711",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect customer_city\nfrom \"warehouse\".\"main\".\"stg_customers\"\nwhere customer_city is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.099845Z",
+          "completed_at": "2026-09-22T21:39:38.107845Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.108845Z",
+          "completed_at": "2026-09-22T21:39:38.130888Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.04172062873840332,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_customers_customer_id.e2cfb1f9aa",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect customer_id\nfrom \"warehouse\".\"main\".\"stg_customers\"\nwhere customer_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.104845Z",
+          "completed_at": "2026-09-22T21:39:38.112853Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.113853Z",
+          "completed_at": "2026-09-22T21:39:38.139566Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.04272341728210449,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_customers_customer_state.19ffa15397",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect customer_state\nfrom \"warehouse\".\"main\".\"stg_customers\"\nwhere customer_state is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.127360Z",
+          "completed_at": "2026-09-22T21:39:38.131884Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.136567Z",
+          "completed_at": "2026-09-22T21:39:38.160565Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.045716047286987305,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_customers_customer_unique_id.7144461cba",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect customer_unique_id\nfrom \"warehouse\".\"main\".\"stg_customers\"\nwhere customer_unique_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.132888Z",
+          "completed_at": "2026-09-22T21:39:38.141566Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.142566Z",
+          "completed_at": "2026-09-22T21:39:38.168563Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.04368782043457031,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_customers_customer_zip_code_prefix.e116f11113",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect customer_zip_code_prefix\nfrom \"warehouse\".\"main\".\"stg_customers\"\nwhere customer_zip_code_prefix is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.155566Z",
+          "completed_at": "2026-09-22T21:39:38.162565Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.163565Z",
+          "completed_at": "2026-09-22T21:39:38.186574Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.038529157638549805,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_order_items_order_id.2063801f96",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect order_id\nfrom \"warehouse\".\"main\".\"stg_order_items\"\nwhere order_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.148565Z",
+          "completed_at": "2026-09-22T21:39:38.158565Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.160565Z",
+          "completed_at": "2026-09-22T21:39:38.183572Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.046532630920410156,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_order_items_freight_value.89c3d2bfa8",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect freight_value\nfrom \"warehouse\".\"main\".\"stg_order_items\"\nwhere freight_value is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.176571Z",
+          "completed_at": "2026-09-22T21:39:38.181574Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.183572Z",
+          "completed_at": "2026-09-22T21:39:38.209178Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.04260659217834473,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_order_items_order_item_id.26a7e2bc35",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect order_item_id\nfrom \"warehouse\".\"main\".\"stg_order_items\"\nwhere order_item_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.187577Z",
+          "completed_at": "2026-09-22T21:39:38.193094Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.194095Z",
+          "completed_at": "2026-09-22T21:39:38.214182Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.03760957717895508,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_order_items_price.ff3393f991",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect price\nfrom \"warehouse\".\"main\".\"stg_order_items\"\nwhere price is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.204174Z",
+          "completed_at": "2026-09-22T21:39:38.210182Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.211182Z",
+          "completed_at": "2026-09-22T21:39:38.236943Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.04360318183898926,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_order_items_seller_id.562a7a66c6",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect seller_id\nfrom \"warehouse\".\"main\".\"stg_order_items\"\nwhere seller_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.201171Z",
+          "completed_at": "2026-09-22T21:39:38.212182Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.214182Z",
+          "completed_at": "2026-09-22T21:39:38.238009Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.04360318183898926,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_order_items_product_id.5154a8a6f6",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect product_id\nfrom \"warehouse\".\"main\".\"stg_order_items\"\nwhere product_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.230565Z",
+          "completed_at": "2026-09-22T21:39:38.238543Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.239602Z",
+          "completed_at": "2026-09-22T21:39:38.262294Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.03609657287597656,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_order_payments_order_id.de5ce0ffc7",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect order_id\nfrom \"warehouse\".\"main\".\"stg_order_payments\"\nwhere order_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.224527Z",
+          "completed_at": "2026-09-22T21:39:38.230041Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.234265Z",
+          "completed_at": "2026-09-22T21:39:38.283679Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.0680549144744873,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_order_items_shipping_limit_date.7f703d3c01",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect shipping_limit_date\nfrom \"warehouse\".\"main\".\"stg_order_items\"\nwhere shipping_limit_date is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.252850Z",
+          "completed_at": "2026-09-22T21:39:38.256851Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.258850Z",
+          "completed_at": "2026-09-22T21:39:38.287865Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.04430198669433594,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_order_payments_payment_sequential.75a3e4ef12",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect payment_sequential\nfrom \"warehouse\".\"main\".\"stg_order_payments\"\nwhere payment_sequential is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.249788Z",
+          "completed_at": "2026-09-22T21:39:38.256851Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.257850Z",
+          "completed_at": "2026-09-22T21:39:38.286297Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.04384589195251465,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_order_payments_payment_installments.20e70e8230",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect payment_installments\nfrom \"warehouse\".\"main\".\"stg_order_payments\"\nwhere payment_installments is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.269688Z",
+          "completed_at": "2026-09-22T21:39:38.276837Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.278405Z",
+          "completed_at": "2026-09-22T21:39:38.302489Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.044584035873413086,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_order_payments_payment_type.243a64d75b",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect payment_type\nfrom \"warehouse\".\"main\".\"stg_order_payments\"\nwhere payment_type is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.297983Z",
+          "completed_at": "2026-09-22T21:39:38.308353Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.312113Z",
+          "completed_at": "2026-09-22T21:39:38.335044Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.043866634368896484,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_order_payments_payment_value.d2fb714004",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect payment_value\nfrom \"warehouse\".\"main\".\"stg_order_payments\"\nwhere payment_value is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.305140Z",
+          "completed_at": "2026-09-22T21:39:38.314932Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.316013Z",
+          "completed_at": "2026-09-22T21:39:38.337712Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.03893089294433594,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_order_reviews_order_id.bcae6ac049",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect order_id\nfrom \"warehouse\".\"main\".\"stg_order_reviews\"\nwhere order_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.308353Z",
+          "completed_at": "2026-09-22T21:39:38.318341Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.319394Z",
+          "completed_at": "2026-09-22T21:39:38.370992Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.07010626792907715,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_order_reviews_review_answer_timestamp.30b6140e54",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect review_answer_timestamp\nfrom \"warehouse\".\"main\".\"stg_order_reviews\"\nwhere review_answer_timestamp is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.345142Z",
+          "completed_at": "2026-09-22T21:39:38.357264Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.357766Z",
+          "completed_at": "2026-09-22T21:39:38.375818Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.03938698768615723,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_order_reviews_review_id.9ed4569df1",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect review_id\nfrom \"warehouse\".\"main\".\"stg_order_reviews\"\nwhere review_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.322965Z",
+          "completed_at": "2026-09-22T21:39:38.329737Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.330806Z",
+          "completed_at": "2026-09-22T21:39:38.395572Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.08119559288024902,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_order_reviews_review_creation_date.24ca69a2a3",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect review_creation_date\nfrom \"warehouse\".\"main\".\"stg_order_reviews\"\nwhere review_creation_date is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.351507Z",
+          "completed_at": "2026-09-22T21:39:38.362487Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.363031Z",
+          "completed_at": "2026-09-22T21:39:38.401658Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.05588793754577637,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_order_reviews_review_key.3ab609331f",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect review_key\nfrom \"warehouse\".\"main\".\"stg_order_reviews\"\nwhere review_key is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.376860Z",
+          "completed_at": "2026-09-22T21:39:38.383947Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.384947Z",
+          "completed_at": "2026-09-22T21:39:38.407884Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.039843082427978516,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_order_reviews_review_score.6c9d94292a",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect review_score\nfrom \"warehouse\".\"main\".\"stg_order_reviews\"\nwhere review_score is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.389450Z",
+          "completed_at": "2026-09-22T21:39:38.396097Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.397686Z",
+          "completed_at": "2026-09-22T21:39:38.419622Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.04375767707824707,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_orders_customer_id.af79d5e4b5",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect customer_id\nfrom \"warehouse\".\"main\".\"stg_orders\"\nwhere customer_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.416620Z",
+          "completed_at": "2026-09-22T21:39:38.424621Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.428014Z",
+          "completed_at": "2026-09-22T21:39:38.448700Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.037604331970214844,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_orders_order_id.81cfe2fe64",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect order_id\nfrom \"warehouse\".\"main\".\"stg_orders\"\nwhere order_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.438701Z",
+          "completed_at": "2026-09-22T21:39:38.443702Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.444701Z",
+          "completed_at": "2026-09-22T21:39:38.465794Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.03275465965270996,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_orders_quality_rule.4355b31b67",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect quality_rule\nfrom \"warehouse\".\"main\".\"stg_orders\"\nwhere quality_rule is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.410973Z",
+          "completed_at": "2026-09-22T21:39:38.420624Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.421622Z",
+          "completed_at": "2026-09-22T21:39:38.466873Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.06306242942810059,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_orders_order_estimated_delivery_date.4c939464d2",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect order_estimated_delivery_date\nfrom \"warehouse\".\"main\".\"stg_orders\"\nwhere order_estimated_delivery_date is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.425622Z",
+          "completed_at": "2026-09-22T21:39:38.433702Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.435701Z",
+          "completed_at": "2026-09-22T21:39:38.488262Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.07279682159423828,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_orders_order_purchase_timestamp.9db7d9fd14",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect order_purchase_timestamp\nfrom \"warehouse\".\"main\".\"stg_orders\"\nwhere order_purchase_timestamp is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.455242Z",
+          "completed_at": "2026-09-22T21:39:38.460563Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.461087Z",
+          "completed_at": "2026-09-22T21:39:38.490263Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.045717477798461914,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_orders_source_row.617c9324cf",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect source_row\nfrom \"warehouse\".\"main\".\"stg_orders\"\nwhere source_row is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.477031Z",
+          "completed_at": "2026-09-22T21:39:38.489263Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.491261Z",
+          "completed_at": "2026-09-22T21:39:38.516293Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.048372745513916016,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_products_product_id.6373b0acf3",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect product_id\nfrom \"warehouse\".\"main\".\"stg_products\"\nwhere product_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.484255Z",
+          "completed_at": "2026-09-22T21:39:38.493262Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.494263Z",
+          "completed_at": "2026-09-22T21:39:38.517293Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.047891855239868164,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_sellers_seller_city.cfc9ab3489",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect seller_city\nfrom \"warehouse\".\"main\".\"stg_sellers\"\nwhere seller_city is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.507995Z",
+          "completed_at": "2026-09-22T21:39:38.517293Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.518336Z",
+          "completed_at": "2026-09-22T21:39:38.539138Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.03773045539855957,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_sellers_seller_state.654a6b0c86",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect seller_state\nfrom \"warehouse\".\"main\".\"stg_sellers\"\nwhere seller_state is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.503417Z",
+          "completed_at": "2026-09-22T21:39:38.513293Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.513293Z",
+          "completed_at": "2026-09-22T21:39:38.532471Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.0427241325378418,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_sellers_seller_id.35d0bce315",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect seller_id\nfrom \"warehouse\".\"main\".\"stg_sellers\"\nwhere seller_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.533471Z",
+          "completed_at": "2026-09-22T21:39:38.542147Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.542147Z",
+          "completed_at": "2026-09-22T21:39:38.562492Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.03518271446228027,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.not_null_stg_sellers_seller_zip_code_prefix.b8f64bcb8b",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect seller_zip_code_prefix\nfrom \"warehouse\".\"main\".\"stg_sellers\"\nwhere seller_zip_code_prefix is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.549147Z",
+          "completed_at": "2026-09-22T21:39:38.555282Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.556294Z",
+          "completed_at": "2026-09-22T21:39:38.592553Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.04816031455993652,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.orders_no_fanout",
+      "compiled": true,
+      "compiled_code": "select order_id, count(*) as rows from \"warehouse\".\"main\".\"fact_orders\" group by 1 having count(*) <> 1",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.536497Z",
+          "completed_at": "2026-09-22T21:39:38.544146Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.545147Z",
+          "completed_at": "2026-09-22T21:39:38.607226Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.07976484298706055,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.order_item_value_reconciles",
+      "compiled": true,
+      "compiled_code": "select o.order_id from \"warehouse\".\"main\".\"fact_orders\" o\nleft join (select order_id, sum(price) as amount from \"warehouse\".\"main\".\"fact_order_items\" group by 1) i using (order_id)\nwhere abs(o.item_value - coalesce(i.amount, 0)) > 0.000001",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.552664Z",
+          "completed_at": "2026-09-22T21:39:38.557290Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.558290Z",
+          "completed_at": "2026-09-22T21:39:38.623686Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.0771934986114502,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.payment_value_reconciles",
+      "compiled": true,
+      "compiled_code": "select o.order_id from \"warehouse\".\"main\".\"fact_orders\" o\nleft join (select order_id, sum(payment_value) as amount from \"warehouse\".\"main\".\"fact_payments\" group by 1) p using (order_id)\nwhere abs(o.payment_value - coalesce(p.amount, 0)) > 0.000001",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.568648Z",
+          "completed_at": "2026-09-22T21:39:38.580296Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.580296Z",
+          "completed_at": "2026-09-22T21:39:38.638046Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.07774949073791504,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.relationships_fact_order_items_order_id__order_id__ref_stg_orders_.2aa5c7084c",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select order_id as from_field\n    from \"warehouse\".\"main\".\"fact_order_items\"\n    where order_id is not null\n),\n\nparent as (\n    select order_id as to_field\n    from \"warehouse\".\"main\".\"stg_orders\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.597903Z",
+          "completed_at": "2026-09-22T21:39:38.603256Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.603797Z",
+          "completed_at": "2026-09-22T21:39:38.643793Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.05068016052246094,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.relationships_fact_order_items_product_id__product_id__ref_dim_product_.90d3f8c428",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select product_id as from_field\n    from \"warehouse\".\"main\".\"fact_order_items\"\n    where product_id is not null\n),\n\nparent as (\n    select product_id as to_field\n    from \"warehouse\".\"main\".\"dim_product\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.616278Z",
+          "completed_at": "2026-09-22T21:39:38.625964Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.627020Z",
+          "completed_at": "2026-09-22T21:39:38.651553Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.05152320861816406,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.relationships_fact_order_items_seller_id__seller_id__ref_dim_seller_.47fac820e1",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select seller_id as from_field\n    from \"warehouse\".\"main\".\"fact_order_items\"\n    where seller_id is not null\n),\n\nparent as (\n    select seller_id as to_field\n    from \"warehouse\".\"main\".\"dim_seller\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.654552Z",
+          "completed_at": "2026-09-22T21:39:38.665556Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.666556Z",
+          "completed_at": "2026-09-22T21:39:38.686566Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.04001188278198242,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.relationships_fact_orders_purchase_date__date__ref_dim_date_.c61801d000",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select purchase_date as from_field\n    from \"warehouse\".\"main\".\"fact_orders\"\n    where purchase_date is not null\n),\n\nparent as (\n    select date as to_field\n    from \"warehouse\".\"main\".\"dim_date\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.629716Z",
+          "completed_at": "2026-09-22T21:39:38.639093Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.640682Z",
+          "completed_at": "2026-09-22T21:39:38.689565Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.06588578224182129,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.relationships_fact_orders_customer_id__customer_id__ref_dim_customer_.d14414efba",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select customer_id as from_field\n    from \"warehouse\".\"main\".\"fact_orders\"\n    where customer_id is not null\n),\n\nparent as (\n    select customer_id as to_field\n    from \"warehouse\".\"main\".\"dim_customer\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.660555Z",
+          "completed_at": "2026-09-22T21:39:38.669552Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.670552Z",
+          "completed_at": "2026-09-22T21:39:38.692561Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.04351639747619629,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.relationships_fact_orders_seller_id__seller_id__ref_dim_seller_.74eadb2fe3",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select seller_id as from_field\n    from \"warehouse\".\"main\".\"fact_orders\"\n    where seller_id is not null\n),\n\nparent as (\n    select seller_id as to_field\n    from \"warehouse\".\"main\".\"dim_seller\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.673553Z",
+          "completed_at": "2026-09-22T21:39:38.678556Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.679564Z",
+          "completed_at": "2026-09-22T21:39:38.720076Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.05262422561645508,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.relationships_fact_payments_order_id__order_id__ref_stg_orders_.d328521f00",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select order_id as from_field\n    from \"warehouse\".\"main\".\"fact_payments\"\n    where order_id is not null\n),\n\nparent as (\n    select order_id as to_field\n    from \"warehouse\".\"main\".\"stg_orders\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.698069Z",
+          "completed_at": "2026-09-22T21:39:38.710080Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.710080Z",
+          "completed_at": "2026-09-22T21:39:38.752798Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.06172442436218262,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.relationships_fact_reviews_order_id__order_id__ref_stg_orders_.2425f4e427",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select order_id as from_field\n    from \"warehouse\".\"main\".\"fact_reviews\"\n    where order_id is not null\n),\n\nparent as (\n    select order_id as to_field\n    from \"warehouse\".\"main\".\"stg_orders\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.705075Z",
+          "completed_at": "2026-09-22T21:39:38.717079Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.718079Z",
+          "completed_at": "2026-09-22T21:39:38.756795Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.05772829055786133,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.relationships_int_order_items_order_id__order_id__ref_stg_orders_.79b82835b2",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select order_id as from_field\n    from \"warehouse\".\"main\".\"int_order_items\"\n    where order_id is not null\n),\n\nparent as (\n    select order_id as to_field\n    from \"warehouse\".\"main\".\"stg_orders\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.713081Z",
+          "completed_at": "2026-09-22T21:39:38.721076Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.722583Z",
+          "completed_at": "2026-09-22T21:39:38.776811Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.07472705841064453,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.relationships_int_order_payments_order_id__order_id__ref_stg_orders_.6759e678d4",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select order_id as from_field\n    from \"warehouse\".\"main\".\"int_order_payments\"\n    where order_id is not null\n),\n\nparent as (\n    select order_id as to_field\n    from \"warehouse\".\"main\".\"stg_orders\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.732225Z",
+          "completed_at": "2026-09-22T21:39:38.737222Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.738219Z",
+          "completed_at": "2026-09-22T21:39:38.783808Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.06061863899230957,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.relationships_int_order_reviews_order_id__order_id__ref_stg_orders_.2cfcda8721",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select order_id as from_field\n    from \"warehouse\".\"main\".\"int_order_reviews\"\n    where order_id is not null\n),\n\nparent as (\n    select order_id as to_field\n    from \"warehouse\".\"main\".\"stg_orders\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.768792Z",
+          "completed_at": "2026-09-22T21:39:38.782808Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.784807Z",
+          "completed_at": "2026-09-22T21:39:38.848387Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.09058666229248047,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.relationships_stg_order_items_order_id__order_id__ref_stg_orders_.dbe9930c54",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select order_id as from_field\n    from \"warehouse\".\"main\".\"stg_order_items\"\n    where order_id is not null\n),\n\nparent as (\n    select order_id as to_field\n    from \"warehouse\".\"main\".\"stg_orders\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.793329Z",
+          "completed_at": "2026-09-22T21:39:38.803390Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.803390Z",
+          "completed_at": "2026-09-22T21:39:38.863386Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.081146240234375,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.relationships_stg_order_items_seller_id__seller_id__ref_dim_seller_.cd95cf05d9",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select seller_id as from_field\n    from \"warehouse\".\"main\".\"stg_order_items\"\n    where seller_id is not null\n),\n\nparent as (\n    select seller_id as to_field\n    from \"warehouse\".\"main\".\"dim_seller\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.764793Z",
+          "completed_at": "2026-09-22T21:39:38.778810Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.779808Z",
+          "completed_at": "2026-09-22T21:39:38.875476Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.1286790370941162,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.relationships_stg_order_items_product_id__product_id__ref_dim_product_.885728b56a",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select product_id as from_field\n    from \"warehouse\".\"main\".\"stg_order_items\"\n    where product_id is not null\n),\n\nparent as (\n    select product_id as to_field\n    from \"warehouse\".\"main\".\"dim_product\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.799841Z",
+          "completed_at": "2026-09-22T21:39:38.806915Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.806915Z",
+          "completed_at": "2026-09-22T21:39:38.893471Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.1001427173614502,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.relationships_stg_order_payments_order_id__order_id__ref_stg_orders_.6022349660",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select order_id as from_field\n    from \"warehouse\".\"main\".\"stg_order_payments\"\n    where order_id is not null\n),\n\nparent as (\n    select order_id as to_field\n    from \"warehouse\".\"main\".\"stg_orders\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.899980Z",
+          "completed_at": "2026-09-22T21:39:38.905981Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.912985Z",
+          "completed_at": "2026-09-22T21:39:38.927491Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.03209090232849121,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.snapshot_freshness",
+      "compiled": true,
+      "compiled_code": "select max(purchase_date) as latest from \"warehouse\".\"main\".\"fact_orders\"\nhaving max(purchase_date) <> '2018-10-17'::date",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.855384Z",
+          "completed_at": "2026-09-22T21:39:38.864385Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.866457Z",
+          "completed_at": "2026-09-22T21:39:38.935267Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.0888986587524414,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.relationships_stg_order_reviews_order_id__order_id__ref_stg_orders_.cf70bad1f9",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select order_id as from_field\n    from \"warehouse\".\"main\".\"stg_order_reviews\"\n    where order_id is not null\n),\n\nparent as (\n    select order_id as to_field\n    from \"warehouse\".\"main\".\"stg_orders\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.905981Z",
+          "completed_at": "2026-09-22T21:39:38.916986Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.917986Z",
+          "completed_at": "2026-09-22T21:39:38.950282Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.05229592323303223,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.unique_dim_customer_customer_id.b42affccd1",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    customer_id as unique_field,\n    count(*) as n_records\n\nfrom \"warehouse\".\"main\".\"dim_customer\"\nwhere customer_id is not null\ngroup by customer_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.886472Z",
+          "completed_at": "2026-09-22T21:39:38.892472Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.894471Z",
+          "completed_at": "2026-09-22T21:39:38.955274Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.08588433265686035,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.review_score_reconciles",
+      "compiled": true,
+      "compiled_code": "select o.order_id from \"warehouse\".\"main\".\"fact_orders\" o\nleft join (select order_id, avg(review_score) as score from \"warehouse\".\"main\".\"fact_reviews\" group by 1) r using (order_id)\nwhere o.review_score is distinct from r.score",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.938281Z",
+          "completed_at": "2026-09-22T21:39:38.951276Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.952273Z",
+          "completed_at": "2026-09-22T21:39:38.978531Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.04726219177246094,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.unique_dim_date_date.dd069a8d31",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    date as unique_field,\n    count(*) as n_records\n\nfrom \"warehouse\".\"main\".\"dim_date\"\nwhere date is not null\ngroup by date\nhaving count(*) > 1\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.945268Z",
+          "completed_at": "2026-09-22T21:39:38.954272Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.955274Z",
+          "completed_at": "2026-09-22T21:39:38.980528Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.03926205635070801,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.unique_dim_geo_zip_code_prefix.860e64d18b",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    zip_code_prefix as unique_field,\n    count(*) as n_records\n\nfrom \"warehouse\".\"main\".\"dim_geo\"\nwhere zip_code_prefix is not null\ngroup by zip_code_prefix\nhaving count(*) > 1\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.964382Z",
+          "completed_at": "2026-09-22T21:39:38.971890Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.975476Z",
+          "completed_at": "2026-09-22T21:39:39.008183Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.052799224853515625,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.unique_dim_product_product_id.46495bf7fe",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    product_id as unique_field,\n    count(*) as n_records\n\nfrom \"warehouse\".\"main\".\"dim_product\"\nwhere product_id is not null\ngroup by product_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.971890Z",
+          "completed_at": "2026-09-22T21:39:38.983528Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:38.985530Z",
+          "completed_at": "2026-09-22T21:39:39.010184Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.04579925537109375,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.unique_dim_seller_seller_id.a1add5f830",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    seller_id as unique_field,\n    count(*) as n_records\n\nfrom \"warehouse\".\"main\".\"dim_seller\"\nwhere seller_id is not null\ngroup by seller_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.997029Z",
+          "completed_at": "2026-09-22T21:39:39.005032Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:39.006183Z",
+          "completed_at": "2026-09-22T21:39:39.034572Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.04981255531311035,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.unique_fact_orders_order_id.93a68b4064",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    order_id as unique_field,\n    count(*) as n_records\n\nfrom \"warehouse\".\"main\".\"fact_orders\"\nwhere order_id is not null\ngroup by order_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:38.993761Z",
+          "completed_at": "2026-09-22T21:39:39.002030Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:39.003031Z",
+          "completed_at": "2026-09-22T21:39:39.039571Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.05346345901489258,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.unique_fact_order_items_item_key.c5b129acd3",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    item_key as unique_field,\n    count(*) as n_records\n\nfrom \"warehouse\".\"main\".\"fact_order_items\"\nwhere item_key is not null\ngroup by item_key\nhaving count(*) > 1\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:39.021184Z",
+          "completed_at": "2026-09-22T21:39:39.032382Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:39.035570Z",
+          "completed_at": "2026-09-22T21:39:39.062428Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.04943060874938965,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.unique_fact_payments_payment_key.1b952fa59e",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    payment_key as unique_field,\n    count(*) as n_records\n\nfrom \"warehouse\".\"main\".\"fact_payments\"\nwhere payment_key is not null\ngroup by payment_key\nhaving count(*) > 1\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:39.025183Z",
+          "completed_at": "2026-09-22T21:39:39.029184Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:39.029184Z",
+          "completed_at": "2026-09-22T21:39:39.065612Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.050429582595825195,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.unique_fact_reviews_review_key.24e8d8117f",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    review_key as unique_field,\n    count(*) as n_records\n\nfrom \"warehouse\".\"main\".\"fact_reviews\"\nwhere review_key is not null\ngroup by review_key\nhaving count(*) > 1\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:39.052577Z",
+          "completed_at": "2026-09-22T21:39:39.056577Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:39.058593Z",
+          "completed_at": "2026-09-22T21:39:39.085412Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.04397296905517578,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.unique_int_order_payments_order_id.804c2d5021",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    order_id as unique_field,\n    count(*) as n_records\n\nfrom \"warehouse\".\"main\".\"int_order_payments\"\nwhere order_id is not null\ngroup by order_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:39.048573Z",
+          "completed_at": "2026-09-22T21:39:39.056577Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:39.057586Z",
+          "completed_at": "2026-09-22T21:39:39.095169Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.0550689697265625,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.unique_int_order_items_order_id.e9c383499a",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    order_id as unique_field,\n    count(*) as n_records\n\nfrom \"warehouse\".\"main\".\"int_order_items\"\nwhere order_id is not null\ngroup by order_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:39.096231Z",
+          "completed_at": "2026-09-22T21:39:39.103172Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:39.103172Z",
+          "completed_at": "2026-09-22T21:39:39.123081Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.0354771614074707,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.unique_stg_category_translation_product_category_name.358d1ab0fd",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    product_category_name as unique_field,\n    count(*) as n_records\n\nfrom \"warehouse\".\"main\".\"stg_category_translation\"\nwhere product_category_name is not null\ngroup by product_category_name\nhaving count(*) > 1\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:39.079121Z",
+          "completed_at": "2026-09-22T21:39:39.088589Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:39.090439Z",
+          "completed_at": "2026-09-22T21:39:39.125081Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.05547833442687988,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.unique_metric_orders_order_id.53f097412b",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    order_id as unique_field,\n    count(*) as n_records\n\nfrom \"warehouse\".\"main\".\"metric_orders\"\nwhere order_id is not null\ngroup by order_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:39.075122Z",
+          "completed_at": "2026-09-22T21:39:39.085935Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:39.086987Z",
+          "completed_at": "2026-09-22T21:39:39.126084Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.05876421928405762,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.unique_int_order_reviews_order_id.53079d172d",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    order_id as unique_field,\n    count(*) as n_records\n\nfrom \"warehouse\".\"main\".\"int_order_reviews\"\nwhere order_id is not null\ngroup by order_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:39.111967Z",
+          "completed_at": "2026-09-22T21:39:39.117085Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:39.117085Z",
+          "completed_at": "2026-09-22T21:39:39.151100Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.048371076583862305,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.unique_stg_customers_customer_id.c7614daada",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    customer_id as unique_field,\n    count(*) as n_records\n\nfrom \"warehouse\".\"main\".\"stg_customers\"\nwhere customer_id is not null\ngroup by customer_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:39.145725Z",
+          "completed_at": "2026-09-22T21:39:39.155272Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:39.156276Z",
+          "completed_at": "2026-09-22T21:39:39.178157Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.04355978965759277,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.unique_stg_products_product_id.7d950a1467",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    product_id as unique_field,\n    count(*) as n_records\n\nfrom \"warehouse\".\"main\".\"stg_products\"\nwhere product_id is not null\ngroup by product_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:39.140934Z",
+          "completed_at": "2026-09-22T21:39:39.153688Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:39.154206Z",
+          "completed_at": "2026-09-22T21:39:39.192880Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.06102395057678223,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.unique_stg_orders_order_id.e3b841c71a",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    order_id as unique_field,\n    count(*) as n_records\n\nfrom \"warehouse\".\"main\".\"stg_orders\"\nwhere order_id is not null\ngroup by order_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:39.165627Z",
+          "completed_at": "2026-09-22T21:39:39.171275Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:39.171797Z",
+          "completed_at": "2026-09-22T21:39:39.194551Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.034566640853881836,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.unique_stg_sellers_seller_id.cb2e34d4b8",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    seller_id as unique_field,\n    count(*) as n_records\n\nfrom \"warehouse\".\"main\".\"stg_sellers\"\nwhere seller_id is not null\ngroup by seller_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:39.137180Z",
+          "completed_at": "2026-09-22T21:39:39.150050Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:39.151616Z",
+          "completed_at": "2026-09-22T21:39:39.204976Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.07883048057556152,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.unique_stg_order_reviews_review_key.9999d0e96b",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    review_key as unique_field,\n    count(*) as n_records\n\nfrom \"warehouse\".\"main\".\"stg_order_reviews\"\nwhere review_key is not null\ngroup by review_key\nhaving count(*) > 1\n\n\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:39.183918Z",
+          "completed_at": "2026-09-22T21:39:39.197669Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:39.198714Z",
+          "completed_at": "2026-09-22T21:39:39.221895Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.04681706428527832,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.valid_range_dim_date_day_of_week__6__0.3bd15ce488",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"dim_date\" where day_of_week < 0 or day_of_week > 6\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:39.210255Z",
+          "completed_at": "2026-09-22T21:39:39.215539Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:39.218741Z",
+          "completed_at": "2026-09-22T21:39:39.241129Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.04418802261352539,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.valid_range_dim_geo_longitude___34_7___73_99.2583540dfc",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"dim_geo\" where longitude < -73.99 or longitude > -34.7\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:39.207078Z",
+          "completed_at": "2026-09-22T21:39:39.215539Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:39.216617Z",
+          "completed_at": "2026-09-22T21:39:39.247128Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.04770851135253906,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.valid_range_dim_geo_latitude__5_3___33_8.2782c32238",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"dim_geo\" where latitude < -33.8 or latitude > 5.3\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:39.224048Z",
+          "completed_at": "2026-09-22T21:39:39.230126Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:39.232125Z",
+          "completed_at": "2026-09-22T21:39:39.253129Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.03423357009887695,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.valid_range_fact_orders_review_score__5__1.6be0c53ab8",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"fact_orders\" where review_score < 1 or review_score > 5\n",
+      "relation_name": null,
+      "batch_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-09-22T21:39:39.236129Z",
+          "completed_at": "2026-09-22T21:39:39.244129Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-09-22T21:39:39.244129Z",
+          "completed_at": "2026-09-22T21:39:39.258128Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.025003910064697266,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.northstar.valid_range_int_order_reviews_review_score__5__1.a830cd0a73",
+      "compiled": true,
+      "compiled_code": "\nselect * from \"warehouse\".\"main\".\"int_order_reviews\" where review_score < 1 or review_score > 5\n",
+      "relation_name": null,
+      "batch_results": null
+    }
+  ],
+  "elapsed_time": 2.6395103931427,
+  "args": {
+    "require_all_warnings_handled_by_warn_error": false,
+    "send_anonymous_usage_stats": false,
+    "favor_state": false,
+    "exclude": [],
+    "partial_parse": true,
+    "log_format": "default",
+    "log_path": "C:\\Users\\mekal\\OneDrive\\Documents\\ChatGPT\\Project-ProjectsBuilding\\northstar\\warehouse\\logs",
+    "profiles_dir": "C:\\Users\\mekal\\OneDrive\\Documents\\ChatGPT\\Project-ProjectsBuilding\\northstar\\warehouse",
+    "introspect": true,
+    "resource_types": [],
+    "validate_macro_args": false,
+    "log_level_file": "debug",
+    "write_json": true,
+    "exclude_resource_types": [],
+    "require_batched_execution_for_custom_microbatch_strategy": false,
+    "defer": false,
+    "indirect_selection": "eager",
+    "project_dir": "C:\\Users\\mekal\\OneDrive\\Documents\\ChatGPT\\Project-ProjectsBuilding\\northstar\\warehouse",
+    "log_format_file": "debug",
+    "printer_width": 80,
+    "require_explicit_package_overrides_for_builtin_materializations": true,
+    "state_modified_compare_vars": false,
+    "show_all_deprecations": false,
+    "static_parser": true,
+    "populate_cache": true,
+    "version_check": true,
+    "cache_selected_only": false,
+    "use_colors_file": false,
+    "require_resource_names_without_spaces": true,
+    "use_colors": false,
+    "state_modified_compare_more_unrendered_values": false,
+    "vars": {
+      "as_of": "2018-10-17"
+    },
+    "partial_parse_file_diff": true,
+    "log_file_max_bytes": 10485760,
+    "upload_to_artifacts_ingest_api": false,
+    "require_generic_test_arguments_property": true,
+    "use_fast_test_edges": false,
+    "log_level": "info",
+    "which": "test",
+    "skip_nodes_if_on_run_start_fails": false,
+    "require_yaml_configuration_for_mf_time_spines": false,
+    "strict_mode": false,
+    "require_nested_cumulative_type_params": false,
+    "warn_error_options": {
+      "error": [],
+      "warn": [],
+      "silence": []
+    },
+    "macro_debugging": false,
+    "source_freshness_run_project_hooks": true,
+    "quiet": false,
+    "select": [],
+    "show_resource_report": false,
+    "print": true,
+    "invocation_command": "dbt test --project-dir C:\\Users\\mekal\\OneDrive\\Documents\\ChatGPT\\Project-ProjectsBuilding\\northstar\\warehouse --profiles-dir C:\\Users\\mekal\\OneDrive\\Documents\\ChatGPT\\Project-ProjectsBuilding\\northstar\\warehouse --vars {\"as_of\": \"2018-10-17\"} --no-use-colors"
+  }
+}

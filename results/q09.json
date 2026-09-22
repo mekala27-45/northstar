@@ -1,0 +1,899 @@
+{
+  "id": 9,
+  "slug": "sellers",
+  "title": "Which sellers are at risk?",
+  "answer": "The selected logistic inactivity model has heldout PR AUC 0.505 and calibration error 4.1%; 1,485 recently active sellers receive a current scorecard.",
+  "method": "Monthly snapshots predict no orders in the following quarter among sellers active in the preceding quarter. Features are calculated from information available at each snapshot. Delivery and review guardrails require their historical maturity windows. Training labels arrive before calibration starts, and calibration labels arrive before test starts. The final holdout measures calibrated base-rate, logistic and LightGBM predictions.",
+  "limitations": [
+    "Inactivity can reflect supply changes, seasonality, or platform exit; this model does not infer a seller's intent.",
+    "Repeated snapshots from the same seller are correlated. Temporal holdout is stricter than random row splitting, but does not measure new-seller generalization.",
+    "Health-score weights are an explicit operational preference, not a learned causal objective. Current risk has no future outcome yet.",
+    "Candidates measured on temporal holdout."
+  ],
+  "north_star_link": "Retaining reliable supply protects the sellers who can turn demand into delivered GMV.",
+  "charts": [
+    {
+      "id": "seller-risk",
+      "title": "Which active sellers merit a closer review?",
+      "type": "bar",
+      "x": "seller_id",
+      "series": [
+        {
+          "key": "inactivity_probability",
+          "label": "Quarter inactivity risk"
+        }
+      ],
+      "data": [
+        {
+          "seller_id": "001e6ad469a905060d959994f1b41e4f",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 0.0,
+          "late_rate": null,
+          "review_score": 1.0,
+          "cancellation_rate": 1.0,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.9754122845,
+          "health_score": 23.7090889465
+        },
+        {
+          "seller_id": "1992f8fb6b19fcccd97ca819811e7267",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 0.0,
+          "late_rate": null,
+          "review_score": 1.0,
+          "cancellation_rate": 1.0,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.9754122845,
+          "health_score": 23.7090889465
+        },
+        {
+          "seller_id": "2e1a7d075abe038c1b2743005fe42ff1",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 0.0,
+          "late_rate": null,
+          "review_score": 1.0,
+          "cancellation_rate": 1.0,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.9754122845,
+          "health_score": 23.7090889465
+        },
+        {
+          "seller_id": "3a3e46d10f74d8a6ca76e2b538f106a0",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 0.0,
+          "late_rate": null,
+          "review_score": 1.0,
+          "cancellation_rate": 1.0,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.9754122845,
+          "health_score": 23.7090889465
+        },
+        {
+          "seller_id": "58b98ccb79873e04eac4357cacc590d9",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 0.0,
+          "late_rate": null,
+          "review_score": 1.0,
+          "cancellation_rate": 1.0,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.9754122845,
+          "health_score": 23.7090889465
+        },
+        {
+          "seller_id": "725af026f869236a8dd0ceb98564d156",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 0.0,
+          "late_rate": null,
+          "review_score": 1.0,
+          "cancellation_rate": 1.0,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.9754122845,
+          "health_score": 23.7090889465
+        },
+        {
+          "seller_id": "80f2cf9abf6b5a0e5c612b5eea6646e6",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 0.0,
+          "late_rate": null,
+          "review_score": 1.0,
+          "cancellation_rate": 1.0,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.9754122845,
+          "health_score": 23.7090889465
+        },
+        {
+          "seller_id": "880eda903e719a5f179f7e9fceb3a69d",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 0.0,
+          "late_rate": null,
+          "review_score": 1.0,
+          "cancellation_rate": 1.0,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.9754122845,
+          "health_score": 23.7090889465
+        },
+        {
+          "seller_id": "3febca52652e7209509ccfe61cbde40e",
+          "orders": 2,
+          "active_days": 2,
+          "gmv_trend": 0.0,
+          "late_rate": null,
+          "review_score": 2.0,
+          "cancellation_rate": 1.0,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.9615712881,
+          "health_score": 28.2627288036
+        },
+        {
+          "seller_id": "0aa124728afc1131dff5655f4c6f487b",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 0.0,
+          "late_rate": null,
+          "review_score": 1.0,
+          "cancellation_rate": 0.5,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.8774146943,
+          "health_score": 35.1289925529
+        },
+        {
+          "seller_id": "c004e5ea15737026cecaee0447e00b75",
+          "orders": 2,
+          "active_days": 2,
+          "gmv_trend": 23.5,
+          "late_rate": 1.0,
+          "review_score": 1.0,
+          "cancellation_rate": 0.5,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.8670949222,
+          "health_score": 16.8162031138
+        },
+        {
+          "seller_id": "39d54ff918774174706fb065d7f9dc07",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 0.395,
+          "late_rate": 0.0,
+          "review_score": 3.0,
+          "cancellation_rate": 0.5,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.8175472951,
+          "health_score": 51.7981081955
+        },
+        {
+          "seller_id": "9b00ed88b7fdb95d6ff76e27c1b52d16",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": -0.1525423729,
+          "late_rate": 0.0,
+          "review_score": 3.0,
+          "cancellation_rate": 0.5,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.8164645414,
+          "health_score": 51.8414183455
+        },
+        {
+          "seller_id": "ec2e006556300a79a5a91e4876ab3a56",
+          "orders": 2,
+          "active_days": 2,
+          "gmv_trend": 0.387,
+          "late_rate": 1.0,
+          "review_score": 1.5,
+          "cancellation_rate": 0.5,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.8102153778,
+          "health_score": 21.0913848875
+        },
+        {
+          "seller_id": "e2aee0892199b1d92530e371abd825bf",
+          "orders": 2,
+          "active_days": 2,
+          "gmv_trend": 3.29,
+          "late_rate": 0.0,
+          "review_score": 3.0,
+          "cancellation_rate": 0.5,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.7881899447,
+          "health_score": 52.972402211
+        }
+      ],
+      "callout": "Current ranking covers 1,485 active sellers; investigate causes before intervention.",
+      "query": "-- Ranking exposes seller contribution and guardrails without item/payment fan-out.\nWITH seller AS (SELECT seller_id,sum(delivered_gmv) delivered_gmv,\navg(is_late::INT) FILTER(WHERE delivered_order) late_rate,\navg(review_score) FILTER(WHERE review_observed) review_score,\navg((order_status='canceled')::INT) FILTER(WHERE eligible_order) cancellation_rate,\ncount(*) orders FROM metric_orders GROUP BY 1)\nSELECT *,dense_rank() OVER(ORDER BY delivered_gmv DESC) gmv_rank FROM seller ORDER BY gmv_rank\n",
+      "unit": "percent",
+      "source_backend": "real_olist",
+      "as_of": "2018-10-17"
+    },
+    {
+      "id": "seller-calibration",
+      "title": "Does seller risk match later inactivity?",
+      "type": "line",
+      "x": "predicted",
+      "series": [
+        {
+          "key": "observed",
+          "label": "Observed inactivity"
+        }
+      ],
+      "data": [
+        {
+          "bin": 0,
+          "predicted": 0.0276547444,
+          "observed": 0.0415754923,
+          "count": 1828
+        },
+        {
+          "bin": 1,
+          "predicted": 0.1501605038,
+          "observed": 0.1590389016,
+          "count": 874
+        },
+        {
+          "bin": 2,
+          "predicted": 0.2544044028,
+          "observed": 0.2747156605,
+          "count": 1143
+        },
+        {
+          "bin": 3,
+          "predicted": 0.35268943,
+          "observed": 0.4360063728,
+          "count": 1883
+        },
+        {
+          "bin": 4,
+          "predicted": 0.4372559784,
+          "observed": 0.5118483412,
+          "count": 211
+        },
+        {
+          "bin": 5,
+          "predicted": 0.5430234779,
+          "observed": 0.6460176991,
+          "count": 113
+        },
+        {
+          "bin": 6,
+          "predicted": 0.6486421898,
+          "observed": 0.7,
+          "count": 10
+        },
+        {
+          "bin": 7,
+          "predicted": 0.7483864422,
+          "observed": 0.1666666667,
+          "count": 6
+        },
+        {
+          "bin": 8,
+          "predicted": 0.8471027128,
+          "observed": 0.75,
+          "count": 16
+        },
+        {
+          "bin": 9,
+          "predicted": 0.9609717207,
+          "observed": 0.8709677419,
+          "count": 31
+        }
+      ],
+      "callout": "Heldout expected calibration error is 4.1%.",
+      "query": "-- Source query. Model or chart transformation: Seller temporal holdout in packages/questions/q09_sellers.py\n-- Ranking exposes seller contribution and guardrails without item/payment fan-out.\nWITH seller AS (SELECT seller_id,sum(delivered_gmv) delivered_gmv,\navg(is_late::INT) FILTER(WHERE delivered_order) late_rate,\navg(review_score) FILTER(WHERE review_observed) review_score,\navg((order_status='canceled')::INT) FILTER(WHERE eligible_order) cancellation_rate,\ncount(*) orders FROM metric_orders GROUP BY 1)\nSELECT *,dense_rank() OVER(ORDER BY delivered_gmv DESC) gmv_rank FROM seller ORDER BY gmv_rank\n",
+      "unit": "percent",
+      "transformation": "Seller temporal holdout in packages/questions/q09_sellers.py",
+      "source_backend": "real_olist",
+      "as_of": "2018-10-17"
+    }
+  ],
+  "query": "-- Ranking exposes seller contribution and guardrails without item/payment fan-out.\nWITH seller AS (SELECT seller_id,sum(delivered_gmv) delivered_gmv,\navg(is_late::INT) FILTER(WHERE delivered_order) late_rate,\navg(review_score) FILTER(WHERE review_observed) review_score,\navg((order_status='canceled')::INT) FILTER(WHERE eligible_order) cancellation_rate,\ncount(*) orders FROM metric_orders GROUP BY 1)\nSELECT *,dense_rank() OVER(ORDER BY delivered_gmv DESC) gmv_rank FROM seller ORDER BY gmv_rank\n",
+  "metrics": {
+    "winner": "logistic",
+    "candidate_status": "Candidates measured on temporal holdout.",
+    "selected_metrics": {
+      "model": "logistic",
+      "roc_auc": 0.7765200116322825,
+      "pr_auc": 0.5047288794700318,
+      "brier": 0.16027216778319456,
+      "ece": 0.04072500683289156,
+      "count": 6115,
+      "base_rate": 0.2580539656582175
+    },
+    "scorecard": [
+      {
+        "model": "base_rate",
+        "roc_auc": 0.5,
+        "pr_auc": 0.2580539656582175,
+        "brier": 0.19151220292481633,
+        "ece": 0.007077178712687704,
+        "count": 6115,
+        "base_rate": 0.2580539656582175
+      },
+      {
+        "model": "logistic",
+        "roc_auc": 0.7765200116322825,
+        "pr_auc": 0.5047288794700318,
+        "brier": 0.16027216778319456,
+        "ece": 0.04072500683289156,
+        "count": 6115,
+        "base_rate": 0.2580539656582175
+      },
+      {
+        "model": "lightgbm",
+        "roc_auc": 0.7753450505392503,
+        "pr_auc": 0.5087853099534075,
+        "brier": 0.1598223946273978,
+        "ece": 0.04196472590995033,
+        "count": 6115,
+        "base_rate": 0.2580539656582175
+      }
+    ],
+    "promotion_gates": [
+      {
+        "name": "point_in_time",
+        "passed": true,
+        "threshold": "Every historical outcome predates the purchase"
+      },
+      {
+        "name": "holdout_size",
+        "passed": true,
+        "threshold": 100,
+        "actual": 6115
+      },
+      {
+        "name": "calibration",
+        "passed": true,
+        "threshold": 0.08,
+        "actual": 0.04072500683289156
+      },
+      {
+        "name": "brier_vs_base_rate",
+        "passed": true,
+        "threshold": 0.19151220292481633,
+        "actual": 0.16027216778319456
+      },
+      {
+        "name": "pr_auc_vs_base_rate",
+        "passed": true,
+        "threshold": 0.2580539656582175,
+        "actual": 0.5047288794700318
+      },
+      {
+        "name": "trainable_outcomes",
+        "passed": true,
+        "threshold": "Both outcome classes in every temporal partition"
+      }
+    ],
+    "promoted": true,
+    "active_sellers": 1485,
+    "train_snapshots": 4351,
+    "calibration_snapshots": 2311,
+    "test_snapshots": 6115,
+    "calibration_start": "2017-10-31 21:15:19",
+    "test_start": "2018-03-31 21:15:19",
+    "label_horizon_days": 90
+  },
+  "tables": [
+    {
+      "title": "Seller health and predicted risk",
+      "columns": [
+        "seller_id",
+        "orders",
+        "active_days",
+        "gmv_trend",
+        "late_rate",
+        "review_score",
+        "cancellation_rate",
+        "snapshot_date",
+        "label_observable_at",
+        "inactivity_probability",
+        "health_score"
+      ],
+      "rows": [
+        {
+          "seller_id": "001e6ad469a905060d959994f1b41e4f",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 0.0,
+          "late_rate": null,
+          "review_score": 1.0,
+          "cancellation_rate": 1.0,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.9754122845,
+          "health_score": 23.7090889465
+        },
+        {
+          "seller_id": "1992f8fb6b19fcccd97ca819811e7267",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 0.0,
+          "late_rate": null,
+          "review_score": 1.0,
+          "cancellation_rate": 1.0,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.9754122845,
+          "health_score": 23.7090889465
+        },
+        {
+          "seller_id": "2e1a7d075abe038c1b2743005fe42ff1",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 0.0,
+          "late_rate": null,
+          "review_score": 1.0,
+          "cancellation_rate": 1.0,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.9754122845,
+          "health_score": 23.7090889465
+        },
+        {
+          "seller_id": "3a3e46d10f74d8a6ca76e2b538f106a0",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 0.0,
+          "late_rate": null,
+          "review_score": 1.0,
+          "cancellation_rate": 1.0,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.9754122845,
+          "health_score": 23.7090889465
+        },
+        {
+          "seller_id": "58b98ccb79873e04eac4357cacc590d9",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 0.0,
+          "late_rate": null,
+          "review_score": 1.0,
+          "cancellation_rate": 1.0,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.9754122845,
+          "health_score": 23.7090889465
+        },
+        {
+          "seller_id": "725af026f869236a8dd0ceb98564d156",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 0.0,
+          "late_rate": null,
+          "review_score": 1.0,
+          "cancellation_rate": 1.0,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.9754122845,
+          "health_score": 23.7090889465
+        },
+        {
+          "seller_id": "80f2cf9abf6b5a0e5c612b5eea6646e6",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 0.0,
+          "late_rate": null,
+          "review_score": 1.0,
+          "cancellation_rate": 1.0,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.9754122845,
+          "health_score": 23.7090889465
+        },
+        {
+          "seller_id": "880eda903e719a5f179f7e9fceb3a69d",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 0.0,
+          "late_rate": null,
+          "review_score": 1.0,
+          "cancellation_rate": 1.0,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.9754122845,
+          "health_score": 23.7090889465
+        },
+        {
+          "seller_id": "3febca52652e7209509ccfe61cbde40e",
+          "orders": 2,
+          "active_days": 2,
+          "gmv_trend": 0.0,
+          "late_rate": null,
+          "review_score": 2.0,
+          "cancellation_rate": 1.0,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.9615712881,
+          "health_score": 28.2627288036
+        },
+        {
+          "seller_id": "0aa124728afc1131dff5655f4c6f487b",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 0.0,
+          "late_rate": null,
+          "review_score": 1.0,
+          "cancellation_rate": 0.5,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.8774146943,
+          "health_score": 35.1289925529
+        },
+        {
+          "seller_id": "c004e5ea15737026cecaee0447e00b75",
+          "orders": 2,
+          "active_days": 2,
+          "gmv_trend": 23.5,
+          "late_rate": 1.0,
+          "review_score": 1.0,
+          "cancellation_rate": 0.5,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.8670949222,
+          "health_score": 16.8162031138
+        },
+        {
+          "seller_id": "39d54ff918774174706fb065d7f9dc07",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 0.395,
+          "late_rate": 0.0,
+          "review_score": 3.0,
+          "cancellation_rate": 0.5,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.8175472951,
+          "health_score": 51.7981081955
+        },
+        {
+          "seller_id": "9b00ed88b7fdb95d6ff76e27c1b52d16",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": -0.1525423729,
+          "late_rate": 0.0,
+          "review_score": 3.0,
+          "cancellation_rate": 0.5,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.8164645414,
+          "health_score": 51.8414183455
+        },
+        {
+          "seller_id": "ec2e006556300a79a5a91e4876ab3a56",
+          "orders": 2,
+          "active_days": 2,
+          "gmv_trend": 0.387,
+          "late_rate": 1.0,
+          "review_score": 1.5,
+          "cancellation_rate": 0.5,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.8102153778,
+          "health_score": 21.0913848875
+        },
+        {
+          "seller_id": "e2aee0892199b1d92530e371abd825bf",
+          "orders": 2,
+          "active_days": 2,
+          "gmv_trend": 3.29,
+          "late_rate": 0.0,
+          "review_score": 3.0,
+          "cancellation_rate": 0.5,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.7881899447,
+          "health_score": 52.972402211
+        },
+        {
+          "seller_id": "cad9969167c09b48ae6f1d123f7fa68d",
+          "orders": 2,
+          "active_days": 2,
+          "gmv_trend": 0.24,
+          "late_rate": 0.0,
+          "review_score": 3.0,
+          "cancellation_rate": 0.5,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.7813768072,
+          "health_score": 53.2449277127
+        },
+        {
+          "seller_id": "1ca4bdb0cd7fc48e949bac066188ed26",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": -0.7916666667,
+          "late_rate": 0.0,
+          "review_score": 4.0,
+          "cancellation_rate": 0.5,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.7768377514,
+          "health_score": 57.4264899422
+        },
+        {
+          "seller_id": "630008e0f062605a415d694489f6f82e",
+          "orders": 2,
+          "active_days": 2,
+          "gmv_trend": 0.3535,
+          "late_rate": 0.0,
+          "review_score": 3.5,
+          "cancellation_rate": 0.5,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.7607533611,
+          "health_score": 56.069865557
+        },
+        {
+          "seller_id": "3a4127e1ba7208ea37044c5092aae170",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": -0.8724164328,
+          "late_rate": 0.0,
+          "review_score": 2.3333333333,
+          "cancellation_rate": 0.3333333333,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.7446159838,
+          "health_score": 54.5486939814
+        },
+        {
+          "seller_id": "ea1776927851da2532aa70d6a32c095a",
+          "orders": 2,
+          "active_days": 2,
+          "gmv_trend": -0.6134670487,
+          "late_rate": 0.0,
+          "review_score": 2.6666666667,
+          "cancellation_rate": 0.3333333333,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.6836367478,
+          "health_score": 58.3211967528
+        },
+        {
+          "seller_id": "850913d59ce317156b00f3705f1c3edb",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": -0.5512048193,
+          "late_rate": 0.0,
+          "review_score": 3.0,
+          "cancellation_rate": 0.25,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.6527348217,
+          "health_score": 62.1406071321
+        },
+        {
+          "seller_id": "1961c3e1272bfeceb05d0b78b5bbfdaf",
+          "orders": 3,
+          "active_days": 3,
+          "gmv_trend": 6.57,
+          "late_rate": 0.0,
+          "review_score": 3.0,
+          "cancellation_rate": 0.3333333333,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.6370445136,
+          "health_score": 61.5182194553
+        },
+        {
+          "seller_id": "ec4608a1f76453166bb312b2968aeaf4",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 14.678,
+          "late_rate": 0.0,
+          "review_score": 1.0,
+          "cancellation_rate": 0.0,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.6106090462,
+          "health_score": 59.5756381531
+        },
+        {
+          "seller_id": "994f04b3718c2bab35c2adfa8afecd2a",
+          "orders": 3,
+          "active_days": 3,
+          "gmv_trend": -0.2385984427,
+          "late_rate": 0.0,
+          "review_score": 4.2,
+          "cancellation_rate": 0.4,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.602689014,
+          "health_score": 66.6924394388
+        },
+        {
+          "seller_id": "a6bd7d1ccdac48c6b33b28596b7eb122",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 6.79,
+          "late_rate": 0.0,
+          "review_score": 1.0,
+          "cancellation_rate": 0.0,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.5855358676,
+          "health_score": 60.5785652966
+        },
+        {
+          "seller_id": "02d35243ea2e497335cd0f076b45675d",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 5.86,
+          "late_rate": 0.0,
+          "review_score": 1.0,
+          "cancellation_rate": 0.0,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.582547556,
+          "health_score": 60.6980977585
+        },
+        {
+          "seller_id": "4342d4b2ba6b161468c63a7e7cfce593",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 3.99,
+          "late_rate": 0.0,
+          "review_score": 1.0,
+          "cancellation_rate": 0.0,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.5765206254,
+          "health_score": 60.9391749828
+        },
+        {
+          "seller_id": "a0d7fbb07bb5ebc3b05980e750db56f3",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 2.3489,
+          "late_rate": 0.0,
+          "review_score": 1.0,
+          "cancellation_rate": 0.0,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.5712125413,
+          "health_score": 61.1514983461
+        },
+        {
+          "seller_id": "04aba03279157f6d4e0fe8ccaf21963c",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 2.2,
+          "late_rate": 0.0,
+          "review_score": 1.0,
+          "cancellation_rate": 0.0,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.5707300983,
+          "health_score": 61.1707960676
+        },
+        {
+          "seller_id": "913fd0ebba70bb919f7254a02239173c",
+          "orders": 1,
+          "active_days": 1,
+          "gmv_trend": 1.599,
+          "late_rate": 0.0,
+          "review_score": 1.0,
+          "cancellation_rate": 0.0,
+          "snapshot_date": "2018-10-17T00:00:00.000",
+          "label_observable_at": "2019-01-15T00:00:00.000",
+          "inactivity_probability": 0.5687814727,
+          "health_score": 61.248741093
+        }
+      ]
+    },
+    {
+      "title": "Seller heldout scorecard",
+      "columns": [
+        "model",
+        "roc_auc",
+        "pr_auc",
+        "brier",
+        "ece",
+        "count",
+        "base_rate"
+      ],
+      "rows": [
+        {
+          "model": "base_rate",
+          "roc_auc": 0.5,
+          "pr_auc": 0.2580539657,
+          "brier": 0.1915122029,
+          "ece": 0.0070771787,
+          "count": 6115,
+          "base_rate": 0.2580539657
+        },
+        {
+          "model": "logistic",
+          "roc_auc": 0.7765200116,
+          "pr_auc": 0.5047288795,
+          "brier": 0.1602721678,
+          "ece": 0.0407250068,
+          "count": 6115,
+          "base_rate": 0.2580539657
+        },
+        {
+          "model": "lightgbm",
+          "roc_auc": 0.7753450505,
+          "pr_auc": 0.50878531,
+          "brier": 0.1598223946,
+          "ece": 0.0419647259,
+          "count": 6115,
+          "base_rate": 0.2580539657
+        }
+      ]
+    },
+    {
+      "title": "Seller promotion gates",
+      "columns": [
+        "name",
+        "passed",
+        "threshold",
+        "actual"
+      ],
+      "rows": [
+        {
+          "name": "point_in_time",
+          "passed": true,
+          "threshold": "Every historical outcome predates the purchase",
+          "actual": null
+        },
+        {
+          "name": "holdout_size",
+          "passed": true,
+          "threshold": 100,
+          "actual": 6115.0
+        },
+        {
+          "name": "calibration",
+          "passed": true,
+          "threshold": 0.08,
+          "actual": 0.0407250068
+        },
+        {
+          "name": "brier_vs_base_rate",
+          "passed": true,
+          "threshold": 0.1915122029,
+          "actual": 0.1602721678
+        },
+        {
+          "name": "pr_auc_vs_base_rate",
+          "passed": true,
+          "threshold": 0.2580539657,
+          "actual": 0.5047288795
+        },
+        {
+          "name": "trainable_outcomes",
+          "passed": true,
+          "threshold": "Both outcome classes in every temporal partition",
+          "actual": null
+        }
+      ]
+    }
+  ],
+  "source": {
+    "backend": "real_olist",
+    "as_of": "2018-10-17"
+  }
+}

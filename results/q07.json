@@ -1,0 +1,80 @@
+{
+  "id": 7,
+  "slug": "basket",
+  "title": "What sells together?",
+  "answer": "90.0% of delivered baskets have one item and 99.2% contain one category; the rule screen retains 1 candidates for testing.",
+  "method": "Apriori mines distinct category sets per mature delivered order. Rules require a minimum observed support, positive lift above independence, and directional confidence. Candidates are descriptive associations, not evidence that displaying a recommendation increases sales.",
+  "limitations": [
+    "Thin multi-category support limits what this dataset can say about cross-sell. Single-category multi-item baskets do not supply cross-category rules.",
+    "Rules are discovery results without multiplicity-adjusted significance or a holdout experiment. Validate conversion and customer value before shipping recommendations."
+  ],
+  "north_star_link": "Cross-sell could raise delivered order value, but sparse basket evidence favors testing repeat-purchase ideas too.",
+  "charts": [
+    {
+      "id": "basket-size",
+      "title": "How much cross-category evidence exists?",
+      "type": "bar",
+      "x": "distinct_categories",
+      "series": [
+        {
+          "key": "orders",
+          "label": "Delivered orders"
+        }
+      ],
+      "data": [
+        {
+          "distinct_categories": 1,
+          "orders": 95690
+        },
+        {
+          "distinct_categories": 2,
+          "orders": 762
+        },
+        {
+          "distinct_categories": 3,
+          "orders": 18
+        }
+      ],
+      "callout": "99.2% of baskets contain only one category.",
+      "query": "-- Distinct categories avoid counting repeated products as independent basket evidence.\nSELECT i.order_id,list(DISTINCT i.category ORDER BY i.category) categories,count(*) items\nFROM fact_order_items i JOIN metric_orders o USING(order_id)\nWHERE o.delivered_order GROUP BY i.order_id ORDER BY i.order_id\n",
+      "unit": "number",
+      "source_backend": "real_olist",
+      "as_of": "2018-10-17"
+    }
+  ],
+  "query": "-- Distinct categories avoid counting repeated products as independent basket evidence.\nSELECT i.order_id,list(DISTINCT i.category ORDER BY i.category) categories,count(*) items\nFROM fact_order_items i JOIN metric_orders o USING(order_id)\nWHERE o.delivered_order GROUP BY i.order_id ORDER BY i.order_id\n",
+  "metrics": {
+    "single_item_share": 0.9001243910023842,
+    "single_category_share": 0.9919145848450296,
+    "rule_count": 1,
+    "minimum_support": 0.0001,
+    "baskets": 96470
+  },
+  "tables": [
+    {
+      "title": "Cross-sell candidates, not validated recommendations",
+      "columns": [
+        "antecedents",
+        "consequents",
+        "support",
+        "confidence",
+        "lift",
+        "supporting_orders"
+      ],
+      "rows": [
+        {
+          "antecedents": "home_confort",
+          "consequents": "bed_bath_table",
+          "support": 0.0004457344,
+          "confidence": 0.1096938776,
+          "lift": 1.1413037497,
+          "supporting_orders": 43
+        }
+      ]
+    }
+  ],
+  "source": {
+    "backend": "real_olist",
+    "as_of": "2018-10-17"
+  }
+}

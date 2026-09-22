@@ -1,0 +1,1717 @@
+{
+  "id": 6,
+  "slug": "logistics",
+  "title": "What should we fix in logistics?",
+  "answer": "lightgbm estimates late risk with heldout PR AUC 0.088 and calibration error 5.2%; 4 of 5 promotion gates pass.",
+  "method": "Base rate, logistic regression, and LightGBM use chronological training, calibration, and test periods. Outcome labels must have arrived before the next partition starts. Seller history includes only prior completed deliveries. Platt scaling uses the calibration partition. Candidate selection uses calibration Brier; reported quality comes from the final partition. TreeSHAP explains the LightGBM candidate in raw log-odds space.",
+  "limitations": [
+    "State rates use mature delivered orders. Predictions are associations, not proof that warning customers improves satisfaction.",
+    "Order-grain dominant seller/category approximates multi-seller baskets. The model uses distance, weight and promise length; product dimensions are not present in the model contract.",
+    "TreeSHAP explanations are for the LightGBM candidate even when logistic regression is selected. Calibration can change as logistics policy changes."
+  ],
+  "north_star_link": "Prioritize preventable failed delivery experiences so placed orders become delivered value.",
+  "charts": [
+    {
+      "id": "late-model-comparison",
+      "title": "Does purchase-time information improve late-risk estimates?",
+      "type": "bar",
+      "x": "model",
+      "series": [
+        {
+          "key": "brier",
+          "label": "Brier score"
+        }
+      ],
+      "data": [
+        {
+          "model": "base_rate",
+          "roc_auc": 0.5,
+          "pr_auc": 0.0349331398,
+          "brier": 0.0339591592,
+          "ece": 0.0156953389,
+          "count": 19294,
+          "base_rate": 0.0349331398
+        },
+        {
+          "model": "logistic",
+          "roc_auc": 0.7145759163,
+          "pr_auc": 0.0719102548,
+          "brier": 0.0375470225,
+          "ece": 0.0488187809,
+          "count": 19294,
+          "base_rate": 0.0349331398
+        },
+        {
+          "model": "lightgbm",
+          "roc_auc": 0.7416468922,
+          "pr_auc": 0.0876916275,
+          "brier": 0.0364528932,
+          "ece": 0.0518099526,
+          "count": 19294,
+          "base_rate": 0.0349331398
+        }
+      ],
+      "callout": "The selected lightgbm has Brier 0.0365; lower is better.",
+      "query": "-- Source query. Model or chart transformation: Temporal evaluation in packages/questions/q06_logistics.py\n-- Aggregate only observable delivered outcomes; geography is an order-grain grouping.\nSELECT customer_state,count(*) orders,avg(is_late::INT) late_rate,\navg(delivery_days) mean_delivery_days,avg(date_diff('day',estimated_date,delivered_date)) mean_delay_days\nFROM metric_orders WHERE delivered_order GROUP BY 1 ORDER BY late_rate DESC\n",
+      "unit": "number",
+      "transformation": "Temporal evaluation in packages/questions/q06_logistics.py",
+      "source_backend": "real_olist",
+      "as_of": "2018-10-17"
+    },
+    {
+      "id": "late-calibration",
+      "title": "Can operations trust the risk probabilities?",
+      "type": "line",
+      "x": "predicted",
+      "series": [
+        {
+          "key": "observed",
+          "label": "Observed late rate"
+        }
+      ],
+      "data": [
+        {
+          "bin": 0,
+          "predicted": 0.052525476,
+          "observed": 0.016133829,
+          "count": 13450
+        },
+        {
+          "bin": 1,
+          "predicted": 0.1413791265,
+          "observed": 0.0692171605,
+          "count": 4522
+        },
+        {
+          "bin": 2,
+          "predicted": 0.2334915445,
+          "observed": 0.1081314879,
+          "count": 1156
+        },
+        {
+          "bin": 3,
+          "predicted": 0.3361041564,
+          "observed": 0.1095890411,
+          "count": 146
+        },
+        {
+          "bin": 4,
+          "predicted": 0.4310584765,
+          "observed": 0.1764705882,
+          "count": 17
+        },
+        {
+          "bin": 5,
+          "predicted": 0.5072457428,
+          "observed": 0.0,
+          "count": 3
+        }
+      ],
+      "callout": "Expected calibration error on the final period is 5.2%.",
+      "query": "-- Source query. Model or chart transformation: Heldout calibration bins in packages/questions/evaluation.py\n-- Aggregate only observable delivered outcomes; geography is an order-grain grouping.\nSELECT customer_state,count(*) orders,avg(is_late::INT) late_rate,\navg(delivery_days) mean_delivery_days,avg(date_diff('day',estimated_date,delivered_date)) mean_delay_days\nFROM metric_orders WHERE delivered_order GROUP BY 1 ORDER BY late_rate DESC\n",
+      "unit": "percent",
+      "transformation": "Heldout calibration bins in packages/questions/evaluation.py",
+      "source_backend": "real_olist",
+      "as_of": "2018-10-17"
+    },
+    {
+      "id": "state-late-rates",
+      "title": "Where are delivered orders most often late?",
+      "type": "bar",
+      "x": "customer_state",
+      "series": [
+        {
+          "key": "late_rate",
+          "label": "Late rate"
+        }
+      ],
+      "data": [
+        {
+          "customer_state": "AL",
+          "orders": 397,
+          "late_rate": 0.2141057935,
+          "mean_delivery_days": 24.543855362,
+          "mean_delay_days": -8.7078085642
+        },
+        {
+          "customer_state": "MA",
+          "orders": 717,
+          "late_rate": 0.1743375174,
+          "mean_delivery_days": 21.5729764741,
+          "mean_delay_days": -9.5718270572
+        },
+        {
+          "customer_state": "SE",
+          "orders": 335,
+          "late_rate": 0.152238806,
+          "mean_delivery_days": 21.5197882808,
+          "mean_delay_days": -10.0208955224
+        },
+        {
+          "customer_state": "PI",
+          "orders": 476,
+          "late_rate": 0.1386554622,
+          "mean_delivery_days": 19.4570982629,
+          "mean_delay_days": -11.3067226891
+        },
+        {
+          "customer_state": "CE",
+          "orders": 1279,
+          "late_rate": 0.1376075059,
+          "mean_delivery_days": 21.2665786349,
+          "mean_delay_days": -10.8045347928
+        },
+        {
+          "customer_state": "RR",
+          "orders": 41,
+          "late_rate": 0.1219512195,
+          "mean_delivery_days": 29.387546014,
+          "mean_delay_days": -17.2926829268
+        },
+        {
+          "customer_state": "BA",
+          "orders": 3256,
+          "late_rate": 0.1216216216,
+          "mean_delivery_days": 19.3354658245,
+          "mean_delay_days": -10.7945331695
+        },
+        {
+          "customer_state": "RJ",
+          "orders": 12350,
+          "late_rate": 0.1210526316,
+          "mean_delivery_days": 15.3094375422,
+          "mean_delay_days": -11.7612145749
+        },
+        {
+          "customer_state": "PA",
+          "orders": 946,
+          "late_rate": 0.11205074,
+          "mean_delivery_days": 23.7729169114,
+          "mean_delay_days": -14.0665961945
+        },
+        {
+          "customer_state": "ES",
+          "orders": 1995,
+          "late_rate": 0.1072681704,
+          "mean_delivery_days": 15.7893071104,
+          "mean_delay_days": -10.4962406015
+        },
+        {
+          "customer_state": "PB",
+          "orders": 517,
+          "late_rate": 0.1044487427,
+          "mean_delivery_days": 20.4267676096,
+          "mean_delay_days": -13.2611218569
+        },
+        {
+          "customer_state": "TO",
+          "orders": 274,
+          "late_rate": 0.098540146,
+          "mean_delivery_days": 17.6580626098,
+          "mean_delay_days": -12.1313868613
+        },
+        {
+          "customer_state": "MS",
+          "orders": 701,
+          "late_rate": 0.0970042796,
+          "mean_delivery_days": 15.6183190185,
+          "mean_delay_days": -11.0527817404
+        },
+        {
+          "customer_state": "PE",
+          "orders": 1593,
+          "late_rate": 0.0960451977,
+          "mean_delivery_days": 18.4483229944,
+          "mean_delay_days": -13.2937853107
+        },
+        {
+          "customer_state": "RN",
+          "orders": 474,
+          "late_rate": 0.0928270042,
+          "mean_delivery_days": 19.278156206,
+          "mean_delay_days": -13.6497890295
+        },
+        {
+          "customer_state": "SC",
+          "orders": 3546,
+          "late_rate": 0.0820642978,
+          "mean_delivery_days": 14.9547828768,
+          "mean_delay_days": -11.5033840948
+        },
+        {
+          "customer_state": "GO",
+          "orders": 1957,
+          "late_rate": 0.065406234,
+          "mean_delivery_days": 15.6063385355,
+          "mean_delay_days": -12.1854879918
+        },
+        {
+          "customer_state": "RS",
+          "orders": 5344,
+          "late_rate": 0.0608158683,
+          "mean_delivery_days": 15.3002761924,
+          "mean_delay_days": -13.9103667665
+        },
+        {
+          "customer_state": "MT",
+          "orders": 886,
+          "late_rate": 0.0598194131,
+          "mean_delivery_days": 18.0557560117,
+          "mean_delay_days": -14.3634311512
+        },
+        {
+          "customer_state": "DF",
+          "orders": 2080,
+          "late_rate": 0.0567307692,
+          "mean_delivery_days": 12.967568109,
+          "mean_delay_days": -12.0480769231
+        },
+        {
+          "customer_state": "MG",
+          "orders": 11354,
+          "late_rate": 0.0457107627,
+          "mean_delivery_days": 12.0086656461,
+          "mean_delay_days": -13.2429980624
+        },
+        {
+          "customer_state": "SP",
+          "orders": 40494,
+          "late_rate": 0.0449449301,
+          "mean_delivery_days": 8.7613859961,
+          "mean_delay_days": -11.0755420556
+        },
+        {
+          "customer_state": "PR",
+          "orders": 4923,
+          "late_rate": 0.0404225066,
+          "mean_delivery_days": 11.9915822274,
+          "mean_delay_days": -13.314239285
+        },
+        {
+          "customer_state": "AC",
+          "orders": 80,
+          "late_rate": 0.0375,
+          "mean_delivery_days": 21.035712963,
+          "mean_delay_days": -20.725
+        },
+        {
+          "customer_state": "AP",
+          "orders": 67,
+          "late_rate": 0.0298507463,
+          "mean_delivery_days": 27.185067717,
+          "mean_delay_days": -19.6865671642
+        },
+        {
+          "customer_state": "RO",
+          "orders": 243,
+          "late_rate": 0.0288065844,
+          "mean_delivery_days": 19.3720365131,
+          "mean_delay_days": -20.1028806584
+        },
+        {
+          "customer_state": "AM",
+          "orders": 145,
+          "late_rate": 0.0275862069,
+          "mean_delivery_days": 26.4259909004,
+          "mean_delay_days": -19.5655172414
+        }
+      ],
+      "callout": "AL has the largest observed state late rate, 21.4%.",
+      "query": "-- Aggregate only observable delivered outcomes; geography is an order-grain grouping.\nSELECT customer_state,count(*) orders,avg(is_late::INT) late_rate,\navg(delivery_days) mean_delivery_days,avg(date_diff('day',estimated_date,delivered_date)) mean_delay_days\nFROM metric_orders WHERE delivered_order GROUP BY 1 ORDER BY late_rate DESC\n",
+      "unit": "percent",
+      "source_backend": "real_olist",
+      "as_of": "2018-10-17"
+    },
+    {
+      "id": "route-matrix",
+      "title": "Which seller-to-customer routes need attention?",
+      "type": "heatmap",
+      "x": "seller_state",
+      "series": [
+        {
+          "key": "AC",
+          "label": "AC"
+        },
+        {
+          "key": "AL",
+          "label": "AL"
+        },
+        {
+          "key": "AM",
+          "label": "AM"
+        },
+        {
+          "key": "AP",
+          "label": "AP"
+        },
+        {
+          "key": "BA",
+          "label": "BA"
+        },
+        {
+          "key": "CE",
+          "label": "CE"
+        },
+        {
+          "key": "DF",
+          "label": "DF"
+        },
+        {
+          "key": "ES",
+          "label": "ES"
+        },
+        {
+          "key": "GO",
+          "label": "GO"
+        },
+        {
+          "key": "MA",
+          "label": "MA"
+        },
+        {
+          "key": "MG",
+          "label": "MG"
+        },
+        {
+          "key": "MS",
+          "label": "MS"
+        },
+        {
+          "key": "MT",
+          "label": "MT"
+        },
+        {
+          "key": "PA",
+          "label": "PA"
+        },
+        {
+          "key": "PB",
+          "label": "PB"
+        },
+        {
+          "key": "PE",
+          "label": "PE"
+        },
+        {
+          "key": "PI",
+          "label": "PI"
+        },
+        {
+          "key": "PR",
+          "label": "PR"
+        },
+        {
+          "key": "RJ",
+          "label": "RJ"
+        },
+        {
+          "key": "RN",
+          "label": "RN"
+        },
+        {
+          "key": "RO",
+          "label": "RO"
+        },
+        {
+          "key": "RR",
+          "label": "RR"
+        },
+        {
+          "key": "RS",
+          "label": "RS"
+        },
+        {
+          "key": "SC",
+          "label": "SC"
+        },
+        {
+          "key": "SE",
+          "label": "SE"
+        },
+        {
+          "key": "SP",
+          "label": "SP"
+        },
+        {
+          "key": "TO",
+          "label": "TO"
+        }
+      ],
+      "data": [
+        {
+          "seller_state": "BA",
+          "AC": null,
+          "AL": null,
+          "AM": null,
+          "AP": null,
+          "BA": 0.0757575758,
+          "CE": 0.1428571429,
+          "DF": 0.0,
+          "ES": 0.0,
+          "GO": null,
+          "MA": 0.0625,
+          "MG": 0.0,
+          "MS": null,
+          "MT": null,
+          "PA": null,
+          "PB": 0.1,
+          "PE": 0.0625,
+          "PI": null,
+          "PR": 0.1,
+          "RJ": 0.0481927711,
+          "RN": null,
+          "RO": null,
+          "RR": null,
+          "RS": 0.0454545455,
+          "SC": 0.0769230769,
+          "SE": null,
+          "SP": 0.0364963504,
+          "TO": null
+        },
+        {
+          "seller_state": "CE",
+          "AC": null,
+          "AL": null,
+          "AM": null,
+          "AP": null,
+          "BA": null,
+          "CE": null,
+          "DF": null,
+          "ES": null,
+          "GO": null,
+          "MA": null,
+          "MG": null,
+          "MS": null,
+          "MT": null,
+          "PA": null,
+          "PB": null,
+          "PE": null,
+          "PI": null,
+          "PR": null,
+          "RJ": 0.1,
+          "RN": null,
+          "RO": null,
+          "RR": null,
+          "RS": null,
+          "SC": null,
+          "SE": null,
+          "SP": 0.0434782609,
+          "TO": null
+        },
+        {
+          "seller_state": "DF",
+          "AC": null,
+          "AL": null,
+          "AM": null,
+          "AP": null,
+          "BA": 0.0571428571,
+          "CE": 0.3076923077,
+          "DF": 0.0408163265,
+          "ES": 0.2105263158,
+          "GO": 0.0,
+          "MA": null,
+          "MG": 0.0098039216,
+          "MS": null,
+          "MT": 0.0,
+          "PA": 0.0,
+          "PB": null,
+          "PE": 0.0,
+          "PI": null,
+          "PR": 0.0,
+          "RJ": 0.0729166667,
+          "RN": null,
+          "RO": null,
+          "RR": null,
+          "RS": 0.1363636364,
+          "SC": 0.1904761905,
+          "SE": null,
+          "SP": 0.0227272727,
+          "TO": null
+        },
+        {
+          "seller_state": "ES",
+          "AC": null,
+          "AL": null,
+          "AM": null,
+          "AP": null,
+          "BA": 0.0,
+          "CE": null,
+          "DF": null,
+          "ES": null,
+          "GO": null,
+          "MA": null,
+          "MG": 0.0,
+          "MS": null,
+          "MT": null,
+          "PA": null,
+          "PB": null,
+          "PE": null,
+          "PI": null,
+          "PR": 0.0,
+          "RJ": 0.0847457627,
+          "RN": null,
+          "RO": null,
+          "RR": null,
+          "RS": 0.1111111111,
+          "SC": 0.0833333333,
+          "SE": null,
+          "SP": 0.08,
+          "TO": null
+        },
+        {
+          "seller_state": "GO",
+          "AC": null,
+          "AL": null,
+          "AM": null,
+          "AP": null,
+          "BA": null,
+          "CE": 0.0,
+          "DF": 0.0714285714,
+          "ES": null,
+          "GO": 0.0,
+          "MA": null,
+          "MG": 0.0,
+          "MS": null,
+          "MT": null,
+          "PA": 0.0,
+          "PB": null,
+          "PE": 0.2,
+          "PI": null,
+          "PR": null,
+          "RJ": 0.0535714286,
+          "RN": null,
+          "RO": null,
+          "RR": null,
+          "RS": 0.0909090909,
+          "SC": 0.1,
+          "SE": null,
+          "SP": 0.0158730159,
+          "TO": null
+        },
+        {
+          "seller_state": "MA",
+          "AC": null,
+          "AL": null,
+          "AM": null,
+          "AP": null,
+          "BA": 0.2,
+          "CE": null,
+          "DF": 0.1851851852,
+          "ES": 0.4615384615,
+          "GO": 0.3125,
+          "MA": 0.2857142857,
+          "MG": 0.1290322581,
+          "MS": null,
+          "MT": null,
+          "PA": null,
+          "PB": null,
+          "PE": 0.1428571429,
+          "PI": null,
+          "PR": null,
+          "RJ": 0.0487804878,
+          "RN": null,
+          "RO": null,
+          "RR": null,
+          "RS": 0.1176470588,
+          "SC": 0.1052631579,
+          "SE": null,
+          "SP": 0.2032520325,
+          "TO": null
+        },
+        {
+          "seller_state": "MG",
+          "AC": 0.0,
+          "AL": 0.1714285714,
+          "AM": 0.0,
+          "AP": null,
+          "BA": 0.0983606557,
+          "CE": 0.1232876712,
+          "DF": 0.0322580645,
+          "ES": 0.0467836257,
+          "GO": 0.0266666667,
+          "MA": 0.1475409836,
+          "MG": 0.0249180328,
+          "MS": 0.0483870968,
+          "MT": 0.08,
+          "PA": 0.1084337349,
+          "PB": 0.125,
+          "PE": 0.0727272727,
+          "PI": 0.03125,
+          "PR": 0.0110192837,
+          "RJ": 0.0828924162,
+          "RN": 0.0,
+          "RO": 0.0,
+          "RR": null,
+          "RS": 0.0431654676,
+          "SC": 0.0637450199,
+          "SE": 0.1111111111,
+          "SP": 0.0357423409,
+          "TO": 0.125
+        },
+        {
+          "seller_state": "MS",
+          "AC": null,
+          "AL": null,
+          "AM": null,
+          "AP": null,
+          "BA": null,
+          "CE": null,
+          "DF": null,
+          "ES": null,
+          "GO": null,
+          "MA": null,
+          "MG": null,
+          "MS": null,
+          "MT": null,
+          "PA": null,
+          "PB": null,
+          "PE": null,
+          "PI": null,
+          "PR": null,
+          "RJ": null,
+          "RN": null,
+          "RO": null,
+          "RR": null,
+          "RS": null,
+          "SC": null,
+          "SE": null,
+          "SP": 0.0555555556,
+          "TO": null
+        },
+        {
+          "seller_state": "MT",
+          "AC": null,
+          "AL": null,
+          "AM": null,
+          "AP": null,
+          "BA": null,
+          "CE": null,
+          "DF": null,
+          "ES": null,
+          "GO": 0.0,
+          "MA": null,
+          "MG": 0.0,
+          "MS": null,
+          "MT": null,
+          "PA": null,
+          "PB": null,
+          "PE": null,
+          "PI": null,
+          "PR": null,
+          "RJ": 0.0769230769,
+          "RN": null,
+          "RO": null,
+          "RR": null,
+          "RS": null,
+          "SC": null,
+          "SE": null,
+          "SP": 0.0333333333,
+          "TO": null
+        },
+        {
+          "seller_state": "PE",
+          "AC": null,
+          "AL": null,
+          "AM": null,
+          "AP": null,
+          "BA": 0.0,
+          "CE": 0.0588235294,
+          "DF": 0.0666666667,
+          "ES": 0.0,
+          "GO": 0.0,
+          "MA": null,
+          "MG": 0.0,
+          "MS": null,
+          "MT": null,
+          "PA": null,
+          "PB": null,
+          "PE": 0.0434782609,
+          "PI": null,
+          "PR": null,
+          "RJ": 0.0714285714,
+          "RN": null,
+          "RO": null,
+          "RR": null,
+          "RS": 0.1538461538,
+          "SC": null,
+          "SE": null,
+          "SP": 0.0192307692,
+          "TO": null
+        },
+        {
+          "seller_state": "PR",
+          "AC": null,
+          "AL": 0.3055555556,
+          "AM": 0.0,
+          "AP": null,
+          "BA": 0.1468531469,
+          "CE": 0.140625,
+          "DF": 0.0266666667,
+          "ES": 0.0818181818,
+          "GO": 0.0459770115,
+          "MA": 0.1666666667,
+          "MG": 0.0391676867,
+          "MS": 0.0363636364,
+          "MT": 0.05,
+          "PA": 0.1111111111,
+          "PB": 0.125,
+          "PE": 0.1046511628,
+          "PI": 0.0,
+          "PR": 0.0266106443,
+          "RJ": 0.1214953271,
+          "RN": 0.15,
+          "RO": 0.0,
+          "RR": null,
+          "RS": 0.0416666667,
+          "SC": 0.0538461538,
+          "SE": 0.1904761905,
+          "SP": 0.0307797538,
+          "TO": 0.1333333333
+        },
+        {
+          "seller_state": "RJ",
+          "AC": null,
+          "AL": 0.1538461538,
+          "AM": null,
+          "AP": null,
+          "BA": 0.1111111111,
+          "CE": 0.2037037037,
+          "DF": 0.0833333333,
+          "ES": 0.0202020202,
+          "GO": 0.0550458716,
+          "MA": 0.1071428571,
+          "MG": 0.0598911071,
+          "MS": 0.09375,
+          "MT": 0.0689655172,
+          "PA": 0.0540540541,
+          "PB": 0.0,
+          "PE": 0.0989010989,
+          "PI": 0.1363636364,
+          "PR": 0.0841584158,
+          "RJ": 0.0470711297,
+          "RN": 0.1363636364,
+          "RO": 0.1538461538,
+          "RR": null,
+          "RS": 0.0858585859,
+          "SC": 0.0973451327,
+          "SE": 0.1666666667,
+          "SP": 0.078030303,
+          "TO": 0.0769230769
+        },
+        {
+          "seller_state": "RN",
+          "AC": null,
+          "AL": null,
+          "AM": null,
+          "AP": null,
+          "BA": null,
+          "CE": null,
+          "DF": null,
+          "ES": null,
+          "GO": null,
+          "MA": null,
+          "MG": null,
+          "MS": null,
+          "MT": null,
+          "PA": null,
+          "PB": null,
+          "PE": null,
+          "PI": null,
+          "PR": null,
+          "RJ": null,
+          "RN": 0.0,
+          "RO": null,
+          "RR": null,
+          "RS": null,
+          "SC": null,
+          "SE": null,
+          "SP": null,
+          "TO": null
+        },
+        {
+          "seller_state": "RS",
+          "AC": null,
+          "AL": 0.0,
+          "AM": null,
+          "AP": null,
+          "BA": 0.1428571429,
+          "CE": 0.0833333333,
+          "DF": 0.0212765957,
+          "ES": 0.0416666667,
+          "GO": 0.0,
+          "MA": 0.2857142857,
+          "MG": 0.0160427807,
+          "MS": 0.0,
+          "MT": 0.0454545455,
+          "PA": 0.0476190476,
+          "PB": null,
+          "PE": 0.1176470588,
+          "PI": 0.0,
+          "PR": 0.0507246377,
+          "RJ": 0.0691056911,
+          "RN": null,
+          "RO": 0.0,
+          "RR": null,
+          "RS": 0.0277777778,
+          "SC": 0.0,
+          "SE": null,
+          "SP": 0.011994003,
+          "TO": null
+        },
+        {
+          "seller_state": "SC",
+          "AC": null,
+          "AL": 0.0,
+          "AM": null,
+          "AP": null,
+          "BA": 0.1168831169,
+          "CE": 0.1818181818,
+          "DF": 0.0,
+          "ES": 0.04,
+          "GO": 0.0545454545,
+          "MA": 0.2105263158,
+          "MG": 0.035046729,
+          "MS": 0.0322580645,
+          "MT": 0.1153846154,
+          "PA": 0.1052631579,
+          "PB": 0.1666666667,
+          "PE": 0.0526315789,
+          "PI": 0.1052631579,
+          "PR": 0.0245614035,
+          "RJ": 0.0914893617,
+          "RN": 0.0714285714,
+          "RO": null,
+          "RR": null,
+          "RS": 0.04778157,
+          "SC": 0.0431372549,
+          "SE": 0.0666666667,
+          "SP": 0.0367816092,
+          "TO": 0.0
+        },
+        {
+          "seller_state": "SP",
+          "AC": 0.0350877193,
+          "AL": 0.2392156863,
+          "AM": 0.0303030303,
+          "AP": 0.0408163265,
+          "BA": 0.1287386216,
+          "CE": 0.137254902,
+          "DF": 0.0643528561,
+          "ES": 0.1232032854,
+          "GO": 0.0746478873,
+          "MA": 0.1894093686,
+          "MG": 0.0528225806,
+          "MS": 0.1236897275,
+          "MT": 0.0597243492,
+          "PA": 0.1204111601,
+          "PB": 0.1041666667,
+          "PE": 0.0979699912,
+          "PI": 0.1641337386,
+          "PR": 0.0442449503,
+          "RJ": 0.1412110811,
+          "RN": 0.0993975904,
+          "RO": 0.0295857988,
+          "RR": 0.1515151515,
+          "RS": 0.0661846496,
+          "SC": 0.0954018049,
+          "SE": 0.1634615385,
+          "SP": 0.0464616886,
+          "TO": 0.1060606061
+        }
+      ],
+      "callout": "Routes with fewer than ten mature delivered orders are suppressed.",
+      "query": "-- Source query. Model or chart transformation: Route matrix query in packages/questions/q06_logistics.py\n-- Aggregate only observable delivered outcomes; geography is an order-grain grouping.\nSELECT customer_state,count(*) orders,avg(is_late::INT) late_rate,\navg(delivery_days) mean_delivery_days,avg(date_diff('day',estimated_date,delivered_date)) mean_delay_days\nFROM metric_orders WHERE delivered_order GROUP BY 1 ORDER BY late_rate DESC\n",
+      "unit": "percent",
+      "transformation": "Route matrix query in packages/questions/q06_logistics.py",
+      "source_backend": "real_olist",
+      "as_of": "2018-10-17"
+    },
+    {
+      "id": "global-shap",
+      "title": "Which signals move the candidate model?",
+      "type": "bar",
+      "x": "feature",
+      "series": [
+        {
+          "key": "mean_absolute_shap",
+          "label": "Mean absolute TreeSHAP"
+        }
+      ],
+      "data": [
+        {
+          "feature": "numeric__promised_days",
+          "mean_absolute_shap": 0.5563485073
+        },
+        {
+          "feature": "numeric__distance_km",
+          "mean_absolute_shap": 0.1448486105
+        },
+        {
+          "feature": "category__customer_state_SP",
+          "mean_absolute_shap": 0.1317870174
+        },
+        {
+          "feature": "numeric__seller_prior_lead_days",
+          "mean_absolute_shap": 0.1184517731
+        },
+        {
+          "feature": "numeric__weight_g",
+          "mean_absolute_shap": 0.0970347487
+        },
+        {
+          "feature": "numeric__seller_prior_completed",
+          "mean_absolute_shap": 0.0935572073
+        },
+        {
+          "feature": "numeric__freight_value",
+          "mean_absolute_shap": 0.0850243946
+        },
+        {
+          "feature": "category__customer_state_RJ",
+          "mean_absolute_shap": 0.0841755389
+        },
+        {
+          "feature": "category__customer_state_MG",
+          "mean_absolute_shap": 0.07773113
+        },
+        {
+          "feature": "numeric__purchase_weekday",
+          "mean_absolute_shap": 0.0606255524
+        },
+        {
+          "feature": "category__seller_state_SP",
+          "mean_absolute_shap": 0.0570958828
+        },
+        {
+          "feature": "category__customer_state_PR",
+          "mean_absolute_shap": 0.0270032103
+        },
+        {
+          "feature": "category__category_baby",
+          "mean_absolute_shap": 0.0202755865
+        },
+        {
+          "feature": "category__customer_state_SC",
+          "mean_absolute_shap": 0.0189526144
+        },
+        {
+          "feature": "category__category_furniture_decor",
+          "mean_absolute_shap": 0.0120312126
+        }
+      ],
+      "callout": "numeric__promised_days has the largest average contribution among the sampled heldout orders.",
+      "query": "-- Source query. Model or chart transformation: LightGBM exact pred_contrib over heldout purchases\n-- Aggregate only observable delivered outcomes; geography is an order-grain grouping.\nSELECT customer_state,count(*) orders,avg(is_late::INT) late_rate,\navg(delivery_days) mean_delivery_days,avg(date_diff('day',estimated_date,delivered_date)) mean_delay_days\nFROM metric_orders WHERE delivered_order GROUP BY 1 ORDER BY late_rate DESC\n",
+      "unit": "number",
+      "transformation": "LightGBM exact pred_contrib over heldout purchases",
+      "source_backend": "real_olist",
+      "as_of": "2018-10-17"
+    }
+  ],
+  "query": "-- Aggregate only observable delivered outcomes; geography is an order-grain grouping.\nSELECT customer_state,count(*) orders,avg(is_late::INT) late_rate,\navg(delivery_days) mean_delivery_days,avg(date_diff('day',estimated_date,delivered_date)) mean_delay_days\nFROM metric_orders WHERE delivered_order GROUP BY 1 ORDER BY late_rate DESC\n",
+  "metrics": {
+    "winner": "lightgbm",
+    "scorecard": [
+      {
+        "model": "base_rate",
+        "roc_auc": 0.5,
+        "pr_auc": 0.03493313983621851,
+        "brier": 0.033959159241010055,
+        "ece": 0.01569533891345895,
+        "count": 19294,
+        "base_rate": 0.03493313983621851
+      },
+      {
+        "model": "logistic",
+        "roc_auc": 0.7145759162637412,
+        "pr_auc": 0.07191025484646017,
+        "brier": 0.03754702248059478,
+        "ece": 0.048818780906095614,
+        "count": 19294,
+        "base_rate": 0.03493313983621851
+      },
+      {
+        "model": "lightgbm",
+        "roc_auc": 0.7416468922412006,
+        "pr_auc": 0.0876916275140456,
+        "brier": 0.036452893216886335,
+        "ece": 0.05180995264004007,
+        "count": 19294,
+        "base_rate": 0.03493313983621851
+      }
+    ],
+    "selected_metrics": {
+      "model": "lightgbm",
+      "roc_auc": 0.7416468922412006,
+      "pr_auc": 0.0876916275140456,
+      "brier": 0.036452893216886335,
+      "ece": 0.05180995264004007,
+      "count": 19294,
+      "base_rate": 0.03493313983621851
+    },
+    "promotion_gates": [
+      {
+        "name": "point_in_time",
+        "passed": true,
+        "threshold": "Every historical outcome predates the purchase"
+      },
+      {
+        "name": "holdout_size",
+        "passed": true,
+        "threshold": 100,
+        "actual": 19294
+      },
+      {
+        "name": "calibration",
+        "passed": true,
+        "threshold": 0.08,
+        "actual": 0.05180995264004007
+      },
+      {
+        "name": "brier_vs_base_rate",
+        "passed": false,
+        "threshold": 0.033959159241010055,
+        "actual": 0.036452893216886335
+      },
+      {
+        "name": "pr_auc_vs_base_rate",
+        "passed": true,
+        "threshold": 0.03493313983621851,
+        "actual": 0.0876916275140456
+      }
+    ],
+    "promoted": false,
+    "regression": {
+      "mae": 4.534930773105781,
+      "median_baseline_mae": 4.902125324294829,
+      "interval_half_width_days": 10.2837105138099,
+      "interval_coverage": 0.9424691613973256,
+      "nominal_coverage": 0.9
+    },
+    "train_orders": 54258,
+    "calibration_orders": 17257,
+    "test_orders": 19294,
+    "calibration_start": "2018-03-03 10:07:22.200000",
+    "test_start": "2018-05-26 18:17:10.200000",
+    "point_in_time_valid": true,
+    "explanation_order_id": "88a78af246c6c2db88e72b384796c98c",
+    "shap_expected_log_odds": -3.1422813307633093
+  },
+  "tables": [
+    {
+      "title": "Heldout classifier scorecard",
+      "columns": [
+        "model",
+        "roc_auc",
+        "pr_auc",
+        "brier",
+        "ece",
+        "count",
+        "base_rate"
+      ],
+      "rows": [
+        {
+          "model": "base_rate",
+          "roc_auc": 0.5,
+          "pr_auc": 0.0349331398,
+          "brier": 0.0339591592,
+          "ece": 0.0156953389,
+          "count": 19294,
+          "base_rate": 0.0349331398
+        },
+        {
+          "model": "logistic",
+          "roc_auc": 0.7145759163,
+          "pr_auc": 0.0719102548,
+          "brier": 0.0375470225,
+          "ece": 0.0488187809,
+          "count": 19294,
+          "base_rate": 0.0349331398
+        },
+        {
+          "model": "lightgbm",
+          "roc_auc": 0.7416468922,
+          "pr_auc": 0.0876916275,
+          "brier": 0.0364528932,
+          "ece": 0.0518099526,
+          "count": 19294,
+          "base_rate": 0.0349331398
+        }
+      ]
+    },
+    {
+      "title": "Promotion gates",
+      "columns": [
+        "name",
+        "passed",
+        "threshold",
+        "actual"
+      ],
+      "rows": [
+        {
+          "name": "point_in_time",
+          "passed": true,
+          "threshold": "Every historical outcome predates the purchase",
+          "actual": null
+        },
+        {
+          "name": "holdout_size",
+          "passed": true,
+          "threshold": 100,
+          "actual": 19294.0
+        },
+        {
+          "name": "calibration",
+          "passed": true,
+          "threshold": 0.08,
+          "actual": 0.0518099526
+        },
+        {
+          "name": "brier_vs_base_rate",
+          "passed": false,
+          "threshold": 0.0339591592,
+          "actual": 0.0364528932
+        },
+        {
+          "name": "pr_auc_vs_base_rate",
+          "passed": true,
+          "threshold": 0.0349331398,
+          "actual": 0.0876916275
+        }
+      ]
+    },
+    {
+      "title": "Delivery regression",
+      "columns": [
+        "mae",
+        "median_baseline_mae",
+        "interval_half_width_days",
+        "interval_coverage",
+        "nominal_coverage"
+      ],
+      "rows": [
+        {
+          "mae": 4.5349307731,
+          "median_baseline_mae": 4.9021253243,
+          "interval_half_width_days": 10.2837105138,
+          "interval_coverage": 0.9424691614,
+          "nominal_coverage": 0.9
+        }
+      ]
+    },
+    {
+      "title": "State map data",
+      "columns": [
+        "customer_state",
+        "orders",
+        "late_rate",
+        "mean_delivery_days",
+        "mean_delay_days"
+      ],
+      "rows": [
+        {
+          "customer_state": "AL",
+          "orders": 397,
+          "late_rate": 0.2141057935,
+          "mean_delivery_days": 24.543855362,
+          "mean_delay_days": -8.7078085642
+        },
+        {
+          "customer_state": "MA",
+          "orders": 717,
+          "late_rate": 0.1743375174,
+          "mean_delivery_days": 21.5729764741,
+          "mean_delay_days": -9.5718270572
+        },
+        {
+          "customer_state": "SE",
+          "orders": 335,
+          "late_rate": 0.152238806,
+          "mean_delivery_days": 21.5197882808,
+          "mean_delay_days": -10.0208955224
+        },
+        {
+          "customer_state": "PI",
+          "orders": 476,
+          "late_rate": 0.1386554622,
+          "mean_delivery_days": 19.4570982629,
+          "mean_delay_days": -11.3067226891
+        },
+        {
+          "customer_state": "CE",
+          "orders": 1279,
+          "late_rate": 0.1376075059,
+          "mean_delivery_days": 21.2665786349,
+          "mean_delay_days": -10.8045347928
+        },
+        {
+          "customer_state": "RR",
+          "orders": 41,
+          "late_rate": 0.1219512195,
+          "mean_delivery_days": 29.387546014,
+          "mean_delay_days": -17.2926829268
+        },
+        {
+          "customer_state": "BA",
+          "orders": 3256,
+          "late_rate": 0.1216216216,
+          "mean_delivery_days": 19.3354658245,
+          "mean_delay_days": -10.7945331695
+        },
+        {
+          "customer_state": "RJ",
+          "orders": 12350,
+          "late_rate": 0.1210526316,
+          "mean_delivery_days": 15.3094375422,
+          "mean_delay_days": -11.7612145749
+        },
+        {
+          "customer_state": "PA",
+          "orders": 946,
+          "late_rate": 0.11205074,
+          "mean_delivery_days": 23.7729169114,
+          "mean_delay_days": -14.0665961945
+        },
+        {
+          "customer_state": "ES",
+          "orders": 1995,
+          "late_rate": 0.1072681704,
+          "mean_delivery_days": 15.7893071104,
+          "mean_delay_days": -10.4962406015
+        },
+        {
+          "customer_state": "PB",
+          "orders": 517,
+          "late_rate": 0.1044487427,
+          "mean_delivery_days": 20.4267676096,
+          "mean_delay_days": -13.2611218569
+        },
+        {
+          "customer_state": "TO",
+          "orders": 274,
+          "late_rate": 0.098540146,
+          "mean_delivery_days": 17.6580626098,
+          "mean_delay_days": -12.1313868613
+        },
+        {
+          "customer_state": "MS",
+          "orders": 701,
+          "late_rate": 0.0970042796,
+          "mean_delivery_days": 15.6183190185,
+          "mean_delay_days": -11.0527817404
+        },
+        {
+          "customer_state": "PE",
+          "orders": 1593,
+          "late_rate": 0.0960451977,
+          "mean_delivery_days": 18.4483229944,
+          "mean_delay_days": -13.2937853107
+        },
+        {
+          "customer_state": "RN",
+          "orders": 474,
+          "late_rate": 0.0928270042,
+          "mean_delivery_days": 19.278156206,
+          "mean_delay_days": -13.6497890295
+        },
+        {
+          "customer_state": "SC",
+          "orders": 3546,
+          "late_rate": 0.0820642978,
+          "mean_delivery_days": 14.9547828768,
+          "mean_delay_days": -11.5033840948
+        },
+        {
+          "customer_state": "GO",
+          "orders": 1957,
+          "late_rate": 0.065406234,
+          "mean_delivery_days": 15.6063385355,
+          "mean_delay_days": -12.1854879918
+        },
+        {
+          "customer_state": "RS",
+          "orders": 5344,
+          "late_rate": 0.0608158683,
+          "mean_delivery_days": 15.3002761924,
+          "mean_delay_days": -13.9103667665
+        },
+        {
+          "customer_state": "MT",
+          "orders": 886,
+          "late_rate": 0.0598194131,
+          "mean_delivery_days": 18.0557560117,
+          "mean_delay_days": -14.3634311512
+        },
+        {
+          "customer_state": "DF",
+          "orders": 2080,
+          "late_rate": 0.0567307692,
+          "mean_delivery_days": 12.967568109,
+          "mean_delay_days": -12.0480769231
+        },
+        {
+          "customer_state": "MG",
+          "orders": 11354,
+          "late_rate": 0.0457107627,
+          "mean_delivery_days": 12.0086656461,
+          "mean_delay_days": -13.2429980624
+        },
+        {
+          "customer_state": "SP",
+          "orders": 40494,
+          "late_rate": 0.0449449301,
+          "mean_delivery_days": 8.7613859961,
+          "mean_delay_days": -11.0755420556
+        },
+        {
+          "customer_state": "PR",
+          "orders": 4923,
+          "late_rate": 0.0404225066,
+          "mean_delivery_days": 11.9915822274,
+          "mean_delay_days": -13.314239285
+        },
+        {
+          "customer_state": "AC",
+          "orders": 80,
+          "late_rate": 0.0375,
+          "mean_delivery_days": 21.035712963,
+          "mean_delay_days": -20.725
+        },
+        {
+          "customer_state": "AP",
+          "orders": 67,
+          "late_rate": 0.0298507463,
+          "mean_delivery_days": 27.185067717,
+          "mean_delay_days": -19.6865671642
+        },
+        {
+          "customer_state": "RO",
+          "orders": 243,
+          "late_rate": 0.0288065844,
+          "mean_delivery_days": 19.3720365131,
+          "mean_delay_days": -20.1028806584
+        },
+        {
+          "customer_state": "AM",
+          "orders": 145,
+          "late_rate": 0.0275862069,
+          "mean_delivery_days": 26.4259909004,
+          "mean_delay_days": -19.5655172414
+        }
+      ]
+    },
+    {
+      "title": "Seller late-order concentration",
+      "columns": [
+        "seller_id",
+        "orders",
+        "late_orders",
+        "lead_days",
+        "late_rate",
+        "cumulative_late_share"
+      ],
+      "rows": [
+        {
+          "seller_id": "4a3ca9315b744ce9f8e9374361493884",
+          "orders": 1726,
+          "late_orders": 172.0,
+          "lead_days": 14.6002918732,
+          "late_rate": 0.0996523754,
+          "cumulative_late_share": 0.0263238445
+        },
+        {
+          "seller_id": "1f50f920176fa81dab994f9023523100",
+          "orders": 1384,
+          "late_orders": 124.0,
+          "lead_days": 15.8716727046,
+          "late_rate": 0.0895953757,
+          "cumulative_late_share": 0.0453014998
+        },
+        {
+          "seller_id": "4869f7a5dfa277a7dca6462dcf3b52b2",
+          "orders": 1117,
+          "late_orders": 118.0,
+          "lead_days": 15.0912087602,
+          "late_rate": 0.1056401074,
+          "cumulative_late_share": 0.0633608815
+        },
+        {
+          "seller_id": "ea8482cd71df3c1969d7b9473ff13abc",
+          "orders": 1122,
+          "late_orders": 96.0,
+          "lead_days": 13.3455201422,
+          "late_rate": 0.0855614973,
+          "cumulative_late_share": 0.0780532599
+        },
+        {
+          "seller_id": "6560211a19b47992c3666cc44a7e94c0",
+          "orders": 1809,
+          "late_orders": 95.0,
+          "lead_days": 9.6297689344,
+          "late_rate": 0.0525152018,
+          "cumulative_late_share": 0.0925925926
+        },
+        {
+          "seller_id": "7c67e1448b00f6e969d365cea6b010ab",
+          "orders": 966,
+          "late_orders": 89.0,
+          "lead_days": 22.4373067034,
+          "late_rate": 0.0921325052,
+          "cumulative_late_share": 0.1062136517
+        },
+        {
+          "seller_id": "da8622b14eb17ae2831f4ac5b9dab84a",
+          "orders": 1295,
+          "late_orders": 87.0,
+          "lead_days": 11.2276741474,
+          "late_rate": 0.0671814672,
+          "cumulative_late_share": 0.1328435874
+        },
+        {
+          "seller_id": "cc419e0650a3c5ba77189a1882b7556a",
+          "orders": 1648,
+          "late_orders": 87.0,
+          "lead_days": 11.5986556727,
+          "late_rate": 0.0527912621,
+          "cumulative_late_share": 0.1195286195
+        },
+        {
+          "seller_id": "8b321bb669392f5163d04c59e235e066",
+          "orders": 926,
+          "late_orders": 81.0,
+          "lead_days": 12.6955651798,
+          "late_rate": 0.0874730022,
+          "cumulative_late_share": 0.1452402816
+        },
+        {
+          "seller_id": "955fee9216a65b617aa5c0531780ce60",
+          "orders": 1255,
+          "late_orders": 77.0,
+          "lead_days": 10.7619680998,
+          "late_rate": 0.0613545817,
+          "cumulative_late_share": 0.1570247934
+        },
+        {
+          "seller_id": "06a2c3af7b3aee5d69171b0e14f0ee87",
+          "orders": 388,
+          "late_orders": 74.0,
+          "lead_days": 17.7690481816,
+          "late_rate": 0.1907216495,
+          "cumulative_late_share": 0.1683501684
+        },
+        {
+          "seller_id": "1025f0e2d44d7041d6cf58b6550e0bfa",
+          "orders": 898,
+          "late_orders": 72.0,
+          "lead_days": 12.4257183015,
+          "late_rate": 0.0801781737,
+          "cumulative_late_share": 0.1793694521
+        },
+        {
+          "seller_id": "7d13fca15225358621be4086e1eb0964",
+          "orders": 555,
+          "late_orders": 64.0,
+          "lead_days": 15.7564420671,
+          "late_rate": 0.1153153153,
+          "cumulative_late_share": 0.189164371
+        },
+        {
+          "seller_id": "620c87c171fb2a6dd6e8bb4dec959fc6",
+          "orders": 720,
+          "late_orders": 63.0,
+          "lead_days": 12.9147334426,
+          "late_rate": 0.0875,
+          "cumulative_late_share": 0.1988062443
+        },
+        {
+          "seller_id": "7a67c85e85bb2ce8582c35f2203ad736",
+          "orders": 1135,
+          "late_orders": 60.0,
+          "lead_days": 11.2333528512,
+          "late_rate": 0.0528634361,
+          "cumulative_late_share": 0.2079889807
+        },
+        {
+          "seller_id": "3d871de0142ce09b7081e2b9d1733cb1",
+          "orders": 1052,
+          "late_orders": 58.0,
+          "lead_days": 13.5825755945,
+          "late_rate": 0.0551330798,
+          "cumulative_late_share": 0.216865626
+        },
+        {
+          "seller_id": "fa1c13f2614d7b5c4749cbc52fecda94",
+          "orders": 571,
+          "late_orders": 53.0,
+          "lead_days": 13.3874188801,
+          "late_rate": 0.0928196147,
+          "cumulative_late_share": 0.2249770432
+        },
+        {
+          "seller_id": "8160255418d5aaa7dbdc9f4c64ebda44",
+          "orders": 368,
+          "late_orders": 51.0,
+          "lead_days": 16.3164165975,
+          "late_rate": 0.1385869565,
+          "cumulative_late_share": 0.2327823691
+        },
+        {
+          "seller_id": "391fc6631aebcf3004804e51b40bcf1e",
+          "orders": 505,
+          "late_orders": 43.0,
+          "lead_days": 14.4470494133,
+          "late_rate": 0.0851485149,
+          "cumulative_late_share": 0.2459442914
+        },
+        {
+          "seller_id": "1835b56ce799e6a4dc4eddc053f04066",
+          "orders": 394,
+          "late_orders": 43.0,
+          "lead_days": 13.4334245159,
+          "late_rate": 0.1091370558,
+          "cumulative_late_share": 0.2393633303
+        },
+        {
+          "seller_id": "88460e8ebdecbfecb5f9601833981930",
+          "orders": 238,
+          "late_orders": 42.0,
+          "lead_days": 17.9702345938,
+          "late_rate": 0.1764705882,
+          "cumulative_late_share": 0.2523722069
+        },
+        {
+          "seller_id": "e9779976487b77c6d4ac45f75ec7afe9",
+          "orders": 641,
+          "late_orders": 39.0,
+          "lead_days": 9.8760013651,
+          "late_rate": 0.0608424337,
+          "cumulative_late_share": 0.2583409856
+        },
+        {
+          "seller_id": "855668e0971d4dfd7bef1b6a4133b41b",
+          "orders": 298,
+          "late_orders": 38.0,
+          "lead_days": 16.2863063168,
+          "late_rate": 0.1275167785,
+          "cumulative_late_share": 0.2641567187
+        },
+        {
+          "seller_id": "4e922959ae960d389249c378d1c939f5",
+          "orders": 412,
+          "late_orders": 37.0,
+          "lead_days": 14.5198241134,
+          "late_rate": 0.0898058252,
+          "cumulative_late_share": 0.2698194062
+        },
+        {
+          "seller_id": "a1043bafd471dff536d0c462352beb48",
+          "orders": 699,
+          "late_orders": 35.0,
+          "lead_days": 13.6709158918,
+          "late_rate": 0.0500715308,
+          "cumulative_late_share": 0.2751760024
+        },
+        {
+          "seller_id": "e5a3438891c0bfdb9394643f95273d8e",
+          "orders": 214,
+          "late_orders": 34.0,
+          "lead_days": 15.7443023646,
+          "late_rate": 0.1588785047,
+          "cumulative_late_share": 0.2803795531
+        },
+        {
+          "seller_id": "1900267e848ceeba8fa32d80c1a5f5a8",
+          "orders": 377,
+          "late_orders": 33.0,
+          "lead_days": 13.4782494597,
+          "late_rate": 0.0875331565,
+          "cumulative_late_share": 0.2854300582
+        },
+        {
+          "seller_id": "218d46b86c1881d022bce9c68a7d4b15",
+          "orders": 376,
+          "late_orders": 33.0,
+          "lead_days": 14.0432933474,
+          "late_rate": 0.0877659574,
+          "cumulative_late_share": 0.2904805632
+        },
+        {
+          "seller_id": "16090f2ca825584b5a147ab24aa30c86",
+          "orders": 397,
+          "late_orders": 32.0,
+          "lead_days": 9.1956215015,
+          "late_rate": 0.080604534,
+          "cumulative_late_share": 0.2953780227
+        },
+        {
+          "seller_id": "897060da8b9a21f655304d50fd935913",
+          "orders": 302,
+          "late_orders": 32.0,
+          "lead_days": 15.0026583579,
+          "late_rate": 0.1059602649,
+          "cumulative_late_share": 0.3002754821
+        }
+      ]
+    },
+    {
+      "title": "One order TreeSHAP explanation",
+      "columns": [
+        "feature",
+        "shap_log_odds"
+      ],
+      "rows": [
+        {
+          "feature": "numeric__weight_g",
+          "shap_log_odds": 0.3357419122
+        },
+        {
+          "feature": "numeric__freight_value",
+          "shap_log_odds": -0.3100622965
+        },
+        {
+          "feature": "category__customer_state_SP",
+          "shap_log_odds": -0.1428138197
+        },
+        {
+          "feature": "numeric__promised_days",
+          "shap_log_odds": -0.0932150345
+        },
+        {
+          "feature": "numeric__distance_km",
+          "shap_log_odds": -0.0901387343
+        },
+        {
+          "feature": "category__customer_state_RJ",
+          "shap_log_odds": -0.0513275695
+        },
+        {
+          "feature": "numeric__purchase_weekday",
+          "shap_log_odds": 0.0464452354
+        },
+        {
+          "feature": "category__seller_state_SP",
+          "shap_log_odds": 0.0387348323
+        },
+        {
+          "feature": "category__customer_state_MG",
+          "shap_log_odds": 0.0288912792
+        },
+        {
+          "feature": "numeric__seller_prior_lead_days",
+          "shap_log_odds": 0.0172312145
+        },
+        {
+          "feature": "category__customer_state_PR",
+          "shap_log_odds": 0.0166900088
+        },
+        {
+          "feature": "category__category_baby",
+          "shap_log_odds": -0.0116327081
+        }
+      ]
+    }
+  ],
+  "source": {
+    "backend": "real_olist",
+    "as_of": "2018-10-17"
+  }
+}

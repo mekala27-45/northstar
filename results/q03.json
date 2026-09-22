@@ -1,0 +1,307 @@
+{
+  "id": 3,
+  "slug": "customers",
+  "title": "Which customers matter most?",
+  "answer": "3.0% of mature delivered customers repeat; BG/NBD holdout MAE is 0.013, versus 0.006 for predicting no repeat purchase.",
+  "method": "RFM ranks customers in reproducible quintiles. BG/NBD fits repeat-day frequency, recency, and exposure before a calendar cutoff and predicts a later mature holdout. Gamma-Gamma estimates monetary value only for customers with repeat purchases. Calibration bins compare predicted and observed return counts; the value estimate is a holdout-period proxy, not lifetime profit.",
+  "limitations": [
+    "The repeating minority supplies the purchase model's strongest information; first-time buyers dominate the population.",
+    "Frequency quintiles break extensive one-purchase ties by anonymized customer key. Segments therefore use actual repeat counts rather than treating arbitrary frequency ranks as behavior.",
+    "Gamma-Gamma assumes frequency and monetary value are independent. Its measured correlation is published, and GMV excludes margin and customer acquisition costs."
+  ],
+  "north_star_link": "Returning customers can add delivered orders without replacing the full acquisition funnel.",
+  "charts": [
+    {
+      "id": "rfm-segments",
+      "title": "Which customer groups are large enough to act on?",
+      "type": "bar",
+      "x": "segment",
+      "series": [
+        {
+          "key": "customers",
+          "label": "Customers"
+        }
+      ],
+      "data": [
+        {
+          "segment": "Established first purchase",
+          "customers": 16377,
+          "average_recency_days": 290.2077303535,
+          "average_orders": 1.0,
+          "delivered_gmv": 2124537.21
+        },
+        {
+          "segment": "Lapsed or distant",
+          "customers": 33782,
+          "average_recency_days": 456.0084068439,
+          "average_orders": 1.0284767036,
+          "delivered_gmv": 4854846.2
+        },
+        {
+          "segment": "Recent first purchase",
+          "customers": 32643,
+          "average_recency_days": 173.0103544405,
+          "average_orders": 1.0,
+          "delivered_gmv": 4565698.16
+        },
+        {
+          "segment": "Recent high-value repeat",
+          "customers": 892,
+          "average_recency_days": 172.5470852018,
+          "average_orders": 2.1838565022,
+          "delivered_gmv": 285523.5
+        },
+        {
+          "segment": "Returning",
+          "customers": 760,
+          "average_recency_days": 251.4644736842,
+          "average_orders": 2.0552631579,
+          "delivered_gmv": 153510.53
+        }
+      ],
+      "callout": "Only 3.0% have repeated in the mature delivered cohort.",
+      "query": "-- NTILE uses a stable customer key to break ties and preserve reproducible quintiles.\nWITH rfm AS (SELECT customer_unique_id,\ndate_diff('day',max(purchase_date),(SELECT max(date) FROM dim_date)) recency_days,\ncount(*) frequency,sum(delivered_gmv) monetary\nFROM metric_orders WHERE delivered_order AND repeat_observed GROUP BY 1)\nSELECT *,ntile(5) OVER(ORDER BY recency_days DESC,customer_unique_id) r_score,\nntile(5) OVER(ORDER BY frequency,customer_unique_id) f_score,\nntile(5) OVER(ORDER BY monetary,customer_unique_id) m_score\nFROM rfm ORDER BY customer_unique_id\n",
+      "unit": "number",
+      "source_backend": "real_olist",
+      "as_of": "2018-10-17"
+    },
+    {
+      "id": "clv-calibration",
+      "title": "Does the purchase model calibrate on later customer behavior?",
+      "type": "line",
+      "x": "calibration_bin",
+      "series": [
+        {
+          "key": "predicted",
+          "label": "Predicted purchases"
+        },
+        {
+          "key": "actual",
+          "label": "Observed purchases"
+        }
+      ],
+      "data": [
+        {
+          "calibration_bin": 1,
+          "predicted": 0.0026531715,
+          "actual": 0.0035965598,
+          "customers": 6395
+        },
+        {
+          "calibration_bin": 2,
+          "predicted": 0.0031471867,
+          "actual": 0.004535502,
+          "customers": 6394
+        },
+        {
+          "calibration_bin": 3,
+          "predicted": 0.0036555902,
+          "actual": 0.0051610885,
+          "customers": 6394
+        },
+        {
+          "calibration_bin": 4,
+          "predicted": 0.0042371703,
+          "actual": 0.0059421423,
+          "customers": 6395
+        },
+        {
+          "calibration_bin": 5,
+          "predicted": 0.0049824025,
+          "actual": 0.0062558649,
+          "customers": 6394
+        },
+        {
+          "calibration_bin": 6,
+          "predicted": 0.0056231255,
+          "actual": 0.0037535189,
+          "customers": 6394
+        },
+        {
+          "calibration_bin": 7,
+          "predicted": 0.0064963149,
+          "actual": 0.0068803753,
+          "customers": 6395
+        },
+        {
+          "calibration_bin": 8,
+          "predicted": 0.0076593758,
+          "actual": 0.005786675,
+          "customers": 6394
+        },
+        {
+          "calibration_bin": 9,
+          "predicted": 0.0092154957,
+          "actual": 0.0075070378,
+          "customers": 6394
+        },
+        {
+          "calibration_bin": 10,
+          "predicted": 0.0219500386,
+          "actual": 0.0140734949,
+          "customers": 6395
+        }
+      ],
+      "callout": "BG/NBD holdout MAE is 0.013; the no-repeat baseline is 0.006.",
+      "query": "-- Source query. Model or chart transformation: Customer calendar holdout in packages/questions/q03_customers.py\n-- NTILE uses a stable customer key to break ties and preserve reproducible quintiles.\nWITH rfm AS (SELECT customer_unique_id,\ndate_diff('day',max(purchase_date),(SELECT max(date) FROM dim_date)) recency_days,\ncount(*) frequency,sum(delivered_gmv) monetary\nFROM metric_orders WHERE delivered_order AND repeat_observed GROUP BY 1)\nSELECT *,ntile(5) OVER(ORDER BY recency_days DESC,customer_unique_id) r_score,\nntile(5) OVER(ORDER BY frequency,customer_unique_id) f_score,\nntile(5) OVER(ORDER BY monetary,customer_unique_id) m_score\nFROM rfm ORDER BY customer_unique_id\n",
+      "unit": "number",
+      "transformation": "Customer calendar holdout in packages/questions/q03_customers.py",
+      "source_backend": "real_olist",
+      "as_of": "2018-10-17"
+    }
+  ],
+  "query": "-- NTILE uses a stable customer key to break ties and preserve reproducible quintiles.\nWITH rfm AS (SELECT customer_unique_id,\ndate_diff('day',max(purchase_date),(SELECT max(date) FROM dim_date)) recency_days,\ncount(*) frequency,sum(delivered_gmv) monetary\nFROM metric_orders WHERE delivered_order AND repeat_observed GROUP BY 1)\nSELECT *,ntile(5) OVER(ORDER BY recency_days DESC,customer_unique_id) r_score,\nntile(5) OVER(ORDER BY frequency,customer_unique_id) f_score,\nntile(5) OVER(ORDER BY monetary,customer_unique_id) m_score\nFROM rfm ORDER BY customer_unique_id\n",
+  "metrics": {
+    "repeat_customer_rate": 0.030040021787008313,
+    "customers": 84454,
+    "bgnbd_holdout_mae": 0.01296246054736939,
+    "rate_baseline_mae": 0.01607866573478935,
+    "no_repeat_baseline_mae": 0.0063493056424371325,
+    "calibration_end": "2018-04-20",
+    "holdout_end": "2018-07-19",
+    "holdout_days": 90,
+    "gamma_gamma_status": "measured",
+    "repeat_customers_modeled": 1183,
+    "holdout_value_mae": 12.879263830444698,
+    "frequency_value_correlation": -0.005275825864232855
+  },
+  "tables": [
+    {
+      "title": "RFM segment profiles",
+      "columns": [
+        "segment",
+        "customers",
+        "average_recency_days",
+        "average_orders",
+        "delivered_gmv"
+      ],
+      "rows": [
+        {
+          "segment": "Established first purchase",
+          "customers": 16377,
+          "average_recency_days": 290.2077303535,
+          "average_orders": 1.0,
+          "delivered_gmv": 2124537.21
+        },
+        {
+          "segment": "Lapsed or distant",
+          "customers": 33782,
+          "average_recency_days": 456.0084068439,
+          "average_orders": 1.0284767036,
+          "delivered_gmv": 4854846.2
+        },
+        {
+          "segment": "Recent first purchase",
+          "customers": 32643,
+          "average_recency_days": 173.0103544405,
+          "average_orders": 1.0,
+          "delivered_gmv": 4565698.16
+        },
+        {
+          "segment": "Recent high-value repeat",
+          "customers": 892,
+          "average_recency_days": 172.5470852018,
+          "average_orders": 2.1838565022,
+          "delivered_gmv": 285523.5
+        },
+        {
+          "segment": "Returning",
+          "customers": 760,
+          "average_recency_days": 251.4644736842,
+          "average_orders": 2.0552631579,
+          "delivered_gmv": 153510.53
+        }
+      ]
+    },
+    {
+      "title": "Purchase model calibration",
+      "columns": [
+        "calibration_bin",
+        "predicted",
+        "actual",
+        "customers"
+      ],
+      "rows": [
+        {
+          "calibration_bin": 1,
+          "predicted": 0.0026531715,
+          "actual": 0.0035965598,
+          "customers": 6395
+        },
+        {
+          "calibration_bin": 2,
+          "predicted": 0.0031471867,
+          "actual": 0.004535502,
+          "customers": 6394
+        },
+        {
+          "calibration_bin": 3,
+          "predicted": 0.0036555902,
+          "actual": 0.0051610885,
+          "customers": 6394
+        },
+        {
+          "calibration_bin": 4,
+          "predicted": 0.0042371703,
+          "actual": 0.0059421423,
+          "customers": 6395
+        },
+        {
+          "calibration_bin": 5,
+          "predicted": 0.0049824025,
+          "actual": 0.0062558649,
+          "customers": 6394
+        },
+        {
+          "calibration_bin": 6,
+          "predicted": 0.0056231255,
+          "actual": 0.0037535189,
+          "customers": 6394
+        },
+        {
+          "calibration_bin": 7,
+          "predicted": 0.0064963149,
+          "actual": 0.0068803753,
+          "customers": 6395
+        },
+        {
+          "calibration_bin": 8,
+          "predicted": 0.0076593758,
+          "actual": 0.005786675,
+          "customers": 6394
+        },
+        {
+          "calibration_bin": 9,
+          "predicted": 0.0092154957,
+          "actual": 0.0075070378,
+          "customers": 6394
+        },
+        {
+          "calibration_bin": 10,
+          "predicted": 0.0219500386,
+          "actual": 0.0140734949,
+          "customers": 6395
+        }
+      ]
+    },
+    {
+      "title": "Value-model holdout metrics",
+      "columns": [
+        "repeat_customers_modeled",
+        "holdout_value_mae",
+        "frequency_value_correlation"
+      ],
+      "rows": [
+        {
+          "repeat_customers_modeled": 1183,
+          "holdout_value_mae": 12.8792638304,
+          "frequency_value_correlation": -0.0052758259
+        }
+      ]
+    }
+  ],
+  "source": {
+    "backend": "real_olist",
+    "as_of": "2018-10-17"
+  }
+}

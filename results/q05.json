@@ -1,0 +1,911 @@
+{
+  "id": 5,
+  "slug": "forecast",
+  "title": "Will we hit next quarter?",
+  "answer": "ets was selected on the early folds; its mean backtest WAPE is 14.9%, with 37.5% measured interval coverage on untouched later folds.",
+  "method": "Weekly GMV and order forecasts compare naive, seasonal naive, moving average, damped ETS, and a recursive LightGBM model over eight rolling origins. Each origin predicts four weeks. The first half selects the model and calibrates absolute residual intervals; later folds measure coverage. Only complete, delivery-mature calendar weeks meeting the minimum daily source-coverage rule enter training.",
+  "limitations": [
+    "Nominal interval coverage is ninety percent. Temporal dependence means empirical coverage can miss this target.",
+    "The forecast starts after the last observable delivery week, not after the snapshot date. Some predictions cover the censored tail.",
+    "A short marketplace history cannot identify durable seasonality; forecast values are GMV, not revenue. Scenario controls are arithmetic assumptions."
+  ],
+  "north_star_link": "Expected delivered value connects the present order stream to capacity planning.",
+  "charts": [
+    {
+      "id": "gmv-forecast",
+      "title": "What range of delivered value should we plan for?",
+      "type": "line",
+      "x": "week",
+      "series": [
+        {
+          "key": "actual",
+          "label": "Observed GMV"
+        },
+        {
+          "key": "forecast",
+          "label": "Forecast"
+        },
+        {
+          "key": "lower",
+          "label": "Lower interval"
+        },
+        {
+          "key": "upper",
+          "label": "Upper interval"
+        }
+      ],
+      "data": [
+        {
+          "week": "2018-04-09",
+          "actual": 227163.8800000003,
+          "forecast": null,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "week": "2018-04-16",
+          "actual": 227918.2300000003,
+          "forecast": null,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "week": "2018-04-23",
+          "actual": 232460.9100000003,
+          "forecast": null,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "week": "2018-04-30",
+          "actual": 239882.9100000004,
+          "forecast": null,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "week": "2018-05-07",
+          "actual": 289594.7800000004,
+          "forecast": null,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "week": "2018-05-14",
+          "actual": 255109.0800000004,
+          "forecast": null,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "week": "2018-05-21",
+          "actual": 132510.93,
+          "forecast": null,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "week": "2018-05-28",
+          "actual": 181263.1300000002,
+          "forecast": null,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "week": "2018-06-04",
+          "actual": 202470.6500000004,
+          "forecast": null,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "week": "2018-06-11",
+          "actual": 218937.6000000003,
+          "forecast": null,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "week": "2018-06-18",
+          "actual": 190085.0700000002,
+          "forecast": null,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "week": "2018-06-25",
+          "actual": 181904.6300000002,
+          "forecast": null,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "week": "2018-07-02",
+          "actual": 154236.0200000001,
+          "forecast": null,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "week": "2018-07-09",
+          "actual": 153465.3700000001,
+          "forecast": null,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "week": "2018-07-16",
+          "actual": 217457.2000000004,
+          "forecast": null,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "week": "2018-07-23",
+          "actual": 236498.4200000003,
+          "forecast": null,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "week": "2018-07-30",
+          "actual": 271314.4400000006,
+          "forecast": null,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "week": "2018-08-06",
+          "actual": 270236.8000000004,
+          "forecast": null,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "week": "2018-08-13",
+          "actual": 243458.0200000004,
+          "forecast": null,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "week": "2018-08-20",
+          "actual": 125412.5000000001,
+          "forecast": null,
+          "lower": null,
+          "upper": null
+        },
+        {
+          "week": "2018-08-27",
+          "actual": null,
+          "forecast": 230140.51751636,
+          "lower": 191001.958382795,
+          "upper": 269279.076649925
+        },
+        {
+          "week": "2018-09-03",
+          "actual": null,
+          "forecast": 231103.40695211,
+          "lower": 191964.847818545,
+          "upper": 270241.9660856751
+        },
+        {
+          "week": "2018-09-10",
+          "actual": null,
+          "forecast": 232049.2503907521,
+          "lower": 192910.6912571871,
+          "upper": 271187.8095243172
+        },
+        {
+          "week": "2018-09-17",
+          "actual": null,
+          "forecast": 232978.3495969612,
+          "lower": 193839.7904633961,
+          "upper": 272116.9087305262
+        },
+        {
+          "week": "2018-09-24",
+          "actual": null,
+          "forecast": 233891.0009932826,
+          "lower": 194752.4418597176,
+          "upper": 273029.5601268476
+        },
+        {
+          "week": "2018-10-01",
+          "actual": null,
+          "forecast": 234787.4957547043,
+          "lower": 195648.9366211393,
+          "upper": 273926.0548882694
+        },
+        {
+          "week": "2018-10-08",
+          "actual": null,
+          "forecast": 235668.1199015539,
+          "lower": 196529.5607679889,
+          "upper": 274806.6790351189
+        },
+        {
+          "week": "2018-10-15",
+          "actual": null,
+          "forecast": 236533.1543907512,
+          "lower": 197394.5952571862,
+          "upper": 275671.7135243162
+        }
+      ],
+      "callout": "Measured coverage is 37.5%; the planning range is calibrated on earlier forecast errors.",
+      "query": "-- Source coverage is separate from outcome maturity. Every day must meet the fixed count floor.\nWITH amounts AS (SELECT purchase_date AS date,count(*) placed_orders,sum(delivered_gmv) delivered_gmv\n FROM metric_orders GROUP BY 1), weekly AS (\n SELECT date_trunc('week', d.date)::DATE AS week,\n bool_and(d.delivery_observed) fully_observed,count(*)=7 calendar_complete,\n min(coalesce(a.placed_orders,0)) minimum_daily_orders,sum(coalesce(a.placed_orders,0)) placed_orders,\n sum(coalesce(a.delivered_gmv,0)) observed_gmv\n FROM dim_date d LEFT JOIN amounts a USING(date) GROUP BY 1), flags AS (\n SELECT *,fully_observed AND calendar_complete AND minimum_daily_orders>=10 comparable\n FROM weekly)\nSELECT week::VARCHAR AS week,CASE WHEN comparable THEN observed_gmv END delivered_gmv,\n CASE WHEN fully_observed THEN observed_gmv END observed_gmv,placed_orders,minimum_daily_orders,\n NOT fully_observed censored,minimum_daily_orders<10 source_sparse,calendar_complete,comparable,\n CASE WHEN NOT fully_observed THEN 'delivery_censored' WHEN NOT calendar_complete THEN 'partial_calendar'\n WHEN minimum_daily_orders<10 THEN 'sparse_source_coverage' ELSE 'comparable' END comparability_reason\nFROM flags ORDER BY week\n",
+      "unit": "BRL",
+      "source_backend": "real_olist",
+      "as_of": "2018-10-17"
+    },
+    {
+      "id": "forecast-comparison",
+      "title": "Which method earns its complexity?",
+      "type": "bar",
+      "x": "model",
+      "series": [
+        {
+          "key": "wape",
+          "label": "Mean WAPE"
+        }
+      ],
+      "data": [
+        {
+          "model": "naive",
+          "wape": 0.1352260445,
+          "wape_std": 0.0816600992,
+          "mase": 1.1680638965,
+          "mase_std": 0.7458293721,
+          "selected_on_early_folds": false
+        },
+        {
+          "model": "ets",
+          "wape": 0.1486629318,
+          "wape_std": 0.1099659453,
+          "mase": 1.2733575884,
+          "mase_std": 0.9697495391,
+          "selected_on_early_folds": true
+        },
+        {
+          "model": "moving_average",
+          "wape": 0.1622116919,
+          "wape_std": 0.097898767,
+          "mase": 1.4036782756,
+          "mase_std": 0.8868313133,
+          "selected_on_early_folds": false
+        },
+        {
+          "model": "lightgbm",
+          "wape": 0.1698912269,
+          "wape_std": 0.1156649718,
+          "mase": 1.4791709058,
+          "mase_std": 1.0433357394,
+          "selected_on_early_folds": false
+        },
+        {
+          "model": "seasonal_naive",
+          "wape": 0.5746179768,
+          "wape_std": 0.1196797883,
+          "mase": 4.9784255726,
+          "mase_std": 1.1623625874,
+          "selected_on_early_folds": false
+        }
+      ],
+      "callout": "ets is selected using only the early folds; lower WAPE is better.",
+      "query": "-- Source query. Model or chart transformation: Backtest: packages/questions/q05_forecast.py\n-- Source coverage is separate from outcome maturity. Every day must meet the fixed count floor.\nWITH amounts AS (SELECT purchase_date AS date,count(*) placed_orders,sum(delivered_gmv) delivered_gmv\n FROM metric_orders GROUP BY 1), weekly AS (\n SELECT date_trunc('week', d.date)::DATE AS week,\n bool_and(d.delivery_observed) fully_observed,count(*)=7 calendar_complete,\n min(coalesce(a.placed_orders,0)) minimum_daily_orders,sum(coalesce(a.placed_orders,0)) placed_orders,\n sum(coalesce(a.delivered_gmv,0)) observed_gmv\n FROM dim_date d LEFT JOIN amounts a USING(date) GROUP BY 1), flags AS (\n SELECT *,fully_observed AND calendar_complete AND minimum_daily_orders>=10 comparable\n FROM weekly)\nSELECT week::VARCHAR AS week,CASE WHEN comparable THEN observed_gmv END delivered_gmv,\n CASE WHEN fully_observed THEN observed_gmv END observed_gmv,placed_orders,minimum_daily_orders,\n NOT fully_observed censored,minimum_daily_orders<10 source_sparse,calendar_complete,comparable,\n CASE WHEN NOT fully_observed THEN 'delivery_censored' WHEN NOT calendar_complete THEN 'partial_calendar'\n WHEN minimum_daily_orders<10 THEN 'sparse_source_coverage' ELSE 'comparable' END comparability_reason\nFROM flags ORDER BY week\n",
+      "unit": "percent",
+      "transformation": "Backtest: packages/questions/q05_forecast.py",
+      "source_backend": "real_olist",
+      "as_of": "2018-10-17"
+    }
+  ],
+  "query": "-- Source coverage is separate from outcome maturity. Every day must meet the fixed count floor.\nWITH amounts AS (SELECT purchase_date AS date,count(*) placed_orders,sum(delivered_gmv) delivered_gmv\n FROM metric_orders GROUP BY 1), weekly AS (\n SELECT date_trunc('week', d.date)::DATE AS week,\n bool_and(d.delivery_observed) fully_observed,count(*)=7 calendar_complete,\n min(coalesce(a.placed_orders,0)) minimum_daily_orders,sum(coalesce(a.placed_orders,0)) placed_orders,\n sum(coalesce(a.delivered_gmv,0)) observed_gmv\n FROM dim_date d LEFT JOIN amounts a USING(date) GROUP BY 1), flags AS (\n SELECT *,fully_observed AND calendar_complete AND minimum_daily_orders>=10 comparable\n FROM weekly)\nSELECT week::VARCHAR AS week,CASE WHEN comparable THEN observed_gmv END delivered_gmv,\n CASE WHEN fully_observed THEN observed_gmv END observed_gmv,placed_orders,minimum_daily_orders,\n NOT fully_observed censored,minimum_daily_orders<10 source_sparse,calendar_complete,comparable,\n CASE WHEN NOT fully_observed THEN 'delivery_censored' WHEN NOT calendar_complete THEN 'partial_calendar'\n WHEN minimum_daily_orders<10 THEN 'sparse_source_coverage' ELSE 'comparable' END comparability_reason\nFROM flags ORDER BY week\n",
+  "metrics": {
+    "winner": "ets",
+    "wape": 0.1486629318341568,
+    "interval_coverage": 0.375,
+    "nominal_coverage": 0.9,
+    "interval_half_width": 39138.559133565024,
+    "folds": 8,
+    "horizon_weeks": 8,
+    "eligible_weeks": 84,
+    "excluded_censored_weeks": 7,
+    "excluded_source_sparse_weeks": 21,
+    "minimum_daily_source_orders": 10,
+    "selection_folds": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "coverage_folds": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "seasonal_beats_naive_some_fold": false,
+    "orders_winner": "ets",
+    "next_eight_weeks_gmv": 1867151.2954964754
+  },
+  "tables": [
+    {
+      "title": "Forecast comparison",
+      "columns": [
+        "model",
+        "wape",
+        "wape_std",
+        "mase",
+        "mase_std",
+        "selected_on_early_folds"
+      ],
+      "rows": [
+        {
+          "model": "naive",
+          "wape": 0.1352260445,
+          "wape_std": 0.0816600992,
+          "mase": 1.1680638965,
+          "mase_std": 0.7458293721,
+          "selected_on_early_folds": false
+        },
+        {
+          "model": "ets",
+          "wape": 0.1486629318,
+          "wape_std": 0.1099659453,
+          "mase": 1.2733575884,
+          "mase_std": 0.9697495391,
+          "selected_on_early_folds": true
+        },
+        {
+          "model": "moving_average",
+          "wape": 0.1622116919,
+          "wape_std": 0.097898767,
+          "mase": 1.4036782756,
+          "mase_std": 0.8868313133,
+          "selected_on_early_folds": false
+        },
+        {
+          "model": "lightgbm",
+          "wape": 0.1698912269,
+          "wape_std": 0.1156649718,
+          "mase": 1.4791709058,
+          "mase_std": 1.0433357394,
+          "selected_on_early_folds": false
+        },
+        {
+          "model": "seasonal_naive",
+          "wape": 0.5746179768,
+          "wape_std": 0.1196797883,
+          "mase": 4.9784255726,
+          "mase_std": 1.1623625874,
+          "selected_on_early_folds": false
+        }
+      ]
+    },
+    {
+      "title": "All rolling folds",
+      "columns": [
+        "model",
+        "fold",
+        "train_weeks",
+        "wape",
+        "mase"
+      ],
+      "rows": [
+        {
+          "model": "naive",
+          "fold": 1,
+          "train_weeks": 52,
+          "wape": 0.1399470904,
+          "mase": 1.1228416811
+        },
+        {
+          "model": "seasonal_naive",
+          "fold": 1,
+          "train_weeks": 52,
+          "wape": 0.7284609972,
+          "mase": 5.8446829329
+        },
+        {
+          "model": "moving_average",
+          "fold": 1,
+          "train_weeks": 52,
+          "wape": 0.220928857,
+          "mase": 1.7725851143
+        },
+        {
+          "model": "ets",
+          "fold": 1,
+          "train_weeks": 52,
+          "wape": 0.0478226013,
+          "mase": 0.3836965092
+        },
+        {
+          "model": "lightgbm",
+          "fold": 1,
+          "train_weeks": 52,
+          "wape": 0.0402661431,
+          "mase": 0.3230685518
+        },
+        {
+          "model": "naive",
+          "fold": 2,
+          "train_weeks": 56,
+          "wape": 0.1058270434,
+          "mase": 0.9450124383
+        },
+        {
+          "model": "seasonal_naive",
+          "fold": 2,
+          "train_weeks": 56,
+          "wape": 0.731261291,
+          "mase": 6.530003991
+        },
+        {
+          "model": "moving_average",
+          "fold": 2,
+          "train_weeks": 56,
+          "wape": 0.0966765403,
+          "mase": 0.8633004395
+        },
+        {
+          "model": "ets",
+          "fold": 2,
+          "train_weeks": 56,
+          "wape": 0.0805919704,
+          "mase": 0.7196687352
+        },
+        {
+          "model": "lightgbm",
+          "fold": 2,
+          "train_weeks": 56,
+          "wape": 0.1377139848,
+          "mase": 1.2297558769
+        },
+        {
+          "model": "naive",
+          "fold": 3,
+          "train_weeks": 60,
+          "wape": 0.0424086881,
+          "mase": 0.3687025108
+        },
+        {
+          "model": "seasonal_naive",
+          "fold": 3,
+          "train_weeks": 60,
+          "wape": 0.5916464933,
+          "mase": 5.1437938159
+        },
+        {
+          "model": "moving_average",
+          "fold": 3,
+          "train_weeks": 60,
+          "wape": 0.0424086881,
+          "mase": 0.3687025108
+        },
+        {
+          "model": "ets",
+          "fold": 3,
+          "train_weeks": 60,
+          "wape": 0.0540356811,
+          "mase": 0.4697879657
+        },
+        {
+          "model": "lightgbm",
+          "fold": 3,
+          "train_weeks": 60,
+          "wape": 0.0817379441,
+          "mase": 0.7106323393
+        },
+        {
+          "model": "naive",
+          "fold": 4,
+          "train_weeks": 64,
+          "wape": 0.0415027538,
+          "mase": 0.3979862606
+        },
+        {
+          "model": "seasonal_naive",
+          "fold": 4,
+          "train_weeks": 64,
+          "wape": 0.6513806876,
+          "mase": 6.2463461002
+        },
+        {
+          "model": "moving_average",
+          "fold": 4,
+          "train_weeks": 64,
+          "wape": 0.0775503657,
+          "mase": 0.7436610163
+        },
+        {
+          "model": "ets",
+          "fold": 4,
+          "train_weeks": 64,
+          "wape": 0.0130942492,
+          "mase": 0.1255659158
+        },
+        {
+          "model": "lightgbm",
+          "fold": 4,
+          "train_weeks": 64,
+          "wape": 0.0829949454,
+          "mase": 0.7958712373
+        },
+        {
+          "model": "naive",
+          "fold": 5,
+          "train_weeks": 68,
+          "wape": 0.2689991142,
+          "mase": 2.5102854997
+        },
+        {
+          "model": "seasonal_naive",
+          "fold": 5,
+          "train_weeks": 68,
+          "wape": 0.4708138912,
+          "mase": 4.3936103202
+        },
+        {
+          "model": "moving_average",
+          "fold": 5,
+          "train_weeks": 68,
+          "wape": 0.2689991142,
+          "mase": 2.5102854997
+        },
+        {
+          "model": "ets",
+          "fold": 5,
+          "train_weeks": 68,
+          "wape": 0.280332724,
+          "mase": 2.6160501467
+        },
+        {
+          "model": "lightgbm",
+          "fold": 5,
+          "train_weeks": 68,
+          "wape": 0.2689991142,
+          "mase": 2.5102854997
+        },
+        {
+          "model": "naive",
+          "fold": 6,
+          "train_weeks": 72,
+          "wape": 0.0861426854,
+          "mase": 0.6752982005
+        },
+        {
+          "model": "seasonal_naive",
+          "fold": 6,
+          "train_weeks": 72,
+          "wape": 0.5178122278,
+          "mase": 4.0592844769
+        },
+        {
+          "model": "moving_average",
+          "fold": 6,
+          "train_weeks": 72,
+          "wape": 0.0929120248,
+          "mase": 0.7283650708
+        },
+        {
+          "model": "ets",
+          "fold": 6,
+          "train_weeks": 72,
+          "wape": 0.215540588,
+          "mase": 1.6896869486
+        },
+        {
+          "model": "lightgbm",
+          "fold": 6,
+          "train_weeks": 72,
+          "wape": 0.1198822252,
+          "mase": 0.9397925148
+        },
+        {
+          "model": "naive",
+          "fold": 7,
+          "train_weeks": 76,
+          "wape": 0.1920211172,
+          "mase": 1.4655550983
+        },
+        {
+          "model": "seasonal_naive",
+          "fold": 7,
+          "train_weeks": 76,
+          "wape": 0.4197211945,
+          "mase": 3.203421297
+        },
+        {
+          "model": "moving_average",
+          "fold": 7,
+          "train_weeks": 76,
+          "wape": 0.1920211172,
+          "mase": 1.4655550983
+        },
+        {
+          "model": "ets",
+          "fold": 7,
+          "train_weeks": 76,
+          "wape": 0.2317631164,
+          "mase": 1.7688763705
+        },
+        {
+          "model": "lightgbm",
+          "fold": 7,
+          "train_weeks": 76,
+          "wape": 0.2556104926,
+          "mase": 1.9508857464
+        },
+        {
+          "model": "naive",
+          "fold": 8,
+          "train_weeks": 80,
+          "wape": 0.2049598639,
+          "mase": 1.8588294829
+        },
+        {
+          "model": "seasonal_naive",
+          "fold": 8,
+          "train_weeks": 80,
+          "wape": 0.485847032,
+          "mase": 4.4062616468
+        },
+        {
+          "model": "moving_average",
+          "fold": 8,
+          "train_weeks": 80,
+          "wape": 0.3061968279,
+          "mase": 2.7769714547
+        },
+        {
+          "model": "ets",
+          "fold": 8,
+          "train_weeks": 80,
+          "wape": 0.2661225242,
+          "mase": 2.4135281154
+        },
+        {
+          "model": "lightgbm",
+          "fold": 8,
+          "train_weeks": 80,
+          "wape": 0.3719249655,
+          "mase": 3.37307548
+        }
+      ]
+    },
+    {
+      "title": "Heldout coverage observations",
+      "columns": [
+        "model",
+        "fold",
+        "position",
+        "actual",
+        "prediction",
+        "absolute_error"
+      ],
+      "rows": [
+        {
+          "model": "ets",
+          "fold": 5,
+          "position": 68,
+          "actual": 289594.7800000004,
+          "prediction": 239344.2974065093,
+          "absolute_error": 50250.4825934911
+        },
+        {
+          "model": "ets",
+          "fold": 5,
+          "position": 69,
+          "actual": 255109.0800000004,
+          "prediction": 241789.2498523417,
+          "absolute_error": 13319.8301476588
+        },
+        {
+          "model": "ets",
+          "fold": 5,
+          "position": 70,
+          "actual": 132510.93,
+          "prediction": 244221.6471762547,
+          "absolute_error": 111710.7171762547
+        },
+        {
+          "model": "ets",
+          "fold": 5,
+          "position": 71,
+          "actual": 181263.1300000002,
+          "prediction": 246641.5538502944,
+          "absolute_error": 65378.4238502941
+        },
+        {
+          "model": "ets",
+          "fold": 6,
+          "position": 72,
+          "actual": 202470.6500000004,
+          "prediction": 238183.5855396176,
+          "absolute_error": 35712.9355396173
+        },
+        {
+          "model": "ets",
+          "fold": 6,
+          "position": 73,
+          "actual": 218937.6000000003,
+          "prediction": 240140.6037103309,
+          "absolute_error": 21203.0037103306
+        },
+        {
+          "model": "ets",
+          "fold": 6,
+          "position": 74,
+          "actual": 190085.0700000002,
+          "prediction": 242080.3235306792,
+          "absolute_error": 51995.253530679
+        },
+        {
+          "model": "ets",
+          "fold": 6,
+          "position": 75,
+          "actual": 181904.6300000002,
+          "prediction": 244002.8979031393,
+          "absolute_error": 62098.2679031391
+        },
+        {
+          "model": "ets",
+          "fold": 7,
+          "position": 76,
+          "actual": 154236.0200000001,
+          "prediction": 232408.5560198067,
+          "absolute_error": 78172.5360198065
+        },
+        {
+          "model": "ets",
+          "fold": 7,
+          "position": 77,
+          "actual": 153465.3700000001,
+          "prediction": 233845.8482879339,
+          "absolute_error": 80380.4782879338
+        },
+        {
+          "model": "ets",
+          "fold": 7,
+          "position": 78,
+          "actual": 217457.2000000004,
+          "prediction": 235263.8343759481,
+          "absolute_error": 17806.6343759477
+        },
+        {
+          "model": "ets",
+          "fold": 7,
+          "position": 79,
+          "actual": 236498.4200000003,
+          "prediction": 236662.7736107786,
+          "absolute_error": 164.3536107784
+        },
+        {
+          "model": "ets",
+          "fold": 8,
+          "position": 80,
+          "actual": 271314.4400000006,
+          "prediction": 208639.6378515047,
+          "absolute_error": 62674.8021484959
+        },
+        {
+          "model": "ets",
+          "fold": 8,
+          "position": 81,
+          "actual": 270236.8000000004,
+          "prediction": 209457.2279590338,
+          "absolute_error": 60779.5720409666
+        },
+        {
+          "model": "ets",
+          "fold": 8,
+          "position": 82,
+          "actual": 243458.0200000004,
+          "prediction": 210257.7665210525,
+          "absolute_error": 33200.2534789479
+        },
+        {
+          "model": "ets",
+          "fold": 8,
+          "position": 83,
+          "actual": 125412.5000000001,
+          "prediction": 211041.6091622211,
+          "absolute_error": 85629.109162221
+        }
+      ]
+    },
+    {
+      "title": "Order forecast comparison",
+      "columns": [
+        "model",
+        "wape",
+        "wape_std",
+        "mase",
+        "mase_std"
+      ],
+      "rows": [
+        {
+          "model": "ets",
+          "wape": 0.159510868,
+          "wape_std": 0.0995941092,
+          "mase": 1.4990925753,
+          "mase_std": 0.91330879
+        },
+        {
+          "model": "lightgbm",
+          "wape": 0.1785664307,
+          "wape_std": 0.1171802735,
+          "mase": 1.6836483952,
+          "mase_std": 1.0867739712
+        },
+        {
+          "model": "moving_average",
+          "wape": 0.1588636116,
+          "wape_std": 0.1136906539,
+          "mase": 1.519546649,
+          "mase_std": 1.0970952785
+        },
+        {
+          "model": "naive",
+          "wape": 0.1599009838,
+          "wape_std": 0.0977506412,
+          "mase": 1.5043048548,
+          "mase_std": 0.8896386858
+        },
+        {
+          "model": "seasonal_naive",
+          "wape": 0.5541058823,
+          "wape_std": 0.1535391387,
+          "mase": 5.3884011158,
+          "mase_std": 1.7239790954
+        }
+      ]
+    },
+    {
+      "title": "Order forecast",
+      "columns": [
+        "week",
+        "orders_forecast"
+      ],
+      "rows": [
+        {
+          "week": "2018-08-27",
+          "orders_forecast": 1201.9738570262
+        },
+        {
+          "week": "2018-09-03",
+          "orders_forecast": 1204.5862478063
+        },
+        {
+          "week": "2018-09-10",
+          "orders_forecast": 1207.1159448112
+        },
+        {
+          "week": "2018-09-17",
+          "orders_forecast": 1209.5655656663
+        },
+        {
+          "week": "2018-09-24",
+          "orders_forecast": 1211.9376451376
+        },
+        {
+          "week": "2018-10-01",
+          "orders_forecast": 1214.2346377545
+        },
+        {
+          "week": "2018-10-08",
+          "orders_forecast": 1216.4589203493
+        },
+        {
+          "week": "2018-10-15",
+          "orders_forecast": 1218.6127945175
+        }
+      ]
+    }
+  ],
+  "source": {
+    "backend": "real_olist",
+    "as_of": "2018-10-17"
+  }
+}

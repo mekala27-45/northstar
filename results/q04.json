@@ -1,0 +1,868 @@
+{
+  "id": 4,
+  "slug": "experience",
+  "title": "Why are customers unhappy?",
+  "answer": "Late delivery is associated with -1.99 review stars after weighting; Portuguese text predicts the exact star rating with heldout macro F1 0.424.",
+  "method": "A multivariate linear review model includes lateness, freight ratio, category, seller, payment type, installments, item value and distance. Intervals cluster by seller; coefficient comparisons use Benjamini-Hochberg adjustment. Propensity weighting uses pre-delivery variables with clipped overlap weights. The text classifier deduplicates exact comments, trains on early reviews, and evaluates later reviews. NMF topics use only low-score comments and retain their discovered terms.",
+  "limitations": [
+    "The weighted difference is observational and cannot establish that lateness causes lower ratings; unmeasured product quality can confound it.",
+    "The bootstrap samples orders rather than seller clusters, so its interval can understate dependence. Frequent sellers are controlled separately; remaining seller IDs share an other category.",
+    "English glosses are verified term glossaries, not full translations. Multilingual weights and BERTopic embeddings are unavailable; the scored path is offline TF-IDF.",
+    "A randomized delivery intervention targeting a 0.15-star effect would need approximately 1,154 orders per arm under the stated variance and normal approximation. The external readout calculator was not available."
+  ],
+  "north_star_link": "Better delivery and product experiences can protect future purchases and delivered value.",
+  "charts": [
+    {
+      "id": "review-drivers",
+      "title": "Which review associations survive adjustment?",
+      "type": "bar",
+      "x": "feature",
+      "series": [
+        {
+          "key": "coefficient",
+          "label": "Adjusted coefficient"
+        }
+      ],
+      "data": [
+        {
+          "feature": "is_late",
+          "coefficient": -2.0009598245,
+          "lower": -2.0504342631,
+          "upper": -1.9514853859,
+          "p_value": 0.0,
+          "bh_adjusted_p": 0.0
+        },
+        {
+          "feature": "freight_ratio",
+          "coefficient": -0.2641165141,
+          "lower": -0.3490575097,
+          "upper": -0.1791755185,
+          "p_value": 1.1e-09,
+          "bh_adjusted_p": 6e-09
+        },
+        {
+          "feature": "installments",
+          "coefficient": -0.0029498873,
+          "lower": -0.0064400638,
+          "upper": 0.0005402892,
+          "p_value": 0.0976092708,
+          "bh_adjusted_p": 0.1533859969
+        },
+        {
+          "feature": "log_item_value",
+          "coefficient": -0.1140400304,
+          "lower": -0.1401454764,
+          "upper": -0.0879345844,
+          "p_value": 1.109437513e-17,
+          "bh_adjusted_p": 1.016984387e-16
+        },
+        {
+          "feature": "log_distance",
+          "coefficient": -0.0145958656,
+          "lower": -0.0222901827,
+          "upper": -0.0069015486,
+          "p_value": 0.0002008166,
+          "bh_adjusted_p": 0.0006497007
+        }
+      ],
+      "callout": "The lateness coefficient is -2.00 stars, with seller-clustered intervals in the table.",
+      "query": "-- Each order contributes one review outcome after its review observation window.\nSELECT order_id,purchase_timestamp,seller_id,category,payment_type,installments,\nitem_value,freight_value,distance_km,weight_g,customer_state,seller_state,\nis_late::INT is_late,review_score,review_text\nFROM metric_orders WHERE delivered_order AND review_observed AND review_score IS NOT NULL\nORDER BY purchase_timestamp,order_id\n",
+      "unit": "number",
+      "source_backend": "real_olist",
+      "as_of": "2018-10-17"
+    },
+    {
+      "id": "sentiment-scorecard",
+      "title": "Does review text predict star ratings beyond a majority guess?",
+      "type": "bar",
+      "x": "path",
+      "series": [
+        {
+          "key": "accuracy",
+          "label": "Accuracy"
+        },
+        {
+          "key": "macro_f1",
+          "label": "Macro F1"
+        }
+      ],
+      "data": [
+        {
+          "path": "majority_star",
+          "status": "measured",
+          "accuracy": 0.5251553714,
+          "macro_f1": 0.1377316387,
+          "holdout_reviews": 6758
+        },
+        {
+          "path": "tfidf_logistic",
+          "status": "measured",
+          "accuracy": 0.6885173128,
+          "macro_f1": 0.4244632452,
+          "holdout_reviews": 6758
+        }
+      ],
+      "callout": "Heldout macro F1 is 0.424 for the exact-star text classifier.",
+      "query": "-- Source query. Model or chart transformation: Text split and evaluation: packages/questions/q04_experience.py\n-- Each order contributes one review outcome after its review observation window.\nSELECT order_id,purchase_timestamp,seller_id,category,payment_type,installments,\nitem_value,freight_value,distance_km,weight_g,customer_state,seller_state,\nis_late::INT is_late,review_score,review_text\nFROM metric_orders WHERE delivered_order AND review_observed AND review_score IS NOT NULL\nORDER BY purchase_timestamp,order_id\n",
+      "unit": "percent",
+      "transformation": "Text split and evaluation: packages/questions/q04_experience.py",
+      "source_backend": "real_olist",
+      "as_of": "2018-10-17"
+    },
+    {
+      "id": "review-confusion",
+      "title": "Where does the text classifier confuse ratings?",
+      "type": "heatmap",
+      "x": "actual_star",
+      "series": [
+        {
+          "key": "predicted_1",
+          "label": "predicted 1"
+        },
+        {
+          "key": "predicted_2",
+          "label": "predicted 2"
+        },
+        {
+          "key": "predicted_3",
+          "label": "predicted 3"
+        },
+        {
+          "key": "predicted_4",
+          "label": "predicted 4"
+        },
+        {
+          "key": "predicted_5",
+          "label": "predicted 5"
+        }
+      ],
+      "data": [
+        {
+          "actual_star": 1,
+          "predicted_1": 1059,
+          "predicted_2": 28,
+          "predicted_3": 73,
+          "predicted_4": 24,
+          "predicted_5": 53
+        },
+        {
+          "actual_star": 2,
+          "predicted_1": 253,
+          "predicted_2": 16,
+          "predicted_3": 48,
+          "predicted_4": 30,
+          "predicted_5": 28
+        },
+        {
+          "actual_star": 3,
+          "predicted_1": 247,
+          "predicted_2": 18,
+          "predicted_3": 110,
+          "predicted_4": 98,
+          "predicted_5": 144
+        },
+        {
+          "actual_star": 4,
+          "predicted_1": 87,
+          "predicted_2": 5,
+          "predicted_3": 95,
+          "predicted_4": 187,
+          "predicted_5": 606
+        },
+        {
+          "actual_star": 5,
+          "predicted_1": 86,
+          "predicted_2": 7,
+          "predicted_3": 38,
+          "predicted_4": 137,
+          "predicted_5": 3281
+        }
+      ],
+      "callout": "The confusion matrix scores 6,758 later, distinct review comments.",
+      "query": "-- Source query. Model or chart transformation: Heldout confusion_matrix over actual star labels\n-- Each order contributes one review outcome after its review observation window.\nSELECT order_id,purchase_timestamp,seller_id,category,payment_type,installments,\nitem_value,freight_value,distance_km,weight_g,customer_state,seller_state,\nis_late::INT is_late,review_score,review_text\nFROM metric_orders WHERE delivered_order AND review_observed AND review_score IS NOT NULL\nORDER BY purchase_timestamp,order_id\n",
+      "unit": "number",
+      "transformation": "Heldout confusion_matrix over actual star labels",
+      "source_backend": "real_olist",
+      "as_of": "2018-10-17"
+    }
+  ],
+  "query": "-- Each order contributes one review outcome after its review observation window.\nSELECT order_id,purchase_timestamp,seller_id,category,payment_type,installments,\nitem_value,freight_value,distance_km,weight_g,customer_state,seller_state,\nis_late::INT is_late,review_score,review_text\nFROM metric_orders WHERE delivered_order AND review_observed AND review_score IS NOT NULL\nORDER BY purchase_timestamp,order_id\n",
+  "metrics": {
+    "adjusted_comparison": {
+      "naive_difference": -2.0218469249957582,
+      "adjusted_difference": -1.9910159167812265,
+      "lower": -2.0359406904237645,
+      "upper": -1.953758036451647,
+      "propensity_clipped_share": 0.19830178291619024,
+      "experimental_mde_stars": 0.15,
+      "randomized_experiment_orders_per_arm": 1154,
+      "alpha": 0.05,
+      "power": 0.8,
+      "readout_calculator": "Unavailable in this workspace; normal-approximation power formula is implemented locally."
+    },
+    "sentiment_path": "tfidf_logistic",
+    "sentiment_accuracy": 0.6885173128144422,
+    "sentiment_macro_f1": 0.42446324523664575,
+    "review_model_r_squared": 0.16744196704861658,
+    "review_orders": 94452,
+    "text_train_reviews": 27031,
+    "text_test_reviews": 6758,
+    "topics_path": "NMF",
+    "multilingual_status": "unavailable",
+    "bertopic_status": "unavailable"
+  },
+  "tables": [
+    {
+      "title": "Review driver coefficients and intervals",
+      "columns": [
+        "feature",
+        "coefficient",
+        "lower",
+        "upper",
+        "p_value",
+        "bh_adjusted_p"
+      ],
+      "rows": [
+        {
+          "feature": "const",
+          "coefficient": 4.9528166095,
+          "lower": 4.7993606779,
+          "upper": 5.1062725411,
+          "p_value": 0.0,
+          "bh_adjusted_p": 0.0
+        },
+        {
+          "feature": "is_late",
+          "coefficient": -2.0009598245,
+          "lower": -2.0504342631,
+          "upper": -1.9514853859,
+          "p_value": 0.0,
+          "bh_adjusted_p": 0.0
+        },
+        {
+          "feature": "freight_ratio",
+          "coefficient": -0.2641165141,
+          "lower": -0.3490575097,
+          "upper": -0.1791755185,
+          "p_value": 1.1e-09,
+          "bh_adjusted_p": 6e-09
+        },
+        {
+          "feature": "installments",
+          "coefficient": -0.0029498873,
+          "lower": -0.0064400638,
+          "upper": 0.0005402892,
+          "p_value": 0.0976092708,
+          "bh_adjusted_p": 0.1533859969
+        },
+        {
+          "feature": "log_item_value",
+          "coefficient": -0.1140400304,
+          "lower": -0.1401454764,
+          "upper": -0.0879345844,
+          "p_value": 1.109437513e-17,
+          "bh_adjusted_p": 1.016984387e-16
+        },
+        {
+          "feature": "log_distance",
+          "coefficient": -0.0145958656,
+          "lower": -0.0222901827,
+          "upper": -0.0069015486,
+          "p_value": 0.0002008166,
+          "bh_adjusted_p": 0.0006497007
+        },
+        {
+          "feature": "category_baby",
+          "coefficient": -0.0319869088,
+          "lower": -0.1444558921,
+          "upper": 0.0804820746,
+          "p_value": 0.5772360797,
+          "bh_adjusted_p": 0.6710368682
+        },
+        {
+          "feature": "category_bed_bath_table",
+          "coefficient": -0.1129369962,
+          "lower": -0.2001737168,
+          "upper": -0.0257002757,
+          "p_value": 0.0111686619,
+          "bh_adjusted_p": 0.0255948502
+        },
+        {
+          "feature": "category_computers_accessories",
+          "coefficient": -0.1138053472,
+          "lower": -0.2173417379,
+          "upper": -0.0102689564,
+          "p_value": 0.0312121607,
+          "bh_adjusted_p": 0.0635803273
+        },
+        {
+          "feature": "category_cool_stuff",
+          "coefficient": 0.0310459663,
+          "lower": -0.0610544583,
+          "upper": 0.123146391,
+          "p_value": 0.5088170837,
+          "bh_adjusted_p": 0.6083682523
+        },
+        {
+          "feature": "category_electronics",
+          "coefficient": -0.0579129272,
+          "lower": -0.1560427902,
+          "upper": 0.0402169358,
+          "p_value": 0.2473931209,
+          "bh_adjusted_p": 0.3401655412
+        },
+        {
+          "feature": "category_furniture_decor",
+          "coefficient": -0.065614408,
+          "lower": -0.1478202732,
+          "upper": 0.0165914572,
+          "p_value": 0.1177264555,
+          "bh_adjusted_p": 0.1749987852
+        },
+        {
+          "feature": "category_garden_tools",
+          "coefficient": 0.004740676,
+          "lower": -0.094078991,
+          "upper": 0.103560343,
+          "p_value": 0.9250890159,
+          "bh_adjusted_p": 0.9308640858
+        },
+        {
+          "feature": "category_health_beauty",
+          "coefficient": 0.0810680187,
+          "lower": 0.0064184775,
+          "upper": 0.1557175599,
+          "p_value": 0.0332969276,
+          "bh_adjusted_p": 0.0654046791
+        },
+        {
+          "feature": "category_housewares",
+          "coefficient": -0.0033598302,
+          "lower": -0.0792625304,
+          "upper": 0.07254287,
+          "p_value": 0.9308640858,
+          "bh_adjusted_p": 0.9308640858
+        },
+        {
+          "feature": "category_other",
+          "coefficient": 0.033699428,
+          "lower": -0.0358604855,
+          "upper": 0.1032593414,
+          "p_value": 0.3423479027,
+          "bh_adjusted_p": 0.4378868523
+        },
+        {
+          "feature": "category_perfumery",
+          "coefficient": 0.1074233568,
+          "lower": -0.0103807473,
+          "upper": 0.225227461,
+          "p_value": 0.0738963709,
+          "bh_adjusted_p": 0.1270093875
+        },
+        {
+          "feature": "category_sports_leisure",
+          "coefficient": 0.0457019933,
+          "lower": -0.0266091329,
+          "upper": 0.1180131196,
+          "p_value": 0.21544397,
+          "bh_adjusted_p": 0.3038312397
+        },
+        {
+          "feature": "category_telephony",
+          "coefficient": -0.1353100168,
+          "lower": -0.2127535751,
+          "upper": -0.0578664586,
+          "p_value": 0.000616011,
+          "bh_adjusted_p": 0.0017831898
+        },
+        {
+          "feature": "category_toys",
+          "coefficient": 0.034398746,
+          "lower": -0.0641968081,
+          "upper": 0.1329943002,
+          "p_value": 0.4940972172,
+          "bh_adjusted_p": 0.6038965988
+        },
+        {
+          "feature": "category_watches_gifts",
+          "coefficient": 0.0088431247,
+          "lower": -0.1396804394,
+          "upper": 0.1573666888,
+          "p_value": 0.9071004259,
+          "bh_adjusted_p": 0.9308640858
+        },
+        {
+          "feature": "seller_id_128639473a139ac0f3e5f5ade55873a5",
+          "coefficient": 0.0992146627,
+          "lower": 0.0047487517,
+          "upper": 0.1936805737,
+          "p_value": 0.0395430873,
+          "bh_adjusted_p": 0.07249566
+        },
+        {
+          "feature": "seller_id_16090f2ca825584b5a147ab24aa30c86",
+          "coefficient": -0.1021765115,
+          "lower": -0.1661961587,
+          "upper": -0.0381568644,
+          "p_value": 0.0017591764,
+          "bh_adjusted_p": 0.0046073668
+        },
+        {
+          "feature": "seller_id_1835b56ce799e6a4dc4eddc053f04066",
+          "coefficient": -0.2490709739,
+          "lower": -0.3230442846,
+          "upper": -0.1750976633,
+          "p_value": 0.0,
+          "bh_adjusted_p": 3e-10
+        },
+        {
+          "feature": "seller_id_1f50f920176fa81dab994f9023523100",
+          "coefficient": 0.0474141558,
+          "lower": -0.040294675,
+          "upper": 0.1351229865,
+          "p_value": 0.289358992,
+          "bh_adjusted_p": 0.3881645015
+        },
+        {
+          "feature": "seller_id_391fc6631aebcf3004804e51b40bcf1e",
+          "coefficient": 0.045311651,
+          "lower": 0.0070783169,
+          "upper": 0.0835449851,
+          "p_value": 0.0201887527,
+          "bh_adjusted_p": 0.0427069768
+        },
+        {
+          "feature": "seller_id_3d871de0142ce09b7081e2b9d1733cb1",
+          "coefficient": -0.005737044,
+          "lower": -0.0587670431,
+          "upper": 0.0472929552,
+          "p_value": 0.8320770271,
+          "bh_adjusted_p": 0.880081471
+        },
+        {
+          "feature": "seller_id_46dc3b2cc0980fb8ec44634e21d2718e",
+          "coefficient": 0.1532106519,
+          "lower": 0.0826899028,
+          "upper": 0.2237314011,
+          "p_value": 2.06133e-05,
+          "bh_adjusted_p": 8.72101e-05
+        },
+        {
+          "feature": "seller_id_4869f7a5dfa277a7dca6462dcf3b52b2",
+          "coefficient": 0.1347507371,
+          "lower": 0.0097999886,
+          "upper": 0.2597014856,
+          "p_value": 0.0345421335,
+          "bh_adjusted_p": 0.0655109429
+        },
+        {
+          "feature": "seller_id_4a3ca9315b744ce9f8e9374361493884",
+          "coefficient": -0.09375185,
+          "lower": -0.1574174287,
+          "upper": -0.0300862714,
+          "p_value": 0.0038995043,
+          "bh_adjusted_p": 0.0097487608
+        },
+        {
+          "feature": "seller_id_4e922959ae960d389249c378d1c939f5",
+          "coefficient": -0.1011518286,
+          "lower": -0.1575545677,
+          "upper": -0.0447490894,
+          "p_value": 0.0004398035,
+          "bh_adjusted_p": 0.0013438441
+        },
+        {
+          "feature": "seller_id_53e4c6e0f4312d4d2107a8c9cddf45cd",
+          "coefficient": -0.0476990253,
+          "lower": -0.1047694657,
+          "upper": 0.009371415,
+          "p_value": 0.1013961449,
+          "bh_adjusted_p": 0.1549107769
+        },
+        {
+          "feature": "seller_id_620c87c171fb2a6dd6e8bb4dec959fc6",
+          "coefficient": 0.141957537,
+          "lower": 0.0702568068,
+          "upper": 0.2136582672,
+          "p_value": 0.00010426,
+          "bh_adjusted_p": 0.0003583938
+        },
+        {
+          "feature": "seller_id_6560211a19b47992c3666cc44a7e94c0",
+          "coefficient": -0.2428870782,
+          "lower": -0.3595320139,
+          "upper": -0.1262421425,
+          "p_value": 4.48061e-05,
+          "bh_adjusted_p": 0.0001760239
+        },
+        {
+          "feature": "seller_id_7a67c85e85bb2ce8582c35f2203ad736",
+          "coefficient": 0.10609245,
+          "lower": 0.0286188818,
+          "upper": 0.1835660183,
+          "p_value": 0.0072751814,
+          "bh_adjusted_p": 0.0173971728
+        },
+        {
+          "feature": "seller_id_7c67e1448b00f6e969d365cea6b010ab",
+          "coefficient": -0.5441513387,
+          "lower": -0.5909335219,
+          "upper": -0.4973691555,
+          "p_value": 4.854108841e-115,
+          "bh_adjusted_p": 6.674399656e-114
+        },
+        {
+          "feature": "seller_id_7d13fca15225358621be4086e1eb0964",
+          "coefficient": 0.0351060972,
+          "lower": -0.0911038442,
+          "upper": 0.1613160385,
+          "p_value": 0.5856321759,
+          "bh_adjusted_p": 0.6710368682
+        },
+        {
+          "feature": "seller_id_85d9eb9ddc5d00ca9336a2219c97bb13",
+          "coefficient": 0.0653914002,
+          "lower": -0.0284533939,
+          "upper": 0.1592361942,
+          "p_value": 0.1720299522,
+          "bh_adjusted_p": 0.2489907203
+        },
+        {
+          "feature": "seller_id_8b321bb669392f5163d04c59e235e066",
+          "coefficient": 0.044573717,
+          "lower": -0.0466071545,
+          "upper": 0.1357545884,
+          "p_value": 0.3379985834,
+          "bh_adjusted_p": 0.4378868523
+        },
+        {
+          "feature": "seller_id_955fee9216a65b617aa5c0531780ce60",
+          "coefficient": 0.0270452171,
+          "lower": -0.0038675806,
+          "upper": 0.0579580148,
+          "p_value": 0.0863914782,
+          "bh_adjusted_p": 0.1439857969
+        },
+        {
+          "feature": "seller_id_a1043bafd471dff536d0c462352beb48",
+          "coefficient": 0.2272727169,
+          "lower": 0.1556047915,
+          "upper": 0.2989406423,
+          "p_value": 5e-10,
+          "bh_adjusted_p": 3.1e-09
+        },
+        {
+          "feature": "seller_id_cc419e0650a3c5ba77189a1882b7556a",
+          "coefficient": -0.1400808974,
+          "lower": -0.2085150806,
+          "upper": -0.0716467142,
+          "p_value": 6.0223e-05,
+          "bh_adjusted_p": 0.0002208177
+        },
+        {
+          "feature": "seller_id_cca3071e3e9bb7d12640c9fbe2301306",
+          "coefficient": -0.1721625032,
+          "lower": -0.1988031519,
+          "upper": -0.1455218546,
+          "p_value": 9.116935378e-37,
+          "bh_adjusted_p": 1.002862892e-35
+        },
+        {
+          "feature": "seller_id_d2374cbcbb3ca4ab1086534108cc3ab7",
+          "coefficient": -0.2583909395,
+          "lower": -0.333194685,
+          "upper": -0.183587194,
+          "p_value": 0.0,
+          "bh_adjusted_p": 1e-10
+        },
+        {
+          "feature": "seller_id_d91fb3b7d041e83b64a00a3edfb37e4f",
+          "coefficient": -0.1165128577,
+          "lower": -0.1694980697,
+          "upper": -0.0635276457,
+          "p_value": 1.63328e-05,
+          "bh_adjusted_p": 7.48586e-05
+        },
+        {
+          "feature": "seller_id_da8622b14eb17ae2831f4ac5b9dab84a",
+          "coefficient": 0.1087424481,
+          "lower": 0.0428233139,
+          "upper": 0.1746615822,
+          "p_value": 0.0012240184,
+          "bh_adjusted_p": 0.0033660505
+        },
+        {
+          "feature": "seller_id_e9779976487b77c6d4ac45f75ec7afe9",
+          "coefficient": 0.0057680871,
+          "lower": -0.04513749,
+          "upper": 0.0566736643,
+          "p_value": 0.8242495813,
+          "bh_adjusted_p": 0.880081471
+        },
+        {
+          "feature": "seller_id_ea8482cd71df3c1969d7b9473ff13abc",
+          "coefficient": 0.0100428726,
+          "lower": -0.0577260951,
+          "upper": 0.0778118404,
+          "p_value": 0.7714700557,
+          "bh_adjusted_p": 0.8486170613
+        },
+        {
+          "feature": "seller_id_f8db351d8c4c4c22c6835c19a46f01b0",
+          "coefficient": 0.0427726836,
+          "lower": -0.0078005537,
+          "upper": 0.0933459209,
+          "p_value": 0.0973873626,
+          "bh_adjusted_p": 0.1533859969
+        },
+        {
+          "feature": "seller_id_fa1c13f2614d7b5c4749cbc52fecda94",
+          "coefficient": 0.3689860535,
+          "lower": 0.228514822,
+          "upper": 0.5094572849,
+          "p_value": 2.627e-07,
+          "bh_adjusted_p": 1.3137e-06
+        },
+        {
+          "feature": "seller_id_other",
+          "coefficient": 0.0478546743,
+          "lower": 0.0012443475,
+          "upper": 0.0944650012,
+          "p_value": 0.0441895035,
+          "bh_adjusted_p": 0.078400732
+        },
+        {
+          "feature": "payment_type_credit_card",
+          "coefficient": -0.005578888,
+          "lower": -0.0269437248,
+          "upper": 0.0157859489,
+          "p_value": 0.6087943982,
+          "bh_adjusted_p": 0.683340651
+        },
+        {
+          "feature": "payment_type_debit_card",
+          "coefficient": 0.0281012751,
+          "lower": -0.0330833317,
+          "upper": 0.0892858818,
+          "p_value": 0.3680216176,
+          "bh_adjusted_p": 0.460027022
+        },
+        {
+          "feature": "payment_type_not_defined",
+          "coefficient": -1.4114096401,
+          "lower": -1.4758244998,
+          "upper": -1.3469947803,
+          "p_value": 0.0,
+          "bh_adjusted_p": 0.0
+        },
+        {
+          "feature": "payment_type_voucher",
+          "coefficient": -0.0608973003,
+          "lower": -0.1103757233,
+          "upper": -0.0114188773,
+          "p_value": 0.015852482,
+          "bh_adjusted_p": 0.0348754603
+        }
+      ]
+    },
+    {
+      "title": "Sentiment scorecard by path",
+      "columns": [
+        "path",
+        "status",
+        "accuracy",
+        "macro_f1",
+        "holdout_reviews"
+      ],
+      "rows": [
+        {
+          "path": "majority_star",
+          "status": "measured",
+          "accuracy": 0.5251553714,
+          "macro_f1": 0.1377316387,
+          "holdout_reviews": 6758
+        },
+        {
+          "path": "tfidf_logistic",
+          "status": "measured",
+          "accuracy": 0.6885173128,
+          "macro_f1": 0.4244632452,
+          "holdout_reviews": 6758
+        },
+        {
+          "path": "multilingual_local",
+          "status": "unavailable: no configured local model weights",
+          "accuracy": null,
+          "macro_f1": null,
+          "holdout_reviews": 0
+        }
+      ]
+    },
+    {
+      "title": "Discovered low-review topics",
+      "columns": [
+        "topic",
+        "top_terms",
+        "share_low_reviews",
+        "example",
+        "portuguese",
+        "english_gloss"
+      ],
+      "rows": [
+        {
+          "topic": 1,
+          "top_terms": "de, nao, do, produto, que, chegou, entrega",
+          "share_low_reviews": 0.3945732052,
+          "example": 1,
+          "portuguese": "O prazo de entrega já acabou e o produto não chegou",
+          "english_gloss": "Verified term gloss: delivery, product, not"
+        },
+        {
+          "topic": 1,
+          "top_terms": "de, nao, do, produto, que, chegou, entrega",
+          "share_low_reviews": 0.3945732052,
+          "example": 2,
+          "portuguese": "O produto não chegou .",
+          "english_gloss": "Verified term gloss: product, not"
+        },
+        {
+          "topic": 1,
+          "top_terms": "de, nao, do, produto, que, chegou, entrega",
+          "share_low_reviews": 0.3945732052,
+          "example": 3,
+          "portuguese": "PRODUTO NÃO CHEGOU",
+          "english_gloss": "Verified term gloss: product, not"
+        },
+        {
+          "topic": 2,
+          "top_terms": "nao recebi, recebi, recebi produto, nao, ainda, ainda nao, produto",
+          "share_low_reviews": 0.146749576,
+          "example": 1,
+          "portuguese": "ainda não recebi o produto???????",
+          "english_gloss": "Verified term gloss: product, received, not"
+        },
+        {
+          "topic": 2,
+          "top_terms": "nao recebi, recebi, recebi produto, nao, ainda, ainda nao, produto",
+          "share_low_reviews": 0.146749576,
+          "example": 2,
+          "portuguese": "ainda não recebi o produto.",
+          "english_gloss": "Verified term gloss: product, received, not"
+        },
+        {
+          "topic": 2,
+          "top_terms": "nao recebi, recebi, recebi produto, nao, ainda, ainda nao, produto",
+          "share_low_reviews": 0.146749576,
+          "example": 3,
+          "portuguese": "Ainda nao recebi o produto.",
+          "english_gloss": "Verified term gloss: product, received"
+        },
+        {
+          "topic": 3,
+          "top_terms": "entregue, foi, foi entregue, nao foi, produto nao, nao, produto",
+          "share_low_reviews": 0.0968908988,
+          "example": 1,
+          "portuguese": "NÃO FOI ENTREGUE",
+          "english_gloss": "Verified term gloss: delivery, not"
+        },
+        {
+          "topic": 3,
+          "top_terms": "entregue, foi, foi entregue, nao foi, produto nao, nao, produto",
+          "share_low_reviews": 0.0968908988,
+          "example": 2,
+          "portuguese": "Não foi entregue!,,",
+          "english_gloss": "Verified term gloss: delivery, not"
+        },
+        {
+          "topic": 3,
+          "top_terms": "entregue, foi, foi entregue, nao foi, produto nao, nao, produto",
+          "share_low_reviews": 0.0968908988,
+          "example": 3,
+          "portuguese": "não foi entregue",
+          "english_gloss": "Verified term gloss: delivery, not"
+        },
+        {
+          "topic": 4,
+          "top_terms": "comprei, um, so, recebi, dois, apenas, uma",
+          "share_low_reviews": 0.2117580554,
+          "example": 1,
+          "portuguese": "Comprei dois produtos e só recebi um!",
+          "english_gloss": "Verified term gloss: product, received"
+        },
+        {
+          "topic": 4,
+          "top_terms": "comprei, um, so, recebi, dois, apenas, uma",
+          "share_low_reviews": 0.2117580554,
+          "example": 2,
+          "portuguese": "Comprei dois e recebi apenas um.",
+          "english_gloss": "Verified term gloss: received"
+        },
+        {
+          "topic": 4,
+          "top_terms": "comprei, um, so, recebi, dois, apenas, uma",
+          "share_low_reviews": 0.2117580554,
+          "example": 3,
+          "portuguese": "Comprei dois lustres e so recebi um",
+          "english_gloss": "Verified term gloss: received"
+        },
+        {
+          "topic": 5,
+          "top_terms": "veio, com, defeito, veio com, com defeito, produto veio, produto",
+          "share_low_reviews": 0.1500282646,
+          "example": 1,
+          "portuguese": "O produto veio com defeito",
+          "english_gloss": "Verified term gloss: product, defect"
+        },
+        {
+          "topic": 5,
+          "top_terms": "veio, com, defeito, veio com, com defeito, produto veio, produto",
+          "share_low_reviews": 0.1500282646,
+          "example": 2,
+          "portuguese": "O produto veio com defeito ! ",
+          "english_gloss": "Verified term gloss: product, defect"
+        },
+        {
+          "topic": 5,
+          "top_terms": "veio, com, defeito, veio com, com defeito, produto veio, produto",
+          "share_low_reviews": 0.1500282646,
+          "example": 3,
+          "portuguese": "Produto veio com defeito",
+          "english_gloss": "Verified term gloss: product, defect"
+        }
+      ]
+    },
+    {
+      "title": "Naive and adjusted observational comparison",
+      "columns": [
+        "naive_difference",
+        "adjusted_difference",
+        "lower",
+        "upper",
+        "propensity_clipped_share",
+        "experimental_mde_stars",
+        "randomized_experiment_orders_per_arm",
+        "alpha",
+        "power",
+        "readout_calculator"
+      ],
+      "rows": [
+        {
+          "naive_difference": -2.021846925,
+          "adjusted_difference": -1.9910159168,
+          "lower": -2.0359406904,
+          "upper": -1.9537580365,
+          "propensity_clipped_share": 0.1983017829,
+          "experimental_mde_stars": 0.15,
+          "randomized_experiment_orders_per_arm": 1154,
+          "alpha": 0.05,
+          "power": 0.8,
+          "readout_calculator": "Unavailable in this workspace; normal-approximation power formula is implemented locally."
+        }
+      ]
+    }
+  ],
+  "source": {
+    "backend": "real_olist",
+    "as_of": "2018-10-17"
+  }
+}

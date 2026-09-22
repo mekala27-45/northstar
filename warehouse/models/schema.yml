@@ -33,7 +33,7 @@ models:
     data_tests:
     - accepted_values:
         arguments:
-          values: &id002
+          values:
           - created
           - approved
           - invoiced
@@ -68,7 +68,7 @@ models:
     - not_null
     - accepted_values:
         arguments:
-          values: &id001
+          values:
           - AC
           - AL
           - AP
@@ -126,7 +126,34 @@ models:
     - not_null
     - accepted_values:
         arguments:
-          values: *id001
+          values:
+          - AC
+          - AL
+          - AP
+          - AM
+          - BA
+          - CE
+          - DF
+          - ES
+          - GO
+          - MA
+          - MT
+          - MS
+          - MG
+          - PA
+          - PB
+          - PR
+          - PE
+          - PI
+          - RJ
+          - RN
+          - RS
+          - RO
+          - RR
+          - SC
+          - SP
+          - SE
+          - TO
 - name: stg_order_reviews
   description: Tested stg order reviews relation.
   columns:
@@ -265,7 +292,34 @@ models:
     - not_null
     - accepted_values:
         arguments:
-          values: *id001
+          values:
+          - AC
+          - AL
+          - AP
+          - AM
+          - BA
+          - CE
+          - DF
+          - ES
+          - GO
+          - MA
+          - MT
+          - MS
+          - MG
+          - PA
+          - PB
+          - PR
+          - PE
+          - PI
+          - RJ
+          - RN
+          - RS
+          - RO
+          - RR
+          - SC
+          - SP
+          - SE
+          - TO
 - name: dim_seller
   description: Tested dim seller relation.
   columns:
@@ -288,7 +342,34 @@ models:
     - not_null
     - accepted_values:
         arguments:
-          values: *id001
+          values:
+          - AC
+          - AL
+          - AP
+          - AM
+          - BA
+          - CE
+          - DF
+          - ES
+          - GO
+          - MA
+          - MT
+          - MS
+          - MG
+          - PA
+          - PB
+          - PR
+          - PE
+          - PI
+          - RJ
+          - RN
+          - RS
+          - RO
+          - RR
+          - SC
+          - SP
+          - SE
+          - TO
 - name: dim_product
   description: Tested dim product relation.
   columns:
@@ -420,7 +501,15 @@ models:
     data_tests:
     - accepted_values:
         arguments:
-          values: *id002
+          values:
+          - created
+          - approved
+          - invoiced
+          - processing
+          - shipped
+          - delivered
+          - canceled
+          - unavailable
   - name: delivery_observed
     description: delivery observed
     data_tests:
@@ -467,7 +556,34 @@ models:
     - not_null
     - accepted_values:
         arguments:
-          values: *id001
+          values:
+          - AC
+          - AL
+          - AP
+          - AM
+          - BA
+          - CE
+          - DF
+          - ES
+          - GO
+          - MA
+          - MT
+          - MS
+          - MG
+          - PA
+          - PB
+          - PR
+          - PE
+          - PI
+          - RJ
+          - RN
+          - RS
+          - RO
+          - RR
+          - SC
+          - SP
+          - SE
+          - TO
   - name: seller_state
     description: seller state
     data_tests:
@@ -513,7 +629,7 @@ models:
     - not_null
     - accepted_values:
         arguments:
-          values: &id003
+          values:
           - credit_card
           - boleto
           - voucher
@@ -647,7 +763,12 @@ models:
     - not_null
     - accepted_values:
         arguments:
-          values: *id003
+          values:
+          - credit_card
+          - boleto
+          - voucher
+          - debit_card
+          - not_defined
   - name: payment_installments
     description: payment installments
     data_tests:
@@ -787,7 +908,12 @@ models:
     - not_null
     - accepted_values:
         arguments:
-          values: *id003
+          values:
+          - credit_card
+          - boleto
+          - voucher
+          - debit_card
+          - not_defined
   - name: payment_installments
     description: payment installments
     data_tests:
