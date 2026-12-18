@@ -1,12 +1,40 @@
 # Northstar
 
-How should a marketplace grow without hiding delivery failures? The latest comparable week, beginning 2018-08-20, delivered R$ 125,413; sparse source coverage and unobserved delivery outcomes are marked separately.
+**Is delivery getting worse, or have the newest orders simply had less time to arrive?** Northstar keeps recent purchases visible and gives each order 45 days before including it in delivery comparisons.
 
-[Open the dashboard](https://mekala27-45.github.io/northstar/) | [Read the memo](report/memo.md) | [Measured results](RESULTS.md)
+The warehouse covers **99,433 accepted orders** from `real_olist` as of 2018-10-17. The latest comparable week, beginning 2018-08-20, delivered R$ 125,413. Sparse source coverage and unobserved delivery outcomes are marked separately.
 
-![Northstar overview and a real browser warehouse query](docs/demo.gif)
+[**Open the dashboard**](https://mekala27-45.github.io/northstar/) · [Executive memo](report/memo.md) · [Results](RESULTS.md) · [Architecture](ARCHITECTURE.md) · [Reproduce the analysis](#run-locally)
 
-Source: **real_olist**, as of **2018-10-17**. The warehouse contains 99,433 accepted orders. Every dashboard, workbook and recommendation reads the governed order metrics.
+[![Northstar dashboard showing the marketplace overview](web/artifacts/hosted-demo/01-overview.png)](https://mekala27-45.github.io/northstar/)
+
+## Try two questions
+
+Ask for **delivered GMV by state**. Inspect the SQL and compare it with the [metric definitions](warehouse/metrics/metrics.yml). Then ask **What is the profit?** The dataset records merchandise value but lacks the costs needed to calculate profit. The [query assistant](docs/assistant.md) should decline that question.
+
+<details>
+<summary>Watch the dashboard and a browser query</summary>
+
+![Northstar overview and a warehouse query running in the browser](docs/demo.gif)
+
+</details>
+
+## How it works
+
+```mermaid
+flowchart TD
+    A["Order, item and payment files"] --> B["Python validation and quarantine"]
+    B --> C["dbt staging and order facts"]
+    C --> D["Metric definitions and outcome windows"]
+    D --> E["DuckDB browser dashboard"]
+    D --> F["Excel workbook and executive memo"]
+    A --> G["Independent Python totals"]
+    D --> H["Aggregate exports"]
+    G --> I["Reconciliation checks"]
+    H --> I
+```
+
+Joining raw items to payments can count the same purchase more than once. Northstar calculates metrics at the order level, then independently rebuilds totals from the source to catch mistakes shared by the dashboard and exports.
 
 ## Skills and evidence
 
@@ -28,7 +56,7 @@ Source: **real_olist**, as of **2018-10-17**. The warehouse contains 99,433 acce
 | Notebooks | [Executed analyses](notebooks) |
 | Cloud and containers | [Workflows](.github/workflows), [API container](Dockerfile.api), [deployment record](artifacts/deployment.json) |
 | Business communication | [Chief executive memo](report/memo.md), [decision log](DECISIONS.md) |
-| Spark | Optional scale path; not implemented or claimed as evaluated in this release. |
+| Spark | Outside the current release. |
 
 ## Run locally
 
@@ -41,9 +69,9 @@ npm ci
 npm run dev
 ```
 
-Open the web app at http://localhost:3007. The bundled site needs no key. The assistant can query the browser warehouse while the API is unavailable; local browser questions are not claimed as durable API audit rows. Set NEXT_PUBLIC_API_URL before building to connect the live API.
+Open the web app at http://localhost:3007. The bundled site needs no key. The assistant can query the browser warehouse offline. Only questions sent to the API enter its durable audit log. Set NEXT_PUBLIC_API_URL before building to connect the live API.
 
-Use `uv run python -m packages.pipeline data --backend synthetic` only in an empty working copy to generate reproducible demo data. The canonical build uses downloaded Olist CSVs under data/raw. Source rows and quarantine records stay local; governed aggregates and anonymized marts ship with the site.
+Use `uv run python -m packages.pipeline data --backend synthetic` only in an empty working copy to generate reproducible demo data. The canonical build uses downloaded Olist CSVs under data/raw. Source rows and quarantine records stay local. The site includes governed aggregates and anonymized marts.
 
 ## Verification
 
@@ -58,7 +86,7 @@ npm run build
 npm test
 ```
 
-The dbt run measured 202 passing tests and 0 failures. The grammar assistant matched 60 of 60 independently authored cases. See RESULTS for the full scorecard and specific model limits.
+The dbt run measured 202 passing tests and 0 failures. The grammar assistant matched 60 of 60 independently authored cases. See the [scorecard](RESULTS.md) for model limits and the [evaluation cases](results/assistant_evaluation.json) for expected and observed answers.
 
 ## Boundaries
 
@@ -66,4 +94,4 @@ Delivery requires 45 days of outcome maturity. Recent purchase cohorts remain vi
 
 ## License
 
-Code: [Apache License](LICENSE). Olist data and derived extracts: [CC BY-NC-SA](data/LICENSE), with [provenance and attribution](data/PROVENANCE.md). Data redistribution is noncommercial and retains attribution and share-alike terms.
+The code uses the [Apache License](LICENSE). Olist data and derived extracts use [CC BY-NC-SA](data/LICENSE), with [provenance and attribution](data/PROVENANCE.md). Data redistribution is noncommercial and retains attribution and share-alike terms.

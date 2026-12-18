@@ -1,12 +1,40 @@
 # Northstar
 
-How should a marketplace grow without hiding delivery failures? {{ m.questions.business.answer }}
+**Is delivery getting worse, or have the newest orders simply had less time to arrive?** Northstar keeps recent purchases visible and gives each order {{ m.metadata.censoring_days.delivery }} days before including it in delivery comparisons.
 
-{% if m.deployment.site_url %}[Open the dashboard]({{ m.deployment.site_url }}) | {% endif %}[Read the memo](report/memo.md) | [Measured results](RESULTS.md)
+The warehouse covers **{{ m.metadata.order_count|number }} accepted orders** from `{{ m.metadata.backend }}` as of {{ m.metadata.as_of }}. {{ m.questions.business.answer | replace('; sparse', '. Sparse') }}
 
-![Northstar overview and a real browser warehouse query](docs/demo.gif)
+{% if m.deployment.site_url %}[**Open the dashboard**]({{ m.deployment.site_url }}) · {% endif %}[Executive memo](report/memo.md) · [Results](RESULTS.md) · [Architecture](ARCHITECTURE.md) · [Reproduce the analysis](#run-locally)
 
-Source: **{{ m.metadata.backend }}**, as of **{{ m.metadata.as_of }}**. The warehouse contains {{ m.metadata.order_count|number }} accepted orders. Every dashboard, workbook and recommendation reads the governed order metrics.
+{% if m.deployment.site_url %}[![Northstar dashboard showing the marketplace overview](web/artifacts/hosted-demo/01-overview.png)]({{ m.deployment.site_url }}){% else %}![Northstar dashboard showing the marketplace overview](web/artifacts/hosted-demo/01-overview.png){% endif %}
+
+## Try two questions
+
+Ask for **delivered GMV by state**. Inspect the SQL and compare it with the [metric definitions](warehouse/metrics/metrics.yml). Then ask **What is the profit?** The dataset records merchandise value but lacks the costs needed to calculate profit. The [query assistant](docs/assistant.md) should decline that question.
+
+<details>
+<summary>Watch the dashboard and a browser query</summary>
+
+![Northstar overview and a warehouse query running in the browser](docs/demo.gif)
+
+</details>
+
+## How it works
+
+```mermaid
+flowchart TD
+    A["Order, item and payment files"] --> B["Python validation and quarantine"]
+    B --> C["dbt staging and order facts"]
+    C --> D["Metric definitions and outcome windows"]
+    D --> E["DuckDB browser dashboard"]
+    D --> F["Excel workbook and executive memo"]
+    A --> G["Independent Python totals"]
+    D --> H["Aggregate exports"]
+    G --> I["Reconciliation checks"]
+    H --> I
+```
+
+Joining raw items to payments can count the same purchase more than once. Northstar calculates metrics at the order level, then independently rebuilds totals from the source to catch mistakes shared by the dashboard and exports.
 
 ## Skills and evidence
 
@@ -28,7 +56,7 @@ Source: **{{ m.metadata.backend }}**, as of **{{ m.metadata.as_of }}**. The ware
 | Notebooks | [Executed analyses](notebooks) |
 | Cloud and containers | [Workflows](.github/workflows), [API container](Dockerfile.api), [deployment record](artifacts/deployment.json) |
 | Business communication | [Chief executive memo](report/memo.md), [decision log](DECISIONS.md) |
-| Spark | Optional scale path; not implemented or claimed as evaluated in this release. |
+| Spark | Outside the current release. |
 
 ## Run locally
 
@@ -41,9 +69,9 @@ npm ci
 npm run dev
 ```
 
-Open the web app at http://localhost:3007. The bundled site needs no key. The assistant can query the browser warehouse while the API is unavailable; local browser questions are not claimed as durable API audit rows. Set NEXT_PUBLIC_API_URL before building to connect the live API.
+Open the web app at http://localhost:3007. The bundled site needs no key. The assistant can query the browser warehouse offline. Only questions sent to the API enter its durable audit log. Set NEXT_PUBLIC_API_URL before building to connect the live API.
 
-Use `uv run python -m packages.pipeline data --backend synthetic` only in an empty working copy to generate reproducible demo data. The canonical build uses downloaded Olist CSVs under data/raw. Source rows and quarantine records stay local; governed aggregates and anonymized marts ship with the site.
+Use `uv run python -m packages.pipeline data --backend synthetic` only in an empty working copy to generate reproducible demo data. The canonical build uses downloaded Olist CSVs under data/raw. Source rows and quarantine records stay local. The site includes governed aggregates and anonymized marts.
 
 ## Verification
 
@@ -58,7 +86,7 @@ npm run build
 npm test
 ```
 
-The dbt run measured {{ m.quality.dbt.passed|number }} passing tests and {{ m.quality.dbt.failed|number }} failures. The grammar assistant matched {{ m.assistant.passed }} of {{ m.assistant.total }} independently authored cases. See RESULTS for the full scorecard and specific model limits.
+The dbt run measured {{ m.quality.dbt.passed|number }} passing tests and {{ m.quality.dbt.failed|number }} failures. The grammar assistant matched {{ m.assistant.passed }} of {{ m.assistant.total }} independently authored cases. See the [scorecard](RESULTS.md) for model limits and the [evaluation cases](results/assistant_evaluation.json) for expected and observed answers.
 
 ## Boundaries
 
@@ -66,4 +94,4 @@ Delivery requires {{ m.metadata.censoring_days.delivery }} days of outcome matur
 
 ## License
 
-Code: [Apache License](LICENSE). Olist data and derived extracts: [CC BY-NC-SA](data/LICENSE), with [provenance and attribution](data/PROVENANCE.md). Data redistribution is noncommercial and retains attribution and share-alike terms.
+The code uses the [Apache License](LICENSE). Olist data and derived extracts use [CC BY-NC-SA](data/LICENSE), with [provenance and attribution](data/PROVENANCE.md). Data redistribution is noncommercial and retains attribution and share-alike terms.
