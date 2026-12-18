@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>When a join counts a payment twice · Northstar</title>
+  <meta name="description" content="Compare four Gemini SQL queries against six synthetic order histories. Trace each payment, examine the query and see why the totals disagree.">
+  <style>
+    :root{--paper:#f7f4ee;--ink:#1c1e22;--blue:#2457a6;--muted:#5a5d63;--line:#d6d3ca;--red:#993e24;--green:#14654b;--white:#fffcf7;--serif:Georgia,'Times New Roman',serif;--mono:ui-monospace,Consolas,monospace}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+    main,nav,footer{max-width:1200px;margin:auto;padding-inline:clamp(16px,4vw,48px)}
+    nav,footer,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    nav{padding-block:20px;border-bottom:1px solid var(--ink)}
+    a{color:var(--blue);text-underline-offset:4px}
+    nav a:first-child{display:flex;align-items:center;gap:9px;font:700 24px var(--serif);color:var(--ink);text-decoration:none}
+    nav a:hover{text-decoration:underline}
+    nav a:last-child,footer{font-size:14px}
+    :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+    h1,h2,h3,p,pre{margin:0}
+    h1,h2,h3{font:400 30px/1.12 var(--serif);letter-spacing:-.03em}
+    h1{font-size:clamp(36px,5.2vw,65px);margin:10px 0 12px;text-wrap:balance}
+    h1 em{color:var(--blue)}
+    h2{font-size:clamp(25px,3.2vw,35px)}
+    h3{font-size:23px}
+    .tag,th,.key{font:600 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+    .tag{color:var(--blue)}
+    header{padding:34px 0 26px}
+    header p{max-width:67ch;color:var(--muted);font-size:17px}
+    .metric{padding:16px 0;border-block:1px solid var(--line)}
+    .metric p{font-size:17px}
+    .metric label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:100%}
+    select{font:inherit;padding:10px 26px 10px 12px;min-height:46px;border:1px solid var(--muted);border-radius:4px;background:var(--white);color:var(--ink);max-width:100%;cursor:pointer}
+    .layout{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(22px,3vw,40px);margin-top:24px;align-items:start}
+    .layout>*{min-width:0}
+    .ledger{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--ink);padding:clamp(14px,2vw,24px)}
+    .ledger h2{margin-block:8px}
+    #note,#provenance,.help{color:var(--muted);font-size:14px}
+    table{border-collapse:collapse;width:100%;text-align:right;font-size:14px}
+    caption{text-align:left;font:21px var(--serif);margin-bottom:12px}
+    th,td{padding:10px 5px;border-bottom:1px solid var(--line)}
+    th:first-child,td:first-child{text-align:left}
+    td{font-family:var(--mono)}
+    #options{margin-top:12px}
+    #options td{padding-block:0}
+    #options td:first-child{width:62%;padding-right:0;font-family:inherit}
+    #options tr:has(:checked){background:#e7eef8;box-shadow:inset 3px 0 var(--blue)}
+    #options tr:has(input):hover{background:#e9edf1}
+    #options label{display:flex;align-items:center;gap:9px;min-height:60px;cursor:pointer;padding:8px 4px}
+    #options input{accent-color:var(--blue);margin:0;flex-shrink:0;width:17px;height:17px}
+    #options small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+    .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+    .summary b{display:block;font:400 clamp(23px,3vw,36px)/1.3 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+    .pass{color:var(--green)}
+    .fail{color:var(--red)}
+    .status{display:inline-block;font:bold 13px var(--mono)}
+    .explain{padding-top:12px}
+    #why{margin-top:12px}
+    .math{margin:8px 0 16px;font:15px/1.55 var(--mono);color:var(--muted);overflow-wrap:anywhere}
+    .code{background:var(--ink);color:#fff8ed;padding:18px;border-radius:4px}
+    .code .key{color:#b8c9e6;display:block;margin-bottom:10px}
+    pre{font:14px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+    code{font:inherit}
+    code span{color:#a8caff}
+    .section{border-top:1px solid var(--ink);padding:24px 0 32px;margin-top:32px}
+    .sources,.quality{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 30px;align-items:start;margin:22px 0 0}
+    .sources th,.quality div{border-top:1px solid var(--line)}
+    .quality div{padding:12px 0}
+    dt{font-weight:600}
+    dd{margin:4px 0 0;color:var(--muted);font-size:14px}
+    .section p{margin-top:8px}
+    .excluded{color:var(--muted)}
+    .blocked{color:var(--red)}
+    #provenance{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
+    footer{border-top:1px solid var(--ink);padding-block:24px}
+    #loading{padding:24px 0}
+    @media(max-width:900px){.layout{grid-template-columns:1fr}.quality{grid-template-columns:1fr 1fr}.metric label{width:100%}.metric select{flex:auto}.explain{padding:0}}
+    @media(max-width:660px){.sources,.quality{grid-template-columns:1fr}nav{padding-block:14px}header{padding-block:24px}.section{padding-bottom:10px}.key,th{font-size:11px}.ledger{padding:12px}.metric select{width:100%}#options td{font-size:13px}#options label{gap:6px}#options td:first-child{width:auto}#options small{font-size:11px}pre{font-size:13px}}
+    @media(max-width:380px){.summary b{font-size:20px}#options td{padding-inline:3px}nav a:first-child{font-size:21px}.key,th{letter-spacing:0}}
+  </style>
+</head>
+<body>
+  <nav aria-label="Project">
+    <a href="../" aria-label="Back to Northstar">
+      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 32 32" fill="#2457a6"><path d="M16 0 19 13 32 16 19 19 16 32 13 19 0 16 13 13Z"/><path d="M4 4 16 12 28 4 20 16 28 28 16 20 4 28 12 16Z" opacity=".5"/></svg>Northstar
+    </a>
+    <a href="https://github.com/mekala27-45/northstar/blob/main/docs/payment-sql.md">Read the method ↗</a>
+  </nav>
+  <main>
+    <header>
+      <span class="tag">SQL field notes &nbsp; / &nbsp; Payment checks</span>
+      <h1>When a join counts a payment <em>twice</em></h1>
+      <p>Four Gemini queries answer the same question. Change the order history or pick a query to see which payments get counted twice, dropped or added correctly.</p>
+    </header>
+    <p id="loading" role="status">Loading recorded results…</p>
+    <noscript>Enable JavaScript to compare queries or open the recorded results below.</noscript>
+    <div id="demo" hidden>
+      <div class="metric flex">
+        <div><span class="key">Metric</span><p id="metric"></p></div>
+        <label><span class="key">Test case</span><select id="fixture"></select></label>
+      </div>
+      <div class="layout">
+        <section aria-label="Query comparison">
+          <div class="flex"><h2>Compare the queries</h2><span class="key">DuckDB</span></div>
+          <table id="options" aria-label="Choose a query and compare its total to the expected value">
+            <thead><tr><th scope="col">Gemini SQL</th><th scope="col">Total</th><th scope="col">Delta</th></tr></thead>
+            <tbody id="queries"></tbody>
+          </table>
+          <p class="help" style="margin-top:12px">Delta is the query total minus the expected payment total. Each pass count covers all six test cases.</p>
+        </section>
+        <section class="ledger" aria-label="Selected query breakdown">
+          <div class="flex"><span class="tag" id="caseId"></span><span id="status"></span></div>
+          <h2 id="caseName"></h2>
+          <p id="note"></p>
+          <div class="summary" role="status" aria-atomic="true" id="summary"></div>
+          <div id="why"></div>
+          <p class="math" id="math"></p>
+          <div class="code"><span id="sqlTitle" class="key"></span><pre><code id="sql"></code></pre></div>
+        </section>
+      </div>
+      <section class="section">
+        <div class="flex"><h2>Follow the money</h2><span class="tag">Synthetic data</span></div>
+        <p id="context"></p>
+        <div class="sources" id="sources"></div>
+      </section>
+      <section class="section" style="margin-top:0">
+        <div class="flex"><h2>Before SQL runs</h2><span class="tag blocked" id="blocked"></span></div>
+        <p>These separate examples fail input checks. They stay out of the six scored cases.</p>
+        <dl class="quality" id="quality"></dl>
+        <p id="provenance"></p>
+      </section>
+    </div>
+  </main>
+  <footer><a href="../">← Back to Northstar</a><a href="../payment-sql.json">Recorded results (JSON)</a></footer>
+  <script>
+    'use strict'
+    const el = id => document.getElementById(id)
+    function item(tag, text, style) {
+      const node = document.createElement(tag)
+      if (text !== undefined) node.textContent = text
+      if (style) node.className = style
+      return node
+    }
+    function delta(value) {
+      if (value === null) return 'N/A'
+      return (Number(value) > 0 ? '+' : '') + value
+    }
+    function source(name, columns, rows) {
+      const table = item('table')
+      table.append(item('caption', name))
+      const title = table.createTHead().insertRow()
+      for (const col of columns) {
+        const th = item('th', col)
+        th.scope = 'col'
+        title.append(th)
+      }
+      const body = table.createTBody()
+      if (!rows.length) {
+        const td = body.insertRow().insertCell()
+        td.colSpan = columns.length
+        td.textContent = 'No rows'
+      }
+      for (const row of rows) {
+        const tr = body.insertRow()
+        for (const value of row) tr.insertCell().textContent = value
+      }
+      return table
+    }
+    function trace(fixture, query) {
+      const payments = []
+      const added = []
+      for (const [order, value] of fixture.payments) {
+        const delivered = fixture.orders.some(([id, status]) => id === order && status === 'delivered')
+        const n = fixture.items.filter(([id]) => id === order).length
+        let count = 0
+        if (delivered && n) {
+          if (query === 'Q1') count = n
+          else if (query === 'Q2') count = added.includes(value) ? 0 : 1
+          else count = 1
+        }
+        for (let i = 0; i < count; i++) added.push(value)
+        const reason = !delivered ? 'Excluded' : !n ? 'No item' : !count ? 'Same value' : count + '×'
+        payments.push([order, value, reason])
+      }
+      return {payments, added}
+    }
+    function explain(fixture, query) {
+      if (fixture.id === 'empty') return query === 'Q1'
+        ? 'SUM returns NULL with no rows. There is no numeric difference to calculate.'
+        : 'COALESCE converts the empty sum to the required zero.'
+      if (query === 'Q1' && fixture.id === 'fanout') return 'Both items on order 101 match the same 60.00 payment. The join counts it twice. Order 103 contributes another 50.00.'
+      if (query === 'Q1' && fixture.id === 'split') return 'Each item matches both installments. Two payments become four rows.'
+      if (query === 'Q1') return 'The join happens to work here because each eligible order has just one item.'
+      if (query === 'Q2') return fixture.results.Q2.passed
+        ? 'DISTINCT keeps one copy of each amount. It works here because eligible payments have different values.'
+        : 'DISTINCT discards a legitimate second payment because its amount matches the first.'
+      if (query === 'Q3') return 'EXISTS checks whether the order has an item. Each eligible payment contributes once.'
+      return 'Grouping the items produces one key per order. Each eligible payment matches exactly one key.'
+    }
+    function showSql(sql) {
+      const tokens = sql.split(/(\b(?:SELECT|SUM|COALESCE|DISTINCT|AS|FROM|INNER JOIN|ON|WHERE|AND|EXISTS|GROUP BY)\b)/g)
+      el('sql').replaceChildren(...tokens.map((s,i) => i % 2 ? item('span',s) : s))
+    }
+    function start(data) {
+      let selected = data.queries[0]
+      el('metric').textContent = data.metric
+      el('provenance').textContent = data.provenance
+      el('blocked').textContent = data.quality.length + ' blocked cases'
+      for (const entry of data.quality) {
+        const row = item('div')
+        row.append(item('dt',entry.label), item('dd',entry.reason))
+        el('quality').append(row)
+      }
+      for (const fixture of data.cases) {
+        const option = item('option', fixture.label)
+        option.value = fixture.id
+        el('fixture').append(option)
+      }
+      const rows = data.queries.map(q => {
+        const row = el('queries').insertRow()
+        const label = item('label')
+        const input = item('input')
+        input.type = 'radio'
+        input.name = 'query'
+        input.value = q.id
+        input.checked = q === selected
+        input.addEventListener('change', () => { selected = q; update() })
+        const name = item('strong',q.label)
+        name.append(item('small',q.id + ' · ' + q.passed + '/' + q.total + ' passed'))
+        label.append(input,name)
+        row.insertCell().append(label)
+        return {id:q.id, actual:row.insertCell(), delta:row.insertCell()}
+      })
+      function update() {
+        const c = data.cases.find(x => x.id === el('fixture').value)
+        for (const row of rows) {
+          const result = c.results[row.id]
+          row.actual.textContent = result.actual ?? 'NULL'
+          row.delta.textContent = delta(result.delta)
+          row.delta.className = result.passed ? 'pass' : 'fail'
+        }
+        const r = c.results[selected.id]
+        const kind = r.passed ? 'pass' : 'fail'
+        el('caseId').textContent = selected.id + ' / ' + c.label
+        el('caseName').textContent = selected.label
+        el('status').textContent = r.passed ? '✓ Pass' : '× Fail'
+        el('status').className = 'status ' + kind
+        el('note').textContent = c.note
+        const numbers = [['Expected', c.expected],['Query',r.actual ?? 'NULL'],['Delta',delta(r.delta)]]
+        el('summary').replaceChildren(...numbers.map(([name,value]) => {
+          const block = item('div')
+          block.append(item('span',name,'key'),item('b',value,name === 'Delta' ? kind : ''))
+          return block
+        }))
+        const {payments, added} = trace(c,selected.id)
+        el('why').textContent = explain(c,selected.id)
+        el('math').textContent = added.length ? added.join(' + ') + ' = ' + r.actual : 'No payments → ' + (r.actual ?? 'NULL')
+        el('sqlTitle').textContent = selected.id + ' · Recorded SQL'
+        showSql(selected.sql)
+        el('context').textContent = 'The last column shows how often ' + selected.id + ' counts each payment.' + (selected.id === 'Q2' ? ' Equal values are shown once in input order for illustration.' : '')
+        el('sources').replaceChildren(
+          source('Orders',['Order','Status'],c.orders),
+          source('Items',['Order','Price'],c.items),
+          source('Payments',['Order','Amount','Counted'],payments)
+        )
+      }
+      el('fixture').addEventListener('change',update)
+      update()
+      el('demo').hidden = false
+      el('loading').hidden = true
+    }
+    fetch('../payment-sql.json').then(response => {
+      if (!response.ok) throw new Error('Missing results')
+      return response.json()
+    }).then(start).catch(() => {
+      el('loading').textContent = 'The comparison could not load. Refresh the page or use the recorded results link below.'
+    })
+  </script>
+</body>
+</html>

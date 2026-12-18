@@ -4,7 +4,7 @@
 
 The warehouse covers **99,433 accepted orders** from `real_olist` as of 2018-10-17. The latest comparable week, beginning 2018-08-20, delivered R$ 125,413. Sparse source coverage and unobserved delivery outcomes are marked separately.
 
-[**Open the dashboard**](https://mekala27-45.github.io/northstar/) · [Executive memo](report/memo.md) · [Results](RESULTS.md) · [Architecture](ARCHITECTURE.md) · [Reproduce the analysis](#run-locally)
+[**Open the dashboard**](https://mekala27-45.github.io/northstar/) · [Test AI-generated SQL](https://mekala27-45.github.io/northstar/sql-check/) · [Executive memo](report/memo.md) · [Results](RESULTS.md) · [Architecture](ARCHITECTURE.md) · [Reproduce the analysis](#run-locally)
 
 [![Northstar dashboard showing the marketplace overview](web/artifacts/hosted-demo/01-overview.png)](https://mekala27-45.github.io/northstar/)
 
@@ -18,6 +18,12 @@ Ask for **delivered GMV by state**. Inspect the SQL and compare it with the [met
 ![Northstar overview and a warehouse query running in the browser](docs/demo.gif)
 
 </details>
+
+## Can a payment query pass by accident?
+
+[Compare four Gemini queries](https://mekala27-45.github.io/northstar/sql-check/) on the same synthetic orders. A join that counts each payment once per item overstates the total. Using `SUM(DISTINCT ...)` seems to fix it until two customers pay the same amount.
+
+Try the first query, then choose a case with repeated payments. DuckDB results are checked against an independent Python calculation. The [method and reproduction steps](docs/payment-sql.md) explain which records fail data-quality checks before scoring. The examples include deliberately incorrect queries and use no customer data.
 
 ## How it works
 

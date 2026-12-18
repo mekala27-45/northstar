@@ -170,6 +170,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 ? `${sourceName(manifest.metadata.backend)} · As of ${dateLabel(manifest.metadata.as_of)}`
                 : "Building the question book"}
             </span>
+            <a href={asset("/sql-check/")}>Test AI-generated SQL ↗︎</a>
             <Link href="/quality/">Data & methodology ↗︎</Link>
           </footer>
         </div>
