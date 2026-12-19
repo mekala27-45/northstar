@@ -40,6 +40,12 @@ The signed difference is the query result minus the reference. A null result
 fails and has no numeric difference. Invalid fixtures are excluded from every
 query denominator.
 
+The replay compares the displayed amounts as strings. The scorer writes
+validated prices and payments with two decimal places, so `1.0` and `1.00`
+share one value for `SUM(DISTINCT ...)`. Both signed zeroes appear as `0.00`.
+Keeping amounts as decimal strings also preserves adjacent cents near the
+limit of `DECIMAL(18,2)`. The reference still counts both payment rows.
+
 ## Read the evidence
 
 Open the [generated report](../web/public/payment-sql.json). The first fixture

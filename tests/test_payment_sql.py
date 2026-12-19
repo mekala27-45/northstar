@@ -50,6 +50,31 @@ class PaymentSQLTests(unittest.TestCase):
         for key in ("Q3", "Q4"):
             self.assertEqual(results[key]["actual"], "0.30")
 
+    def test_distinct_trace_matches_duckdb_for_equivalent_amounts(self) -> None:
+        case = replace(
+            lab.CASES["cents"],
+            items=((101, "2"),),
+            payments=((101, "1.0"), (101, "1.00"), (101, "-0.00"), (101, "0")),
+        )
+        report = lab.score("mixed-scale", case)
+        self.assertEqual(report["items"], ((101, "2.00"),))
+        values = [amount for _, amount in report["payments"]]
+        self.assertEqual(values, ["1.00", "1.00", "0.00", "0.00"])
+        # The replay counts the first occurrence of each distinct string for Q2.
+        counted = dict.fromkeys(values)
+        self.assertEqual(len(counted), 2)
+        traced = sum(Decimal(value) for value in counted)
+        self.assertEqual(lab.money(traced), report["results"]["Q2"]["actual"])
+        self.assertEqual(report["results"]["Q2"]["actual"], "1.00")
+        self.assertEqual(report["expected"], "2.00")
+
+    def test_distinct_trace_preserves_adjacent_cents_near_the_decimal_limit(self) -> None:
+        amounts = ("9999999999999999.98", "9999999999999999.99")
+        case = replace(lab.CASES["cents"], payments=tuple((101, value) for value in amounts))
+        report = lab.score("large-values", case)
+        self.assertEqual(tuple(value for _, value in report["payments"]), amounts)
+        self.assertEqual(report["results"]["Q2"]["actual"], "19999999999999999.97")
+
     def test_invalid_data_never_reaches_duckdb(self) -> None:
         with patch.object(lab.duckdb, "connect") as connect:
             for name, case in lab.INVALID.items():

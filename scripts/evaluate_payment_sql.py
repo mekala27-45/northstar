@@ -146,7 +146,14 @@ def reference(case: Fixture) -> Decimal:
 
 
 def money(value: Decimal | None) -> str | None:
-    return None if value is None else format(value, ".2f")
+    if value is None:
+        return None
+    return "0.00" if value.is_zero() else format(value, ".2f")
+
+
+def display_rows(rows: AmountRows) -> AmountRows:
+    """Match DECIMAL equality in the browser without converting amounts to floats."""
+    return tuple((key, money(Decimal(value)) if value is not None else None) for key, value in rows)
 
 
 def score(name: str, case: Fixture) -> dict[str, Any]:
@@ -176,8 +183,8 @@ def score(name: str, case: Fixture) -> dict[str, Any]:
         "label": case.label,
         "note": case.note,
         "orders": case.orders,
-        "items": case.items,
-        "payments": case.payments,
+        "items": display_rows(case.items),
+        "payments": display_rows(case.payments),
         "expected": money(expected),
         "results": results,
     }
