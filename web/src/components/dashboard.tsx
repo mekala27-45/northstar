@@ -16,6 +16,7 @@ const Ask = dynamic(() => import("./workspace").then((module) => module.Ask));
 const Explore = dynamic(() =>
   import("./workspace").then((module) => module.Explore),
 );
+import { WeekAtlas } from "./week-atlas";
 import { StateMap } from "./state-map";
 import { dateLabel, Loading, Source, sourceName, useData } from "./shell";
 const pageTitles: Record<
@@ -152,6 +153,7 @@ function Overview({ question }: { question: Question }) {
           </div>
         ))}
       </section>
+      {charts[0]?.x === "week" && <WeekAtlas chart={charts[0]} />}
       <div className="overview-evidence">
         <div>{charts[0] && <ChartCard chart={charts[0]} featured />}</div>
         <aside className="decision-desk">
